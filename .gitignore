@@ -1,0 +1,42 @@
+﻿
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Local database and temporary files
+*.dump
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+*.tmp
+*.bak
+
+# Clinical datasets and data exports
+/data/**
+*.csv
+*.tsv
+*.parquet
+*.jsonl
+*.xlsx
+*.xls
+
+# Logs
+/logs/
+*.log
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

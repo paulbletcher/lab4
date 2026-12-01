@@ -1,0 +1,21 @@
+﻿services:
+  postgres:
+    image: postgres:16.15
+    container_name: healthtech_de04
+
+    cpus: 1.0
+    mem_limit: 1g
+
+    env_file:
+      - .env
+
+    ports:
+      - "127.0.0.1:5434:5432"
+
+    volumes:
+      - de04_postgres_data:/var/lib/postgresql/data
+      - ./data:/lab/data:ro
+      - ./sql/00_setup:/lab/sql/00_setup:ro
+
+volumes:
+  de04_postgres_data:
