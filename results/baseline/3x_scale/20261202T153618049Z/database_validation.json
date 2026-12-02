@@ -1,0 +1,115 @@
+{
+    "database":  "healthtech_bench_12",
+    "server_version":  "16.15 (Debian 16.15-1.pgdg13+2)",
+    "measured_at_utc":  "2026-12-02T15:39:00.966Z",
+    "size_bytes":  892279831,
+    "size_pretty":  "851 MB",
+    "tables":  [
+                   {
+                       "table_name":  "specialties",
+                       "expected_rows":  12,
+                       "actual_rows":  12,
+                       "distinct_primary_keys":  12,
+                       "null_primary_keys":  0,
+                       "primary_key_valid":  true
+                   },
+                   {
+                       "table_name":  "departments",
+                       "expected_rows":  33,
+                       "actual_rows":  33,
+                       "distinct_primary_keys":  33,
+                       "null_primary_keys":  0,
+                       "primary_key_valid":  true
+                   },
+                   {
+                       "table_name":  "providers",
+                       "expected_rows":  318,
+                       "actual_rows":  318,
+                       "distinct_primary_keys":  318,
+                       "null_primary_keys":  0,
+                       "primary_key_valid":  true
+                   },
+                   {
+                       "table_name":  "patients",
+                       "expected_rows":  40520,
+                       "actual_rows":  40520,
+                       "distinct_primary_keys":  40520,
+                       "null_primary_keys":  0,
+                       "primary_key_valid":  true
+                   },
+                   {
+                       "table_name":  "encounters",
+                       "expected_rows":  1664256,
+                       "actual_rows":  1664256,
+                       "distinct_primary_keys":  1664256,
+                       "null_primary_keys":  0,
+                       "primary_key_valid":  true
+                   },
+                   {
+                       "table_name":  "diagnoses",
+                       "expected_rows":  3067344,
+                       "actual_rows":  3067344,
+                       "distinct_primary_keys":  3067344,
+                       "null_primary_keys":  0,
+                       "primary_key_valid":  true
+                   },
+                   {
+                       "table_name":  "procedures",
+                       "expected_rows":  1516524,
+                       "actual_rows":  1516524,
+                       "distinct_primary_keys":  1516524,
+                       "null_primary_keys":  0,
+                       "primary_key_valid":  true
+                   },
+                   {
+                       "table_name":  "billing",
+                       "expected_rows":  1639344,
+                       "actual_rows":  1639344,
+                       "distinct_primary_keys":  1639344,
+                       "null_primary_keys":  0,
+                       "primary_key_valid":  true
+                   }
+               ],
+    "orphaned_encounter_references":  {
+                                          "diagnoses":  0,
+                                          "procedures":  0,
+                                          "billing":  3732
+                                      },
+    "null_billing_encounter_references":  0,
+    "index_count":  8,
+    "foreign_key_count":  0,
+    "analyze_statistics":  [
+                               {
+                                   "table_name":  "billing",
+                                   "last_analyze":  "2026-12-02T15:38:55.471947+00:00"
+                               },
+                               {
+                                   "table_name":  "departments",
+                                   "last_analyze":  "2026-12-02T15:38:40.470833+00:00"
+                               },
+                               {
+                                   "table_name":  "diagnoses",
+                                   "last_analyze":  "2026-12-02T15:38:48.383895+00:00"
+                               },
+                               {
+                                   "table_name":  "encounters",
+                                   "last_analyze":  "2026-12-02T15:38:42.275707+00:00"
+                               },
+                               {
+                                   "table_name":  "patients",
+                                   "last_analyze":  "2026-12-02T15:38:40.853647+00:00"
+                               },
+                               {
+                                   "table_name":  "procedures",
+                                   "last_analyze":  "2026-12-02T15:38:49.22264+00:00"
+                               },
+                               {
+                                   "table_name":  "providers",
+                                   "last_analyze":  "2026-12-02T15:38:40.476861+00:00"
+                               },
+                               {
+                                   "table_name":  "specialties",
+                                   "last_analyze":  "2026-12-02T15:38:40.470122+00:00"
+                               }
+                           ]
+}

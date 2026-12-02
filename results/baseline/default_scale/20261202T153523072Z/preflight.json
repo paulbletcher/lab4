@@ -1,0 +1,46 @@
+{
+    "database":  "healthtech_bench_4",
+    "clinical_exists":  true,
+    "user_relations":  [
+                           {
+                               "schema":  "clinical",
+                               "name":  "specialties",
+                               "kind":  "r"
+                           },
+                           {
+                               "schema":  "clinical",
+                               "name":  "departments",
+                               "kind":  "r"
+                           },
+                           {
+                               "schema":  "clinical",
+                               "name":  "providers",
+                               "kind":  "r"
+                           },
+                           {
+                               "schema":  "clinical",
+                               "name":  "patients",
+                               "kind":  "r"
+                           },
+                           {
+                               "schema":  "clinical",
+                               "name":  "encounters",
+                               "kind":  "r"
+                           },
+                           {
+                               "schema":  "clinical",
+                               "name":  "diagnoses",
+                               "kind":  "r"
+                           },
+                           {
+                               "schema":  "clinical",
+                               "name":  "procedures",
+                               "kind":  "r"
+                           },
+                           {
+                               "schema":  "clinical",
+                               "name":  "billing",
+                               "kind":  "r"
+                           }
+                       ]
+}

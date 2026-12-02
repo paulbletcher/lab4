@@ -1,0 +1,267 @@
+{
+    "status":  "PASS",
+    "run_id":  "20261202T160730746Z",
+    "captured_at_utc":  "2026-12-02T16:25:00.4728462Z",
+    "units":  "milliseconds",
+    "benchmark_query_scale_pairs":  8,
+    "successful_cold_buffer_executions":  8,
+    "successful_warm_executions":  40,
+    "successful_untimed_priming_executions":  8,
+    "saved_execution_plans":  8,
+    "benchmark_timeouts":  0,
+    "benchmark_sql_errors":  0,
+    "timeout_seconds":  120,
+    "source_manifests":  [
+                             "results/baseline/default_scale/measurements/run_20261202T160730746Z/measurements.json",
+                             "results/baseline/3x_scale/measurements/run_20261202T160730746Z/measurements.json"
+                         ],
+    "postflight_validation":  [
+                                  {
+                                      "database":  "healthtech_bench_4",
+                                      "table_counts_unchanged":  true,
+                                      "settings_unchanged":  true,
+                                      "indexes_unchanged":  true,
+                                      "query_hashes_unchanged":  true,
+                                      "resources_before":  {
+                                                               "cpu_nano_units":  1000000000,
+                                                               "memory_bytes":  1073741824,
+                                                               "shared_memory_bytes":  67108864
+                                                           },
+                                      "resources_after":  {
+                                                              "cpu_nano_units":  1000000000,
+                                                              "memory_bytes":  1073741824,
+                                                              "shared_memory_bytes":  67108864
+                                                          }
+                                  },
+                                  {
+                                      "database":  "healthtech_bench_12",
+                                      "table_counts_unchanged":  true,
+                                      "settings_unchanged":  true,
+                                      "indexes_unchanged":  true,
+                                      "query_hashes_unchanged":  true,
+                                      "resources_before":  {
+                                                               "cpu_nano_units":  1000000000,
+                                                               "memory_bytes":  1073741824,
+                                                               "shared_memory_bytes":  67108864
+                                                           },
+                                      "resources_after":  {
+                                                              "cpu_nano_units":  1000000000,
+                                                              "memory_bytes":  1073741824,
+                                                              "shared_memory_bytes":  67108864
+                                                          }
+                                  }
+                              ],
+    "measurements":  [
+                         {
+                             "query":  "specialty_activity",
+                             "database":  "healthtech_bench_4",
+                             "scale_factor":  4,
+                             "cold_buffer_ms":  5274.976,
+                             "warm_timings_ms":  [
+                                                     2911.773,
+                                                     4018.741,
+                                                     4730.056,
+                                                     3564.37,
+                                                     3026.57
+                                                 ],
+                             "warm_median_ms":  3564.37,
+                             "execution_status":  "success",
+                             "execution_plan_location":  "results/baseline/default_scale/measurements/run_20261202T160730746Z/specialty_activity/explain_analyze_buffers.json",
+                             "table_row_counts":  {
+                                                      "specialties":  12,
+                                                      "departments":  33,
+                                                      "providers":  318,
+                                                      "patients":  40520,
+                                                      "billing":  546448,
+                                                      "diagnoses":  1022448,
+                                                      "encounters":  554752,
+                                                      "procedures":  505508
+                                                  }
+                         },
+                         {
+                             "query":  "diagnosis_procedure_combinations",
+                             "database":  "healthtech_bench_4",
+                             "scale_factor":  4,
+                             "cold_buffer_ms":  10339.846,
+                             "warm_timings_ms":  [
+                                                     9046.214,
+                                                     9093.218,
+                                                     10738.641,
+                                                     9805.943,
+                                                     14541.894
+                                                 ],
+                             "warm_median_ms":  9805.943,
+                             "execution_status":  "success",
+                             "execution_plan_location":  "results/baseline/default_scale/measurements/run_20261202T160730746Z/diagnosis_procedure_combinations/explain_analyze_buffers.json",
+                             "table_row_counts":  {
+                                                      "specialties":  12,
+                                                      "departments":  33,
+                                                      "providers":  318,
+                                                      "patients":  40520,
+                                                      "billing":  546448,
+                                                      "diagnoses":  1022448,
+                                                      "encounters":  554752,
+                                                      "procedures":  505508
+                                                  }
+                         },
+                         {
+                             "query":  "readmission_rates",
+                             "database":  "healthtech_bench_4",
+                             "scale_factor":  4,
+                             "cold_buffer_ms":  5635.914,
+                             "warm_timings_ms":  [
+                                                     5613.332,
+                                                     5699.64,
+                                                     5393.189,
+                                                     5045.608,
+                                                     5423.356
+                                                 ],
+                             "warm_median_ms":  5423.356,
+                             "execution_status":  "success",
+                             "execution_plan_location":  "results/baseline/default_scale/measurements/run_20261202T160730746Z/readmission_rates/explain_analyze_buffers.json",
+                             "table_row_counts":  {
+                                                      "specialties":  12,
+                                                      "departments":  33,
+                                                      "providers":  318,
+                                                      "patients":  40520,
+                                                      "billing":  546448,
+                                                      "diagnoses":  1022448,
+                                                      "encounters":  554752,
+                                                      "procedures":  505508
+                                                  }
+                         },
+                         {
+                             "query":  "monthly_specialty_revenue",
+                             "database":  "healthtech_bench_4",
+                             "scale_factor":  4,
+                             "cold_buffer_ms":  3678.968,
+                             "warm_timings_ms":  [
+                                                     2683.029,
+                                                     3153.098,
+                                                     2843.826,
+                                                     3101.41,
+                                                     3143.429
+                                                 ],
+                             "warm_median_ms":  3101.41,
+                             "execution_status":  "success",
+                             "execution_plan_location":  "results/baseline/default_scale/measurements/run_20261202T160730746Z/monthly_specialty_revenue/explain_analyze_buffers.json",
+                             "table_row_counts":  {
+                                                      "specialties":  12,
+                                                      "departments":  33,
+                                                      "providers":  318,
+                                                      "patients":  40520,
+                                                      "billing":  546448,
+                                                      "diagnoses":  1022448,
+                                                      "encounters":  554752,
+                                                      "procedures":  505508
+                                                  }
+                         },
+                         {
+                             "query":  "specialty_activity",
+                             "database":  "healthtech_bench_12",
+                             "scale_factor":  12,
+                             "cold_buffer_ms":  13749.281,
+                             "warm_timings_ms":  [
+                                                     13505.108,
+                                                     14200.669,
+                                                     13501.024,
+                                                     15359.314,
+                                                     13320.245
+                                                 ],
+                             "warm_median_ms":  13505.108,
+                             "execution_status":  "success",
+                             "execution_plan_location":  "results/baseline/3x_scale/measurements/run_20261202T160730746Z/specialty_activity/explain_analyze_buffers.json",
+                             "table_row_counts":  {
+                                                      "specialties":  12,
+                                                      "departments":  33,
+                                                      "providers":  318,
+                                                      "patients":  40520,
+                                                      "billing":  1639344,
+                                                      "procedures":  1516524,
+                                                      "encounters":  1664256,
+                                                      "diagnoses":  3067344
+                                                  }
+                         },
+                         {
+                             "query":  "diagnosis_procedure_combinations",
+                             "database":  "healthtech_bench_12",
+                             "scale_factor":  12,
+                             "cold_buffer_ms":  34415.095,
+                             "warm_timings_ms":  [
+                                                     31652.584,
+                                                     32878.694,
+                                                     30299.752,
+                                                     33736.318,
+                                                     30697.169
+                                                 ],
+                             "warm_median_ms":  31652.584,
+                             "execution_status":  "success",
+                             "execution_plan_location":  "results/baseline/3x_scale/measurements/run_20261202T160730746Z/diagnosis_procedure_combinations/explain_analyze_buffers.json",
+                             "table_row_counts":  {
+                                                      "specialties":  12,
+                                                      "departments":  33,
+                                                      "providers":  318,
+                                                      "patients":  40520,
+                                                      "billing":  1639344,
+                                                      "procedures":  1516524,
+                                                      "encounters":  1664256,
+                                                      "diagnoses":  3067344
+                                                  }
+                         },
+                         {
+                             "query":  "readmission_rates",
+                             "database":  "healthtech_bench_12",
+                             "scale_factor":  12,
+                             "cold_buffer_ms":  32317.932,
+                             "warm_timings_ms":  [
+                                                     33520.093,
+                                                     45286.992,
+                                                     27252.584,
+                                                     35113.928,
+                                                     28464.331
+                                                 ],
+                             "warm_median_ms":  33520.093,
+                             "execution_status":  "success",
+                             "execution_plan_location":  "results/baseline/3x_scale/measurements/run_20261202T160730746Z/readmission_rates/explain_analyze_buffers.json",
+                             "table_row_counts":  {
+                                                      "specialties":  12,
+                                                      "departments":  33,
+                                                      "providers":  318,
+                                                      "patients":  40520,
+                                                      "billing":  1639344,
+                                                      "procedures":  1516524,
+                                                      "encounters":  1664256,
+                                                      "diagnoses":  3067344
+                                                  }
+                         },
+                         {
+                             "query":  "monthly_specialty_revenue",
+                             "database":  "healthtech_bench_12",
+                             "scale_factor":  12,
+                             "cold_buffer_ms":  13937.928,
+                             "warm_timings_ms":  [
+                                                     6373.1,
+                                                     7037.873,
+                                                     6873.7,
+                                                     6553.99,
+                                                     6397.926
+                                                 ],
+                             "warm_median_ms":  6553.99,
+                             "execution_status":  "success",
+                             "execution_plan_location":  "results/baseline/3x_scale/measurements/run_20261202T160730746Z/monthly_specialty_revenue/explain_analyze_buffers.json",
+                             "table_row_counts":  {
+                                                      "specialties":  12,
+                                                      "departments":  33,
+                                                      "providers":  318,
+                                                      "patients":  40520,
+                                                      "billing":  1639344,
+                                                      "procedures":  1516524,
+                                                      "encounters":  1664256,
+                                                      "diagnoses":  3067344
+                                                  }
+                         }
+                     ],
+    "cache_limitation":  "Cold-buffer only; OS caches may remain warm after container restart",
+    "scaling_limitation":  "Reused patient IDs and encounter dates may disproportionately increase readmission joins",
+    "official_measurement_template":  "Not found; local JSON format used provisionally"
+}

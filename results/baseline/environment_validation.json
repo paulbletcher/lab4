@@ -1,0 +1,25 @@
+{
+    "captured_at_utc":  "2026-12-02T15:35:51.4392743Z",
+    "container":  "healthtech_de04",
+    "postgres_version":  "16.15 (Debian 16.15-1.pgdg13+2)",
+    "cpu_nano_units":  1000000000,
+    "memory_bytes":  1073741824,
+    "shared_memory_bytes":  67108864,
+    "mounts":  [
+                   {
+                       "Type":  "bind",
+                       "Destination":  "/lab/data",
+                       "RW":  false
+                   },
+                   {
+                       "Type":  "bind",
+                       "Destination":  "/lab/sql/00_setup",
+                       "RW":  false
+                   },
+                   {
+                       "Type":  "volume",
+                       "Destination":  "/var/lib/postgresql/data",
+                       "RW":  true
+                   }
+               ]
+}

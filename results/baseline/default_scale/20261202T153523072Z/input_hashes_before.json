@@ -1,0 +1,106 @@
+[
+    {
+        "path":  "data/billing.csv",
+        "sha256":  "78641427F064B73076BA5544A72D700AC358FE769464561C113DB10F7067B833"
+    },
+    {
+        "path":  "data/departments.csv",
+        "sha256":  "E93F6EC3E414E1E4FA8648D504A0B3C38B0E9BE7A4A3575CB23FA836939BC7D8"
+    },
+    {
+        "path":  "data/diagnoses.csv",
+        "sha256":  "B426175DEDA1ACF066D6AD46284B56145629FA1BDFE329B538D78B0E0112930B"
+    },
+    {
+        "path":  "data/encounters.csv",
+        "sha256":  "B77CED09CEF3522CA5C03A188DC8C3D5D70F8EFE63487149C4F3D3270B092312"
+    },
+    {
+        "path":  "data/patients.csv",
+        "sha256":  "13CD195C5CA7ECEE5A29C60D878349FFBAF0A3E6ACEE4705AF613D119015AD5A"
+    },
+    {
+        "path":  "data/procedures.csv",
+        "sha256":  "E075A0EA8B48D52217A3D06CB7F3DF7041324446323CE23E7931E361B2ABD47F"
+    },
+    {
+        "path":  "data/providers.csv",
+        "sha256":  "4B9FE7CF65B34FD84703D029312DEA6469C195E81397784AA8AF04AFD4264EC3"
+    },
+    {
+        "path":  "data/scaled/factor_4/billing.csv",
+        "sha256":  "976799C35E11D536AA5BAF22E22326F0F6C77E6626871F682D2A859EC62772BB"
+    },
+    {
+        "path":  "data/scaled/factor_4/departments.csv",
+        "sha256":  "E93F6EC3E414E1E4FA8648D504A0B3C38B0E9BE7A4A3575CB23FA836939BC7D8"
+    },
+    {
+        "path":  "data/scaled/factor_4/diagnoses.csv",
+        "sha256":  "E81DB7BEEEDC8A84E1F46029E77FA4F98BD256DCE4BD0B7D68AD3EFDDDECCCDF"
+    },
+    {
+        "path":  "data/scaled/factor_4/encounters.csv",
+        "sha256":  "A463675F533CA097A401A2FFE56F019E03669F841237B38C039DF16473D4E7F0"
+    },
+    {
+        "path":  "data/scaled/factor_4/patients.csv",
+        "sha256":  "13CD195C5CA7ECEE5A29C60D878349FFBAF0A3E6ACEE4705AF613D119015AD5A"
+    },
+    {
+        "path":  "data/scaled/factor_4/procedures.csv",
+        "sha256":  "79B86B67B98A35E61861C0FD4F7D29268860BBC60301906CD6B74C21FAE3B037"
+    },
+    {
+        "path":  "data/scaled/factor_4/providers.csv",
+        "sha256":  "4B9FE7CF65B34FD84703D029312DEA6469C195E81397784AA8AF04AFD4264EC3"
+    },
+    {
+        "path":  "data/scaled/factor_4/specialties.csv",
+        "sha256":  "61FF4B7BA94D69F55B2AE699B633228436A80E2704496401DF08093C84BA8342"
+    },
+    {
+        "path":  "data/source/billing.csv",
+        "sha256":  "78641427F064B73076BA5544A72D700AC358FE769464561C113DB10F7067B833"
+    },
+    {
+        "path":  "data/source/departments.csv",
+        "sha256":  "E93F6EC3E414E1E4FA8648D504A0B3C38B0E9BE7A4A3575CB23FA836939BC7D8"
+    },
+    {
+        "path":  "data/source/diagnoses.csv",
+        "sha256":  "B426175DEDA1ACF066D6AD46284B56145629FA1BDFE329B538D78B0E0112930B"
+    },
+    {
+        "path":  "data/source/encounters.csv",
+        "sha256":  "B77CED09CEF3522CA5C03A188DC8C3D5D70F8EFE63487149C4F3D3270B092312"
+    },
+    {
+        "path":  "data/source/patients.csv",
+        "sha256":  "13CD195C5CA7ECEE5A29C60D878349FFBAF0A3E6ACEE4705AF613D119015AD5A"
+    },
+    {
+        "path":  "data/source/procedures.csv",
+        "sha256":  "E075A0EA8B48D52217A3D06CB7F3DF7041324446323CE23E7931E361B2ABD47F"
+    },
+    {
+        "path":  "data/source/providers.csv",
+        "sha256":  "4B9FE7CF65B34FD84703D029312DEA6469C195E81397784AA8AF04AFD4264EC3"
+    },
+    {
+        "path":  "data/source/specialties.csv",
+        "sha256":  "61FF4B7BA94D69F55B2AE699B633228436A80E2704496401DF08093C84BA8342"
+    },
+    {
+        "path":  "data/specialties.csv",
+        "sha256":  "61FF4B7BA94D69F55B2AE699B633228436A80E2704496401DF08093C84BA8342"
+    },
+    {
+        "path":  "sql/00_setup/load.sql",
+        "sha256":  "07722D89BD8E62DAEF95378CE2F9A89E7AADB2AD3078D0339D120CEE34DED58D"
+    },
+    {
+        "path":  "sql/00_setup/schema.sql",
+        "sha256":  "DB0F42EE9B080F35BA5BACD3A4C7621A5A11DADA3D832B287D4F4251391064E5"
+    }
+]

@@ -1,0 +1,22 @@
+{
+    "status":  "PASS",
+    "captured_at_utc":  "2026-12-02T15:41:44.3704423Z",
+    "factor_4_inputs_unchanged_across_load_and_recovery":  true,
+    "factor_12_inputs_unchanged":  true,
+    "original_inputs_unchanged_across_both_loads":  true,
+    "distinct_input_files_checked":  34,
+    "original_csv_and_sql_files_checked_across_both_loads":  18,
+    "original_database_total_rows":  698172,
+    "original_orphaned_billing_references":  311,
+    "original_table_counts_unchanged":  true,
+    "cpu_nano_units":  1000000000,
+    "memory_bytes":  1073741824,
+    "shared_memory_bytes":  67108864,
+    "container_limits_unchanged":  true,
+    "benchmark_databases_validated":  [
+                                          "healthtech_bench_4",
+                                          "healthtech_bench_12"
+                                      ],
+    "factor_4_reload_safely_skipped":  true,
+    "performance_benchmark_started":  false
+}

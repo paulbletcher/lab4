@@ -1,0 +1,16 @@
+{
+    "status":  "PASS",
+    "started_at_utc":  "2026-12-02T15:36:18.0494722Z",
+    "completed_at_utc":  "2026-12-02T15:40:04.0954136Z",
+    "factor":  12,
+    "database":  "healthtech_bench_12",
+    "database_created":  false,
+    "schema_created":  true,
+    "action":  "loaded_empty_database",
+    "total_rows":  7928351,
+    "size_bytes":  892279831,
+    "size_pretty":  "851 MB",
+    "orphaned_billing_references":  3732,
+    "inputs_unchanged":  true,
+    "performance_benchmark_started":  false
+}

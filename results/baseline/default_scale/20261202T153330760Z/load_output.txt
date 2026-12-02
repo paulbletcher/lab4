@@ -1,0 +1,21 @@
+psql:/lab/sql/00_setup/schema.sql:6: NOTICE:  00000
+Time: 0.144 ms
+Time: 6.376 ms
+Time: 3.056 ms
+Time: 7.000 ms
+Time: 347.859 ms
+Time: 6658.660 ms (00:06.659)
+Time: 11470.667 ms (00:11.471)
+Time: 4872.100 ms (00:04.872)
+Time: 4558.808 ms (00:04.559)
+Time: 1419.154 ms (00:01.419)
+billing|546448
+departments|33
+diagnoses|1022448
+encounters|554752
+patients|40520
+procedures|505508
+providers|318
+specialties|12
+Time: 554.554 ms
+Time: 2.981 ms

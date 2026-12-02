@@ -1,0 +1,17 @@
+{
+    "database":  "healthtech",
+    "captured_at_utc":  "2026-12-02T15:41:43.29036+00:00",
+    "tables":  {
+                   "specialties":  12,
+                   "departments":  33,
+                   "providers":  318,
+                   "patients":  40520,
+                   "billing":  136612,
+                   "procedures":  126377,
+                   "diagnoses":  255612,
+                   "encounters":  138688
+               },
+    "orphaned_billing":  311,
+    "total_rows":  698172,
+    "verification_mode":  "BEGIN READ ONLY plus default_transaction_read_only=on; aggregate queries only"
+}

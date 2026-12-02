@@ -1,0 +1,37 @@
+{
+    "value":  [
+                  {
+                      "table_name":  "specialties",
+                      "row_count":  12
+                  },
+                  {
+                      "table_name":  "departments",
+                      "row_count":  33
+                  },
+                  {
+                      "table_name":  "providers",
+                      "row_count":  318
+                  },
+                  {
+                      "table_name":  "patients",
+                      "row_count":  40520
+                  },
+                  {
+                      "table_name":  "billing",
+                      "row_count":  546448
+                  },
+                  {
+                      "table_name":  "encounters",
+                      "row_count":  554752
+                  },
+                  {
+                      "table_name":  "procedures",
+                      "row_count":  505508
+                  },
+                  {
+                      "table_name":  "diagnoses",
+                      "row_count":  1022448
+                  }
+              ],
+    "Count":  8
+}

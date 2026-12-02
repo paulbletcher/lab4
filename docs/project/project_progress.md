@@ -158,3 +158,305 @@ Limitations:
 
 Formal performance measurements will be conducted
 during Phase 2, Task 2.
+
+### Phase 2 — Task 2: Dataset Scaling and Validation
+
+Status: Scaling and validation completed.
+
+Implemented scale_up.py to generate larger datasets
+for performance benchmarking.
+
+The default scale factor of 4 was selected to approximate
+HealthTech's expected volume of half a million encounters.
+
+Factor 12 was selected to satisfy the requirement of
+testing at three times the default scale.
+
+Dataset sizes (totals reverified against PostgreSQL on 2026-12-02):
+
+- Original: 698,172 total rows.
+- Factor 4: 2,670,039 total rows.
+- Factor 12: 7,928,351 total rows.
+
+Both scaled datasets passed validation:
+
+- Expected activity row counts confirmed.
+- No duplicate activity primary keys.
+- Reference tables unchanged.
+- Existing orphaned billing references preserved
+  proportionally.
+- No additional orphaned encounter references detected.
+
+The scaling approach reuses existing patients, providers
+and dates. Generated records are intended for performance
+testing, not clinical analysis.
+
+Validation script: scripts/validate_scaled.py
+
+Original source CSV files remain unchanged.
+
+### Phase 2 — Task 2: Benchmark Database Preparation
+
+Status: Dataset loading and database validation completed on
+2026-12-02 (UTC). Performance benchmarking has not started.
+
+Initial inspection found that healthtech_bench_4 and
+healthtech_bench_12 already existed, but neither contained
+user tables or a clinical schema. Both databases were reused;
+no database creation was necessary during this execution.
+
+Implemented scripts/load_scaled.ps1 for factors 4 and 12.
+The script derives the benchmark database name from the factor,
+creates the database only if absent, and verifies the connected
+database before executing the supplied schema.sql. Because
+schema.sql contains DROP SCHEMA, it is executed only when the
+clinical schema is absent. An existing schema is never dropped.
+
+The loader reads the supplied load.sql and replaces only its
+CSV path literals in memory, targeting the appropriate
+/lab/data/scaled/factor_N/ directory. The supplied SQL files
+and all CSV files remain unchanged. Schema initialization and
+COPY loading run in one transaction, with a second emptiness
+check under table locks before COPY. Existing populated
+databases are inspected and validated before skipping the
+load; unexpected schemas, partial data or failed validation
+cause the script to stop without attempting a reload.
+
+Executed the two dataset loads sequentially: factor 4 first,
+then factor 12. ANALYZE completed for all eight clinical tables
+in both databases, with last_analyze timestamps retained in
+the validation evidence.
+
+Verified actual row counts:
+
+| Table | Original healthtech | Factor 4 | Factor 12 |
+| --- | ---: | ---: | ---: |
+| specialties | 12 | 12 | 12 |
+| departments | 33 | 33 | 33 |
+| providers | 318 | 318 | 318 |
+| patients | 40,520 | 40,520 | 40,520 |
+| encounters | 138,688 | 554,752 | 1,664,256 |
+| diagnoses | 255,612 | 1,022,448 | 3,067,344 |
+| procedures | 126,377 | 505,508 | 1,516,524 |
+| billing | 136,612 | 546,448 | 1,639,344 |
+| **Total** | **698,172** | **2,670,039** | **7,928,351** |
+
+All benchmark table counts match the expected values. The
+previously documented total row counts were already correct;
+they have now been confirmed against database counts. The
+original database was inspected using read-only aggregate
+queries and was not modified or reloaded.
+
+Database sizes measured after loading and ANALYZE, using
+pg_database_size(current_database()):
+
+| Database | Size in bytes | PostgreSQL display |
+| --- | ---: | ---: |
+| healthtech_bench_4 | 310,377,495 | 296 MB |
+| healthtech_bench_12 | 892,279,831 | 851 MB |
+
+These are database-level sizes, including tables, primary-key
+indexes, catalogs and other database storage overhead. The
+JSON evidence records the UTC measurement timestamps.
+
+Validation confirmed:
+
+- All eight tables in each benchmark database have valid
+  primary-key indexes; every primary key is distinct and
+  non-NULL, with zero duplicate primary keys.
+- Orphaned billing encounter references remain at 1,244 for
+  factor 4 and 3,732 for factor 12, matching 311 original
+  orphaned billing records multiplied by the scale factor.
+- Diagnoses and procedures have zero orphaned encounter
+  references at both scales. Billing encounter references
+  contain no NULL values.
+- Each benchmark schema contains exactly eight indexes,
+  all belonging to the original primary keys, and no foreign
+  keys. No indexes, constraints or data-cleaning rules were added.
+- SHA256 checks before and after execution confirm that the
+  original CSVs, scaled CSVs and supplied SQL files are unchanged.
+- Docker remains limited to 1 CPU and 1 GiB of memory, with
+  the CSV and setup SQL bind mounts read-only. PostgreSQL
+  resource limits and configuration were not changed.
+
+Error encountered and resolution:
+
+The first factor-4 load committed successfully, but its combined
+post-load validation query failed with SQLSTATE 53100. A direct
+read-only reproduction reported that PostgreSQL could not resize
+a shared-memory segment because no space remained. Docker's
+/dev/shm is 64 MiB; the data volume still had 952 GiB available.
+The combined validation query exceeded the available
+shared-memory capacity.
+
+Changed only the validation reference checks to correlated
+primary-key probes using OFFSET 0, avoiding the shared-memory
+allocation without changing server settings, Docker limits,
+indexes or baseline business queries. Reran the factor-4 loader:
+it detected the committed records, validated them and skipped
+reloading. The revised validator subsequently passed for both
+scales. The original failed-run evidence is retained alongside
+its error-resolution record. No unresolved loading or validation
+issues remain.
+
+Usage from the project root:
+
+```powershell
+powershell -NoProfile -File scripts/load_scaled.ps1 -Factor 4
+powershell -NoProfile -File scripts/load_scaled.ps1 -Factor 12
+```
+
+Evidence locations:
+
+- [Factor-4 initial load and resolved validation failure](../../results/baseline/default_scale/20261202T153330760Z/)
+- [Factor-4 successful validation and skipped reload](../../results/baseline/default_scale/20261202T153523072Z/summary.json)
+- [Factor-4 table, key, reference and ANALYZE measurements](../../results/baseline/default_scale/20261202T153523072Z/database_validation.json)
+- [Factor-12 successful load and validation](../../results/baseline/3x_scale/20261202T153618049Z/summary.json)
+- [Factor-12 table, key, reference and ANALYZE measurements](../../results/baseline/3x_scale/20261202T153618049Z/database_validation.json)
+- [Docker and PostgreSQL environment](../../results/baseline/environment_validation.json)
+- [Read-only original database counts](../../results/baseline/source_database_verification.json)
+- [Final preservation checks](../../results/baseline/postflight_validation.json)
+
+Each run retains aggregate-only preflight information, input
+hashes and validation SQL. Successful load transactions also
+retain the generated load SQL and its aggregate output. The
+timing output from supplied load.sql describes loading and
+setup only; it is not a business-query performance benchmark.
+No clinical records or credentials were exported. No Git
+commits, pushes, query optimization or performance benchmarking
+were performed.
+
+### Phase 2 — Task 2: Baseline Measurement Methodology
+
+On 2026-12-02 the user reviewed the measurement methodology and
+authorized a provisional cold-buffer procedure. The official
+programme shared measurement template and official cold-run
+instructions were not found in the project. Local JSON evidence
+is used provisionally; the procedure below comes from the user's
+explicit instructions, rather than the missing programme material.
+
+Implemented scripts/run_measurements.ps1 with Prepare and Run
+modes. Prepare generates reviewable SQL and manifests without
+database access. Run requires -ProcedureReviewed. The authorized
+baseline invocation is:
+
+```powershell
+powershell -NoProfile -File scripts/run_measurements.ps1 -Mode Run -ProcedureReviewed -TimeoutSeconds 120
+```
+
+The runner processes scale factors 4 and 12, and all four queries,
+sequentially. A project-wide file lock prevents overlapping runner
+instances, and database activity guards reject observable competing
+client work. Other applications must also remain idle; the runner
+cannot prevent an unrelated application from starting work later.
+
+For each query/database pair:
+
+1. Verify the approved benchmark database identity and check for
+   competing client work before restarting.
+2. Restart only the existing local healthtech_de04 container,
+   without deleting containers, volumes or data.
+3. Poll pg_isready until ready, with a configurable readiness
+   deadline (90 seconds by default).
+4. Open a psql session and execute the unchanged original reporting
+   statement as the cold-buffer measurement. Only target/activity
+   guards that read system metadata precede it after restart;
+   no clinical/reporting table scans or priming runs occur first.
+5. Execute one untimed priming run, then exactly five warm runs
+   in the same psql session.
+6. Calculate the numeric median only when all five warm executions
+   succeed; otherwise leave the median NULL.
+7. Execute EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) separately and
+   retain the executed plan when successful.
+
+Database sizes, exact table counts, current relevant settings,
+indexes and ANALYZE timestamps are collected before the first
+restart at each scale. CPU, memory and shared-memory limits are
+recorded before and after each scale. Original query SHA256 hashes
+are recorded and checked repeatedly. Every original reporting
+statement is preserved verbatim in generated execution SQL, with
+no LIMIT, outer COUNT wrapper, added indexes or optimization.
+
+PostgreSQL restart resets its shared buffer cache but does not
+guarantee operating-system caches are cleared. These measurements
+are labelled cold-buffer, not fully cold-disk timings. No operating-
+system cache-clearing commands are used.
+
+psql's timing facility measures only the reporting statement,
+excluding BEGIN, target/activity guards, COMMIT, connection setup,
+restart and readiness. Its elapsed time includes server processing,
+result transfer and psql client handling. Report output is discarded
+inside the container with `\o /dev/null`. The instrumented plan's
+Execution Time is recorded separately and excluded from the warm
+median. All reporting executions use read-only transactions.
+
+TimeoutSeconds defaults to 120 seconds and is configurable. A
+client-side watchdog covers each execution stage, including guard
+and output handling. At its deadline the runner cancels only its
+own uniquely named backend through pg_cancel_backend, with a
+30-second cancellation grace period. It does not set statement_timeout
+or change any PostgreSQL configuration. A timed-out execution has
+NULL elapsed_ms even if psql emits a duration while canceling.
+Control SQL has a separate 20-second process timeout and 5-second
+kill grace. Recoverable SQL failures are recorded and the remaining
+stages are attempted; broken sessions mark later stages not attempted.
+Only this runner's connection may be terminated during cleanup.
+
+Each stage retains its status, SQLSTATE, timeout flag, UTC timestamps
+and actual timing when successful. Shared-memory/storage errors,
+cancellations and failed executions are retained as failures, with
+no substitute timings. Evidence is checkpointed after each stage.
+Clinical report rows and credentials are not persisted.
+
+The scaled datasets reuse existing patient IDs and encounter dates.
+This can increase readmission self-join workloads disproportionately
+as encounter copies increase. Timing comparisons describe the
+synthetic datasets and should not be interpreted as general linear
+scaling estimates for additional unique patients or date ranges.
+
+For reuse with the reporting layer, the runner supports Layer,
+QueryDirectory, SchemaName and TableNames parameters, plus the
+allowlisted healthtech_reporting database prefix. The reporting
+query contract remains one SELECT/WITH statement inside a read-only
+transaction. Reporting runs have a separate results/reporting output
+root. Baseline and reporting runs share the same concurrency lock.
+
+PostgreSQL facility references:
+
+- [psql output redirection and statement timing](https://www.postgresql.org/docs/16/app-psql.html)
+- [EXPLAIN ANALYZE and BUFFERS](https://www.postgresql.org/docs/16/sql-explain.html)
+- [Backend query cancellation](https://www.postgresql.org/docs/16/functions-admin.html)
+
+### Phase 2 — Task 2: Baseline Benchmark Results
+
+Status: Completed successfully on 2026-12-02 (UTC), using the reviewed provisional cold-buffer procedure and a 120-second execution-stage deadline.
+
+All eight query/scale combinations completed successfully: eight cold-buffer executions, eight untimed priming executions, forty warm executions, and eight separate executed JSON plans with BUFFERS. All 64 reporting-statement executions succeeded. No baseline execution timed out or reported a shared-memory or other SQL error. No failed timing was substituted or excluded from a warm median.
+
+Actual statement timings below are in milliseconds. Warm timings are listed in execution order; medians use all five successful warm timings. Full precision, per-stage UTC timestamps, restart/readiness evidence, original SQL hashes, database row counts and plan locations are retained in the JSON evidence.
+
+| Query | Factor | Cold-buffer ms | Warm 1–5 ms | Warm median ms | Status |
+| --- | ---: | ---: | --- | ---: | --- |
+| specialty_activity | 4 | 5274.976 | 2911.773, 4018.741, 4730.056, 3564.370, 3026.570 | 3564.370 | Success |
+| diagnosis_procedure_combinations | 4 | 10339.846 | 9046.214, 9093.218, 10738.641, 9805.943, 14541.894 | 9805.943 | Success |
+| readmission_rates | 4 | 5635.914 | 5613.332, 5699.640, 5393.189, 5045.608, 5423.356 | 5423.356 | Success |
+| monthly_specialty_revenue | 4 | 3678.968 | 2683.029, 3153.098, 2843.826, 3101.410, 3143.429 | 3101.410 | Success |
+| specialty_activity | 12 | 13749.281 | 13505.108, 14200.669, 13501.024, 15359.314, 13320.245 | 13505.108 | Success |
+| diagnosis_procedure_combinations | 12 | 34415.095 | 31652.584, 32878.694, 30299.752, 33736.318, 30697.169 | 31652.584 | Success |
+| readmission_rates | 12 | 32317.932 | 33520.093, 45286.992, 27252.584, 35113.928, 28464.331 | 33520.093 | Success |
+| monthly_specialty_revenue | 12 | 13937.928 | 6373.100, 7037.873, 6873.700, 6553.990, 6397.926 | 6553.990 | Success |
+
+Read-only postflight checks confirmed unchanged benchmark table counts, index definitions and recorded PostgreSQL settings. All original reporting-query SHA256 hashes match the pre-run values; the executed runner hash also matches its saved provenance. Container limits remained 1 CPU, 1 GiB RAM and 64 MiB shared memory. The original healthtech database was never an SQL target, and neither source records nor query files were modified. No indexes, optimizations, configuration changes, volume deletion, Git commits or pushes were performed.
+
+A separate post-benchmark watchdog safety check executed SELECT pg_sleep(3) with a one-second client deadline. It was canceled with SQLSTATE 57014, recorded NULL as its valid elapsed timing, and the same session subsequently executed SELECT 1 successfully. This intentional safety-test cancellation is excluded from every baseline timing and failure count.
+
+The missing official shared measurement template, potentially warm OS caches, reused patient IDs/dates, and inability to exclude all unrelated background activity remain methodological limitations. No optimization recommendations are made at this stage.
+
+Evidence:
+
+- [Combined actual measurements and postflight verification](../../results/baseline/benchmark_summary_20261202T160730746Z.json)
+- [Factor-4 execution manifest](../../results/baseline/default_scale/measurements/run_20261202T160730746Z/measurements.json)
+- [Factor-12 execution manifest](../../results/baseline/3x_scale/measurements/run_20261202T160730746Z/measurements.json)
+- [Separate watchdog safety validation](../../results/baseline/safety_checks_20261202T160730746Z/safety_validation.json)
+
+Each query directory contains the generated stage SQL, cold/prime/warm/plan JSON execution records and explain_analyze_buffers.json. The programme template was not invented; the local JSON schema remains provisional.

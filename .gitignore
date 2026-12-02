@@ -35,6 +35,25 @@ venv/
 /logs/
 *.log
 
+# Local baseline runner artifacts; retain manifests, plans and validation evidence.
+/results/baseline/.measurement.lock
+/results/baseline/*/measurements/prepared_*/
+/results/baseline/*/measurements/run_*/*/*.sql
+
+# These stage records are fully embedded in each run's measurements.json.
+/results/baseline/*/measurements/run_*/*/cold.json
+/results/baseline/*/measurements/run_*/*/prime.json
+/results/baseline/*/measurements/run_*/*/warm_[1-5].json
+/results/baseline/*/measurements/run_*/*/plan.json
+
+# Generated loader SQL and temporary watchdog probes.
+/results/baseline/*/20*/prepared_load.sql
+/results/baseline/*/20*/validation.sql
+/results/baseline/safety_checks_*/*_probe.sql
+
+# Optional local archive; moving files here requires a separate cleanup approval.
+/results/baseline/.local/
+
 # Editor and operating-system files
 .vscode/
 .idea/

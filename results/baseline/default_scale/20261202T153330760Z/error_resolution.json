@@ -1,0 +1,8 @@
+{
+    "sqlstate":  "53100",
+    "observed_error":  "could not resize shared memory segment to 1048576 bytes: No space left on device",
+    "shared_memory_bytes":  67108864,
+    "data_volume_available_at_diagnosis":  "952G",
+    "phase":  "Post-load aggregate validation; load transaction had already committed",
+    "resolution":  "Use correlated indexed encounter existence probes with OFFSET 0 in validation SQL; preserve server settings and baseline business queries. Revalidate existing records and skip reloading."
+}

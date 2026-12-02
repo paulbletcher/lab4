@@ -1,0 +1,12 @@
+{
+    "kind":  "Safety validation only; not baseline measurement evidence",
+    "status":  "PASS",
+    "captured_at_utc":  "2026-12-02T16:23:48.5451615Z",
+    "probe_sql":  "SELECT pg_sleep(3)",
+    "client_timeout_seconds":  1,
+    "observed_status":  "timeout",
+    "observed_sqlstate":  "57014",
+    "timeout_elapsed_ms":  null,
+    "session_recovered_after_cancellation":  true,
+    "server_settings_changed":  false
+}

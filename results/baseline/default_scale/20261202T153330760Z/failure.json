@@ -1,0 +1,6 @@
+{
+    "status":  "FAIL",
+    "database":  "healthtech_bench_4",
+    "timestamp_utc":  "2026-12-02T15:34:19.0810369Z",
+    "error":  "psql failed against healthtech_bench_4 (exit 3; SQLSTATE: 53100). Native details suppressed."
+}
