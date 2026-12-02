@@ -480,3 +480,33 @@ The document addresses parallel averages, overlapping/inclusive timings, cumulat
 This was an offline documentation task. No SQL was executed; no database contents, indexes, PostgreSQL settings, original SQL or benchmark evidence were modified. No optimization, staging, commit or push was performed.
 
 Remaining Phase 2 activities: complete the documented data-quality diagnosis and business-impact assessment, reconcile reporting assumptions/exclusions, and consolidate baseline findings for architecture/design work. The official programme measurement template and cold-run instructions remain unavailable; reconcile provisional evidence if later supplied. Baseline benchmarking and this plan study are complete; the broader Phase 2 assessment is not declared complete here.
+
+### Phase 2 - Task 3: Data Quality and Integrity Investigation
+
+Status: Completed against original healthtech.clinical on 2026-12-02 (UTC); consolidated findings await user review. Phase 3 has not begun.
+
+Implemented [01_data_quality_investigation.sql](../../sql/03_data_quality/01_data_quality_investigation.sql), one consolidated target-guarded REPEATABLE READ READ ONLY investigation. The final batch completed 29 aggregate evidence sections without SQL errors or timeout. Existing relationship/normalization checks were reused, and their key counts reconciled rather than unnecessarily reimplemented.
+
+Created:
+
+- [Consolidated findings](../diagnosis/data_quality_findings.md): seventeen classified findings, detection/evidence/counts/percentages, business/reporting impact, risk priorities, overlap and evidence limitations.
+- [Provider history recoverability](../architecture/provider_history_recoverability.md): measured monthly coverage, recoverable event observations, confidence and unrecoverable assignment periods.
+- [Execution evidence](../../results/data_quality/investigation.json) and [validation/preservation evidence](../../results/data_quality/validation.json).
+
+Main results:
+
+- Remaining provider specialty/department and procedure-provider relationships are fully valid. Encounter departments have 57,434 NULLs and zero orphans; 81,254 valid references remain.
+- Across all 50 columns, NULLs occur only in patient sex (3,372), encounter discharge (565) and encounter department (57,434). No empty/whitespace-only strings occur; 277 patient last names have edge whitespace. No patient names or DOBs were exported.
+- Complete exact duplicate candidates: 115 core-demographic patient groups (230 rows), 111 including location (222 rows), 261 encounter groups (522 rows), 2,100 diagnosis groups (4,200 rows), and 420 billing groups (840 rows). No duplicate NPI/procedure keys were found. Case/edge-whitespace comparison produces 392 location-demographic patient groups (784 rows). These are candidates, not confirmed duplicates.
+- Sex representations mix case, labels and numeric codes; numeric mappings are unresolved. Seventeen diagnosis code families contain punctuation variants. No source categories/codes were changed.
+- There are 180 reversed encounter intervals, 1,645 registrations before DOB and 139 encounters before matched DOB. All 314 diagnosis-after-discharge and 159 procedure-after-discharge flags belong to reversed encounter intervals; none occur on nonreversed intervals.
+- The original 132,249 eligible readmission encounters reconcile: exclusions are 95 orphan patients, 565 missing discharges, 180 reversed intervals and 5,599 insufficient follow-up. Planned/transfer/expired dispositions remain definition limitations requiring clinical review.
+- Billing screens find 141 negative charges within 577 payment-above-charge rows, and 36,256 paid-labelled rows below positive charge amounts. Partial payments/credits/status lifecycle remain unresolved; no fraud/error assumption is made. Orphan billing remains 311 records/636,177.56 charges/zero payments.
+- Coverage gaps overlap: 2,806 encounters lack all three child types; another 51,346 lack procedures only. There are 1,515 encounters with multiple true primary diagnoses; primary flags have no NULLs. The 208 procedure/encounter provider differences have no cases with both providers valid.
+- Department history is absent from September 2024-June 2025. July 2025-August 2026 contains 81,106 valid dated provider/department observations; 29 providers have multiple departments, with 50 ambiguous provider-days and 98 multi-department provider-months. No local history/audit snapshots were found. Full effective-dated assignments cannot be reconstructed from these observations.
+
+Validation: 22 assertions passed, including totals/partitions, previous reporting reconciliation, source snapshot digests and an independent post-transaction digest check. All 132 protected existing SQL/script/source-CSV/baseline-JSON files match their pre-investigation hashes. The final evidence records the executed SQL hash and source-only target. The stopped existing container was started; no container recreation, configuration/resource change or volume deletion occurred.
+
+No original records, CSVs, schema, indexes, PostgreSQL settings, reporting queries, benchmark evidence or reporting architecture were modified. No staging, commit or push was performed.
+
+Remaining before moving forward: user review of consolidated findings and unresolved business semantics (duplicate adjudication, code/sex mappings, billing lifecycle/credits, primary diagnosis grain, clinical readmission definition and authoritative provider history). The standalone programme brief was unavailable; README roadmap/business requirements were used. Task 3 investigation is complete within available evidence; unresolved interpretations are explicitly documented rather than fabricated.
