@@ -460,3 +460,23 @@ Evidence:
 - [Separate watchdog safety validation](../../results/baseline/safety_checks_20261202T160730746Z/safety_validation.json)
 
 Each query directory contains the generated stage SQL, cold/prime/warm/plan JSON execution records and explain_analyze_buffers.json. The programme template was not invented; the local JSON schema remains provisional.
+
+### Phase 2 — Task 2: Execution-Plan Study
+
+Status: All eight saved baseline execution plans analyzed and documented on 2026-12-02 (UTC).
+
+Expanded [execution_plan_study_notes.md](execution_plan_study_notes.md) into the comprehensive study document for all four queries at factors 4 and 12. Every plan has the same eight-part analysis, actual JSON row/timing/buffer/storage values and source links. Included four scale comparisons, an eight-plan summary separating EXPLAIN execution from official cold-buffer/warm-median measurements, beginner terminology, lessons and available prompts. All eight original JSON plans were reopened. The earlier abbreviated note's factor-4 diagnosis/procedure estimate is corrected to 931,688 estimated versus 948,072 actual joined rows.
+
+Main observations:
+
+- All eight plans use sequential table access. Specialty Activity changes from serial to parallel input at factor 12, with final aggregation still serial. Estimated groups remain 315,360 versus 864 actual; sort space grows from 26,104 to a combined reported 78,328 kB.
+- Diagnosis/Procedure Combinations retains two shared parallel hash joins. Whole joined rows grow from 948,072 to 2,844,216, with both hashes increasing from four to sixteen batches. Temporary reads/writes grow from 11,965/12,053 to 47,474/47,772. Final groups are estimated exactly at 555.
+- Readmission Rates keeps its main patient self-join serial. Qualifying pairs grow ninefold, from 699,264 to 6,293,376, while eligible discharges grow threefold. Reused patient IDs/dates make this a synthetic scaling limitation. Deduplication grows from 5 to 21 batches and from 3,728 to 109,960 kB reported disk usage.
+- Monthly Specialty Revenue changes from sorting detail before partial sorted aggregation to partial hashed aggregation before an in-memory state sort. At factor 12 the partial aggregate uses one batch, 657 kB memory and zero disk; the encounter join still uses sixteen batches and generates temporary I/O.
+- Separate EXPLAIN execution times (factor 4 / factor 12, ms): Specialty Activity 3,375.878 / 14,254.755; Diagnosis/Procedure Combinations 9,864.297 / 45,218.026; Readmission Rates 7,830.988 / 36,025.205; Monthly Specialty Revenue 3,172.395 / 8,855.760. These instrumented results do not replace official cold-buffer/warm-median values above.
+
+The document addresses parallel averages, overlapping/inclusive timings, cumulative buffers, temporary I/O versus disk footprint, shared/private hashes and JIT differences. It preserves three available earlier analysis prompts and the supplied factor-12 diagnosis/procedure prompt. Historical readmission/revenue prompts were unavailable and were not invented. No plan was missing or unreadable.
+
+This was an offline documentation task. No SQL was executed; no database contents, indexes, PostgreSQL settings, original SQL or benchmark evidence were modified. No optimization, staging, commit or push was performed.
+
+Remaining Phase 2 activities: complete the documented data-quality diagnosis and business-impact assessment, reconcile reporting assumptions/exclusions, and consolidate baseline findings for architecture/design work. The official programme measurement template and cold-run instructions remain unavailable; reconcile provisional evidence if later supplied. Baseline benchmarking and this plan study are complete; the broader Phase 2 assessment is not declared complete here.
