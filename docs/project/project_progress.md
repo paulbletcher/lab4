@@ -229,17 +229,17 @@ the validation evidence.
 
 Verified actual row counts:
 
-| Table | Original healthtech | Factor 4 | Factor 12 |
-| --- | ---: | ---: | ---: |
-| specialties | 12 | 12 | 12 |
-| departments | 33 | 33 | 33 |
-| providers | 318 | 318 | 318 |
-| patients | 40,520 | 40,520 | 40,520 |
-| encounters | 138,688 | 554,752 | 1,664,256 |
-| diagnoses | 255,612 | 1,022,448 | 3,067,344 |
-| procedures | 126,377 | 505,508 | 1,516,524 |
-| billing | 136,612 | 546,448 | 1,639,344 |
-| **Total** | **698,172** | **2,670,039** | **7,928,351** |
+| Table       | Original healthtech |      Factor 4 |     Factor 12 |
+| ----------- | ------------------: | ------------: | ------------: |
+| specialties |                  12 |            12 |            12 |
+| departments |                  33 |            33 |            33 |
+| providers   |                 318 |           318 |           318 |
+| patients    |              40,520 |        40,520 |        40,520 |
+| encounters  |             138,688 |       554,752 |     1,664,256 |
+| diagnoses   |             255,612 |     1,022,448 |     3,067,344 |
+| procedures  |             126,377 |       505,508 |     1,516,524 |
+| billing     |             136,612 |       546,448 |     1,639,344 |
+| **Total**   |         **698,172** | **2,670,039** | **7,928,351** |
 
 All benchmark table counts match the expected values. The
 previously documented total row counts were already correct;
@@ -250,10 +250,10 @@ queries and was not modified or reloaded.
 Database sizes measured after loading and ANALYZE, using
 pg_database_size(current_database()):
 
-| Database | Size in bytes | PostgreSQL display |
-| --- | ---: | ---: |
-| healthtech_bench_4 | 310,377,495 | 296 MB |
-| healthtech_bench_12 | 892,279,831 | 851 MB |
+| Database            | Size in bytes | PostgreSQL display |
+| ------------------- | ------------: | -----------------: |
+| healthtech_bench_4  |   310,377,495 |             296 MB |
+| healthtech_bench_12 |   892,279,831 |             851 MB |
 
 These are database-level sizes, including tables, primary-key
 indexes, catalogs and other database storage overhead. The
@@ -435,16 +435,16 @@ All eight query/scale combinations completed successfully: eight cold-buffer exe
 
 Actual statement timings below are in milliseconds. Warm timings are listed in execution order; medians use all five successful warm timings. Full precision, per-stage UTC timestamps, restart/readiness evidence, original SQL hashes, database row counts and plan locations are retained in the JSON evidence.
 
-| Query | Factor | Cold-buffer ms | Warm 1–5 ms | Warm median ms | Status |
-| --- | ---: | ---: | --- | ---: | --- |
-| specialty_activity | 4 | 5274.976 | 2911.773, 4018.741, 4730.056, 3564.370, 3026.570 | 3564.370 | Success |
-| diagnosis_procedure_combinations | 4 | 10339.846 | 9046.214, 9093.218, 10738.641, 9805.943, 14541.894 | 9805.943 | Success |
-| readmission_rates | 4 | 5635.914 | 5613.332, 5699.640, 5393.189, 5045.608, 5423.356 | 5423.356 | Success |
-| monthly_specialty_revenue | 4 | 3678.968 | 2683.029, 3153.098, 2843.826, 3101.410, 3143.429 | 3101.410 | Success |
-| specialty_activity | 12 | 13749.281 | 13505.108, 14200.669, 13501.024, 15359.314, 13320.245 | 13505.108 | Success |
-| diagnosis_procedure_combinations | 12 | 34415.095 | 31652.584, 32878.694, 30299.752, 33736.318, 30697.169 | 31652.584 | Success |
-| readmission_rates | 12 | 32317.932 | 33520.093, 45286.992, 27252.584, 35113.928, 28464.331 | 33520.093 | Success |
-| monthly_specialty_revenue | 12 | 13937.928 | 6373.100, 7037.873, 6873.700, 6553.990, 6397.926 | 6553.990 | Success |
+| Query                            | Factor | Cold-buffer ms | Warm 1–5 ms                                           | Warm median ms | Status  |
+| -------------------------------- | -----: | -------------: | ----------------------------------------------------- | -------------: | ------- |
+| specialty_activity               |      4 |       5274.976 | 2911.773, 4018.741, 4730.056, 3564.370, 3026.570      |       3564.370 | Success |
+| diagnosis_procedure_combinations |      4 |      10339.846 | 9046.214, 9093.218, 10738.641, 9805.943, 14541.894    |       9805.943 | Success |
+| readmission_rates                |      4 |       5635.914 | 5613.332, 5699.640, 5393.189, 5045.608, 5423.356      |       5423.356 | Success |
+| monthly_specialty_revenue        |      4 |       3678.968 | 2683.029, 3153.098, 2843.826, 3101.410, 3143.429      |       3101.410 | Success |
+| specialty_activity               |     12 |      13749.281 | 13505.108, 14200.669, 13501.024, 15359.314, 13320.245 |      13505.108 | Success |
+| diagnosis_procedure_combinations |     12 |      34415.095 | 31652.584, 32878.694, 30299.752, 33736.318, 30697.169 |      31652.584 | Success |
+| readmission_rates                |     12 |      32317.932 | 33520.093, 45286.992, 27252.584, 35113.928, 28464.331 |      33520.093 | Success |
+| monthly_specialty_revenue        |     12 |      13937.928 | 6373.100, 7037.873, 6873.700, 6553.990, 6397.926      |       6553.990 | Success |
 
 Read-only postflight checks confirmed unchanged benchmark table counts, index definitions and recorded PostgreSQL settings. All original reporting-query SHA256 hashes match the pre-run values; the executed runner hash also matches its saved provenance. Container limits remained 1 CPU, 1 GiB RAM and 64 MiB shared memory. The original healthtech database was never an SQL target, and neither source records nor query files were modified. No indexes, optimizations, configuration changes, volume deletion, Git commits or pushes were performed.
 
@@ -510,3 +510,141 @@ Validation: 22 assertions passed, including totals/partitions, previous reportin
 No original records, CSVs, schema, indexes, PostgreSQL settings, reporting queries, benchmark evidence or reporting architecture were modified. No staging, commit or push was performed.
 
 Remaining before moving forward: user review of consolidated findings and unresolved business semantics (duplicate adjudication, code/sex mappings, billing lifecycle/credits, primary diagnosis grain, clinical readmission definition and authoritative provider history). The standalone programme brief was unavailable; README roadmap/business requirements were used. Task 3 investigation is complete within available evidence; unresolved interpretations are explicitly documented rather than fabricated.
+
+### Phase 3.1 — Decision 3.1.1: Specialty attribution
+
+Status: Working assumption selected and documented; HealthTech/client confirmation pending.
+
+The user selected encounter-level specialty attribution as the provisional reporting rule rather than using the provider's current specialty.
+
+Documented the rule in [business_requirements.md](../architecture/business_requirements.md), Section 6.1.
+
+The proposed rule uses `encounters.specialty_id` for:
+
+- Monthly specialty activity, using the specialty recorded on each encounter.
+- Readmission rates, using the specialty on the original discharge encounter.
+- Monthly specialty revenue, using the specialty on the encounter linked to each billing record.
+
+The network-wide diagnosis/procedure combination report is not changed because its current requirement does not group by specialty.
+
+Evidence: 1,397 of 138,448 comparable encounters (1.01%), involving 314 providers, have an encounter specialty that differs from the provider's current specialty. This establishes a disagreement, not which value is authoritative. The provider record stores current specialty rather than effective-dated specialty history, so encounter specialty is the more appropriate provisional event-level source.
+
+The decision is explicitly documented as a working assumption, not an externally approved HealthTech decision. Missing or unmatched specialty references are to remain visible as unknown/unattributed rather than being silently dropped or backfilled from current provider specialty. Client confirmation is still required, particularly for financial attribution.
+
+No source data, baseline query, schema, reporting DDL or architecture was changed as part of this decision. No implementation has started.
+
+### Phase 3.1 — Decision 3.1.2: Patient identity and unmatched references
+
+**Status:** Working assumption adopted and documented.
+
+The project adopts verified patient identity as the requirement for patient-level reporting metrics.
+
+The rule is documented in `docs/architecture/business_requirements.md`, Section 6.2.
+
+Phase 2 evidence established:
+
+- Total encounters: 138,688.
+- Valid patient references: 138,593.
+- Orphaned patient references: 95.
+- Distinct orphaned patient IDs: 92.
+- NULL patient references: 0.
+
+The adopted approach includes all eligible encounters in encounter-volume reporting but counts distinct patients only when their identifiers match records in the patients table.
+
+Readmission calculations will use verified patient identities only. Diagnosis/procedure combinations and billing records will not be excluded solely because of unresolved patient references.
+
+The existing monthly specialty activity query counts orphaned patient identifiers because it does not validate patient references. The existing readmission query excludes orphaned references through an INNER JOIN to patients.
+
+These differences must be considered during Phase 6 reporting validation.
+
+No artificial patient identities will be created, and no source data will be modified.
+
+No reporting tables, implementation DDL or reporting architecture have been created.
+
+### Phase 3.1 — Decision 3.1.3: Readmission business rules
+
+**Status:** Working assumptions adopted and documented.
+
+The project adopts a 30-day encounter-based readmission calculation following the definition provided in the DE04 lab brief.
+
+The rules are documented in `docs/architecture/business_requirements.md`, Section 6.3.
+
+The adopted approach includes:
+
+- All three visit types: outpatient, inpatient and emergency.
+- Verified patient identities only.
+- Non-NULL admission and discharge dates.
+- Discharge dates greater than or equal to admission dates.
+- Subsequent encounters occurring strictly after discharge and within an inclusive 30-day window.
+- Exclusion of same-day returns because encounter timestamps are unavailable.
+- Independent assessment of each eligible discharge.
+- Counting each qualifying discharge once, regardless of the number of subsequent returns.
+- Retention of planned-readmission, transferred and expired disposition labels in the primary calculation because the available evidence does not support reliable exclusions.
+- Attribution to the specialty recorded on the original discharge encounter.
+- Exclusion of discharges without a complete 30-day observation period from both numerator and denominator.
+
+Phase 2 baseline evidence:
+
+- Total encounters: 138,688.
+- Orphaned patient references: 95.
+- Missing discharge dates: 565.
+- Reversed date intervals: 180.
+- Insufficient follow-up (first exclusion reason): 5,599.
+- Total excluded encounters: 6,439.
+- Eligible discharges: 132,249.
+- Discharges followed by at least one qualifying readmission: 32,471.
+- Network-wide baseline readmission rate: 24.55%.
+
+The observation endpoint is based on the maximum recorded admission date and remains provisional because complete source-data coverage has not been independently established.
+
+The resulting metric is a project-defined encounter-based readmission measure, not a validated regulatory penalty rate.
+
+These rules are working assumptions adopted for the project and are not represented as externally approved HealthTech clinical policies.
+
+No source data, baseline SQL, reporting schema or reporting tables were modified. No implementation has started.
+
+### Phase 3.1 — Decision 3.1.4: Financial reporting definitions
+
+**Status:** Working assumptions adopted and documented.
+
+The project adopts separate reporting of billed charges and recorded payments for the Monthly Revenue by Specialty report.
+
+The rules are documented in `docs/architecture/business_requirements.md`, Section 6.4.
+
+The adopted approach includes:
+
+- Sum `charge_amount` and `paid_amount` as separate measures.
+- Use `billed_at` as the reporting date for both measures.
+- Attribute billing records using the specialty recorded on their associated encounters, consistent with Section 6.1.
+- Retain billing records with unmatched encounter references in an unknown or unattributed specialty group.
+- Count each billing record once, regardless of how many billing records are associated with an encounter.
+- Preserve negative charges and payments exceeding charges.
+- Include recorded payments regardless of payment-status labels.
+- Do not automatically interpret the difference between charges and payments as outstanding debt.
+- Preserve missing financial amounts as unknown rather than automatically converting them to zero.
+
+Phase 2 evidence identified:
+
+- 141 negative charge records.
+- 577 records with payments exceeding charges.
+- 36,256 records labelled paid with payments below positive charges.
+- 311 billing records with unmatched encounter references.
+- 636,177.56 in recorded charges associated with unmatched billing records.
+
+The source does not contain a separate payment date or adjustment amount. Consequently, the report measures billed charges and recorded payments associated with bills issued during each reporting month. It cannot establish actual monthly cash receipts or fully reconciled accounting revenue.
+
+Financial amounts must not be multiplied by diagnosis or procedure relationships during reporting joins.
+
+No source data, baseline queries or reporting tables were modified. No implementation has started.
+
+### Phase 3.2 — Reporting architecture decision
+
+**Status:** Architecture decision accepted; documentation prepared.
+
+The project has selected a separate PostgreSQL reporting database within the existing PostgreSQL instance.
+
+The accepted topology, controlled ETL data flow, shared-resource limitations and performance approach are documented in the [architecture overview](../architecture/architecture_overview.md). The decision and alternatives remain in [ADR-001](../adrs/ADR-001-reporting-database.md). Business requirements and adopted rules remain in [business_requirements.md](../architecture/business_requirements.md), including Sections 6.1–6.5.
+
+No database was created, no DDL was written or executed, and the original clinical database remains unchanged.
+
+**Next:** Complete the remaining Phase 3 design decisions before beginning Phase 4 implementation.
