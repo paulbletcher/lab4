@@ -513,13 +513,13 @@ Remaining before moving forward: user review of consolidated findings and unreso
 
 ### Phase 3.1 — Decision 3.1.1: Specialty attribution
 
-Status: Working assumption selected and documented; HealthTech/client confirmation pending.
+**Status:** Working assumption adopted and documented for this project; not a verified client policy.
 
-The user selected encounter-level specialty attribution as the provisional reporting rule rather than using the provider's current specialty.
+The project adopts encounter-level specialty attribution as its reporting assumption rather than using the provider's current specialty.
 
 Documented the rule in [business_requirements.md](../architecture/business_requirements.md), Section 6.1.
 
-The proposed rule uses `encounters.specialty_id` for:
+The adopted rule uses `encounters.specialty_id` for:
 
 - Monthly specialty activity, using the specialty recorded on each encounter.
 - Readmission rates, using the specialty on the original discharge encounter.
@@ -529,7 +529,7 @@ The network-wide diagnosis/procedure combination report is not changed because i
 
 Evidence: 1,397 of 138,448 comparable encounters (1.01%), involving 314 providers, have an encounter specialty that differs from the provider's current specialty. This establishes a disagreement, not which value is authoritative. The provider record stores current specialty rather than effective-dated specialty history, so encounter specialty is the more appropriate provisional event-level source.
 
-The decision is explicitly documented as a working assumption, not an externally approved HealthTech decision. Missing or unmatched specialty references are to remain visible as unknown/unattributed rather than being silently dropped or backfilled from current provider specialty. Client confirmation is still required, particularly for financial attribution.
+The decision is explicitly documented as a working assumption, not an externally approved HealthTech decision. Missing or unmatched specialty references are to remain visible as unknown/unattributed rather than being silently dropped or backfilled from current provider specialty. This adopted project assumption applies to operational and financial attribution; it does not establish a verified client policy or require client confirmation before project implementation. Its limitations must be disclosed when presenting results.
 
 No source data, baseline query, schema, reporting DDL or architecture was changed as part of this decision. No implementation has started.
 
@@ -637,6 +637,18 @@ Financial amounts must not be multiplied by diagnosis or procedure relationships
 
 No source data, baseline queries or reporting tables were modified. No implementation has started.
 
+### Phase 3.1 — Decision 3.1.5: Diagnosis and procedure reporting rules
+
+**Status:** Adopted and documented; progress entry added during the 2026-12-03 Phase 3.8 consolidation.
+
+The existing decision is recorded in [business_requirements.md](../architecture/business_requirements.md), Section 6.5, and reflected in the accepted [bridge design](../architecture/bridge_design.md). This entry records that decision without changing it.
+
+Include primary and secondary diagnoses and all recorded procedures with usable codes and valid encounter references. Pair distinct diagnosis and procedure codes through their shared encounter, counting each distinct code pair once per encounter. Exclude missing codes and nonexistent encounter references from the combination metric while retaining data-quality evidence. Preserve original codes; use only confirmed safe normalization in separate comparison values and do not assume clinical validity without an authoritative reference.
+
+Keep combination counts separate from financial measures. Co-occurrence within an encounter does not establish that a procedure treated a diagnosis.
+
+No source data, SQL, reporting DDL or database changes are part of this log update.
+
 ### Phase 3.2 — Reporting architecture decision
 
 **Status:** Architecture decision accepted; documentation prepared.
@@ -648,3 +660,217 @@ The accepted topology, controlled ETL data flow, shared-resource limitations and
 No database was created, no DDL was written or executed, and the original clinical database remains unchanged.
 
 **Next:** Complete the remaining Phase 3 design decisions before beginning Phase 4 implementation.
+
+### Phase 3.3 — Fact-table grain decision
+
+**Status:** Accepted; design documented. No reporting DDL created.
+
+The project owner approved the proposed fact-table grain definitions.
+
+The decision is documented in:
+
+- `docs/architecture/grain_definition.md`
+- `docs/adrs/ADR-002-separate-encounter-and-billing-facts.md`
+
+The adopted design contains:
+
+1. **Encounter fact (`fact_encounter`):** One row per unique clinical encounter identified by `encounter_id`. Supports Monthly Specialty Activity and Readmission Rates.
+
+2. **Billing fact (`fact_billing`):** One row per unique billing record identified by `billing_id`. Supports Monthly Revenue by Specialty while preserving individual charges and recorded payments.
+
+3. **Encounter-diagnosis bridge:** One row per distinct encounter-diagnosis code association.
+
+4. **Encounter-procedure bridge:** One row per distinct encounter-procedure code association.
+
+Diagnosis-procedure combinations will be derived through the shared encounter relationship. Each distinct code pair will contribute only once per encounter.
+
+The design keeps encounter counts and financial measures separate to prevent double-counting through one-to-many relationships.
+
+No reporting tables, DDL scripts or physical bridge structures have been created. No source data, original clinical schema or baseline queries were modified.
+
+**Next:** Identify the reporting dimensions and their attributes, then continue the remaining Phase 3 modelling decisions before beginning Phase 4 implementation.
+
+### Phase 3.4 — Fact and Dimension Identification
+
+**Status:** Accepted; logical design documented.
+
+The project owner approved seven reporting dimensions:
+
+- `dim_date`
+- `dim_specialty`
+- `dim_patient`
+- `dim_provider`
+- `dim_visit_type`
+- `dim_diagnosis`
+- `dim_procedure`
+
+The dimension design is documented in [dimension_design.md](../architecture/dimension_design.md).
+
+The date and specialty dimensions will be shared between the encounter and billing fact tables.
+
+The date dimension will support multiple date roles, including admission, discharge and billing dates.
+
+The patient dimension will retain only the identifiers required for patient-level reporting, avoiding unnecessary duplication of personal information.
+
+The provider dimension will use SCD Type 2 to maintain department assignment history, with department and hospital descriptive attributes deliberately denormalized into the dimension.
+
+Recorded encounter departments must remain distinguishable from provider department assignments.
+
+Payer type, payment status, admission source and discharge disposition will remain descriptive attributes in their respective fact tables.
+
+Diagnosis and procedure dimensions will support the previously approved encounter-level bridge structures.
+
+Missing and unmatched references will remain visible without silently excluding encounter or billing records.
+
+The adopted design balances reporting simplicity, data integrity, privacy and analytical performance.
+
+Physical constraints, bridge implementation, provider-history rules and pre-computation remain subject to subsequent design tasks.
+
+No SQL scripts, reporting tables or source data were modified.
+
+**Next:** Phase 3.5 — Detailed diagnosis and procedure bridge-table design.
+
+### Phase 3.5 — Diagnosis and Procedure Bridge-Table Design
+
+**Status:** Accepted; logical design documented.
+
+The project adopts two independent bridge tables to represent the many-to-many relationships between encounters, diagnoses and procedures.
+
+The decision is documented in:
+
+- [Bridge-table design](../architecture/bridge_design.md)
+- [ADR-003](../adrs/ADR-003-diagnosis-procedure-bridges.md)
+
+Accepted structures:
+
+- `bridge_encounter_diagnosis`: One row per distinct encounter-diagnosis code association.
+- `bridge_encounter_procedure`: One row per distinct encounter-procedure code association.
+
+Both bridge tables will use composite primary keys and foreign keys referencing the encounter fact and relevant clinical code dimension.
+
+Repeated encounter-code associations will be represented once. Missing codes and unmatched relationships will be excluded from the bridge structures but retained as data-quality evidence.
+
+Diagnosis-procedure combinations will be derived through the shared encounter relationship, with each distinct pair contributing once per encounter.
+
+Phase 2 evidence:
+
+- 237,018 raw joined occurrences.
+- 235,126 distinct encounter-code pair occurrences.
+- 1,892 redundant pair occurrences.
+- 555 distinct network-wide diagnosis-procedure combinations.
+
+The design protects the encounter fact grain and keeps financial measurements separate from diagnosis and procedure associations.
+
+Individual source occurrence details are not represented in the bridge grain. The original source records remain unchanged.
+
+No reporting DDL, loading scripts or database changes were implemented.
+
+**Next:** Phase 3.6 — Provider department history and SCD Type 2 design.
+
+### Phase 3.6 — Provider Department History and SCD Type 2
+
+**Status:** Accepted; logical design documented.
+
+The project adopts Slowly Changing Dimension Type 2 to preserve observed provider department assignment history.
+
+The decision is documented in:
+
+- [Provider history design](../architecture/provider_history_design.md)
+- [ADR-004](../adrs/ADR-004-provider-department-history.md)
+
+Phase 2 evidence:
+
+- 138,688 source encounters.
+- 57,434 encounters without recorded departments.
+- 81,254 encounters with valid recorded departments.
+- 81,106 valid provider, date and department observations.
+- 29 providers observed in multiple departments.
+- 50 ambiguous provider-day combinations.
+
+The adopted design includes:
+
+- A new surrogate key for each observed department assignment version.
+- Timestamp-based validity boundaries.
+- Half-open validity intervals.
+- A current-version indicator.
+- At most one current version per provider.
+- Non-overlapping historical versions.
+- Atomic expiration and insertion of assignment versions.
+- Idempotent processing of unchanged assignments.
+- Deliberate denormalization of department and hospital attributes.
+
+Provider assignment tracking will begin from the first captured snapshot.
+
+Recorded encounter departments will remain distinguishable from provider assignment history.
+
+Unsupported historical assignments will remain unknown. Current provider information will not be used to fabricate missing historical assignments or effective dates.
+
+Periodic snapshots cannot establish every change occurring between refreshes. This limitation will be disclosed in the final deliverables.
+
+No reporting DDL, refresh SQL or database changes were implemented.
+
+**Next:** Phase 3.7 — Pre-computation, refresh scheduling and concurrency strategy.
+
+### Phase 3.7 — Pre-computation, Refresh and Concurrency
+
+**Status:** Accepted; logical design documented.
+
+The project owner approved the pre-computation, refresh scheduling and concurrency strategy.
+
+The decisions are documented in:
+
+- [Refresh design](../architecture/refresh_design.md)
+- [ADR-005](../adrs/ADR-005-precomputed-reporting-summaries.md)
+- [ADR-006](../adrs/ADR-006-refresh-concurrency.md)
+
+The adopted design includes:
+
+- Four physical reporting summary tables supporting the required business reports.
+- Pre-computed encounter-level readmission eligibility and outcome indicators.
+- Daily refreshes scheduled for 02:00 Ghana time (UTC).
+- Support for manual refreshes.
+- Full extraction using a consistent, read-only source snapshot.
+- Preservation of existing surrogate keys and accumulated provider history.
+- Transaction-level PostgreSQL advisory locking.
+- Non-blocking rejection of overlapping refresh attempts.
+- Atomic publication of reporting changes.
+- Transactional DELETE and INSERT operations for rebuilding summaries.
+- Rollback and preservation of previously committed results following failure.
+- Visibility of the last successful refresh timestamp.
+
+The refresh schedule is an engineering assumption rather than a confirmed HealthTech off-peak period.
+
+Full extraction is selected because reliable source-wide change tracking is unavailable.
+
+Summary-table performance, refresh costs, concurrency protection and reader availability must be demonstrated during implementation and validation.
+
+The project has now documented six architecture decision records covering the reporting database, fact-table grain, bridge structures, provider history, pre-computation and refresh concurrency.
+
+No reporting DDL, ETL scripts or database changes were implemented.
+
+**Next:** Phase 3.8 — Final reporting architecture and design review.
+
+### Phase 3.8 — Final Reporting Architecture and Design Review
+
+**Date:** 2026-12-03
+**Status:** Complete — Phase 3 design documentation is consistent and ready for Phase 4 implementation.
+
+Reviewed the approved [consolidated reporting model](../architecture/reporting_model.md) against the Phase 3 business requirements, grains, dimensions, bridges, provider history, refresh design and all six ADRs. Created [reporting_erd.md](../architecture/reporting_erd.md) with the consolidated ERD and matching table definitions, and updated the [architecture overview](../architecture/architecture_overview.md) to reference both consolidated documents.
+
+Review confirmed:
+
+- Seven dimensions, two facts, two independent bridges and four reporting summaries use consistent table names, columns and declared grains.
+- Nullable patient/provider fact keys, unknown date/specialty/visit-type members and integer clinical-code keys follow the approved consolidated model. Earlier provisional descriptions are aligned with that specification.
+- Encounter-level specialty attribution, matched patient counting, adopted readmission rules, distinct code-pair counting, preservation of orphan facts and unmodified financial amounts remain unchanged.
+- Observed SCD Type 2 history remains separate from recorded encounter departments; unsupported historical assignments remain unknown.
+- Daily 02:00 UTC refreshes use consistent read-only extraction, stable keys, serialized execution, atomic publication and rollback protection.
+- Exactly six existing ADRs (ADR-001 through ADR-006) contain status/date/decision-owner metadata and the headings Context, Decision, Alternatives considered, Consequences and What this survives. No ADRs were added or changed.
+- Validation confirmed all 15 table definitions and the ERD match the approved model, 85 internal Markdown references resolve, and `git diff --check` passes. Decision 3.1.5 is now recorded, and Decision 3.1.1 correctly describes an adopted project assumption rather than a client-confirmation prerequisite or verified client policy.
+
+**Design conflicts:** None unresolved. The consolidated model resolves earlier provisional implementation options without changing approved decisions. Publication metadata's physical name, columns and key, along with detailed indexes and constraint implementation, remain Phase 4 details; atomic update of the last successful refresh and source snapshot timestamps is required.
+
+**Completion boundary:** Phase 3 design is complete. Reconciliation, report correctness, history preservation, idempotency, concurrent-refresh protection, rollback, reader availability and performance at both required dataset scales still require implementation and validation. Observed history, source coverage, financial interpretation and shared-resource limitations remain disclosed in the accepted designs.
+
+This consolidation changed documentation only. No database access, DDL creation/execution, SQL or source CSV changes, business-rule changes, commit or push occurred.
+
+**Next:** Phase 4 — implement the reporting tables, constraints and indexes against the approved model and consolidated ERD.

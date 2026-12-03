@@ -2,20 +2,64 @@
 
 ## Status and scope
 
-The Phase 3.2 reporting architecture is accepted in [ADR-001: Use a Separate Reporting Database](../adrs/ADR-001-reporting-database.md). This overview describes that decision; it does not record database creation or implementation.
+The Phase 3.2 reporting architecture is accepted in [ADR-001: Use a Separate Reporting Database](../adrs/ADR-001-reporting-database.md). Phase 3 design is complete following the Phase 3.8 documentation review; implementation has not started.
+
+The approved [consolidated reporting model](reporting_model.md) defines table names, columns, keys, grains and reporting rules. The [reporting ERD and table definitions](reporting_erd.md) provide the consolidated relationship diagram and matching definitions. These documents resolve implementation options left provisional in earlier logical designs; they do not change the accepted ADR decisions.
 
 Business objectives, report definitions, system constraints, performance requirements and adopted business rules remain in [business_requirements.md](business_requirements.md), including Sections 6.1–6.5. The [project progress log](../project/project_progress.md) records completion status.
 
+The accepted fact-table grains are documented in
+[grain_definition.md](grain_definition.md) and
+[ADR-002: Separate Encounter and Billing Fact Tables](../adrs/ADR-002-separate-encounter-and-billing-facts.md).
+These are logical design decisions only; no reporting DDL has
+been created.
+
+The accepted logical dimension design is documented in
+[dimension_design.md](dimension_design.md).
+
+The accepted many-to-many relationship design is documented in
+[bridge_design.md](bridge_design.md) and
+[ADR-003](../adrs/ADR-003-diagnosis-procedure-bridges.md).
+
+Separate encounter-diagnosis and encounter-procedure bridges
+preserve independent clinical code associations without
+changing the encounter fact grain or duplicating financial
+measurements.
+
+The reporting model uses two fact tables, seven dimensions
+and separate diagnosis and procedure bridge structures.
+Detailed provider-history rules, bridge constraints and
+pre-computation strategies are defined in the accepted design
+documents linked below and consolidated in the reporting model.
+
+Provider department history will be maintained using SCD Type 2,
+as documented in [provider_history_design.md](provider_history_design.md)
+and [ADR-004](../adrs/ADR-004-provider-department-history.md).
+
+Observed provider assignment history will remain distinguishable
+from recorded encounter departments. Unsupported historical
+assignments will remain explicitly unknown.
+
+The accepted pre-computation and refresh strategy is documented
+in [refresh_design.md](refresh_design.md),
+[ADR-005](../adrs/ADR-005-precomputed-reporting-summaries.md)
+and [ADR-006](../adrs/ADR-006-refresh-concurrency.md).
+
+The reporting layer will maintain four pre-computed summary
+tables through controlled daily refreshes. Transaction-level
+advisory locking and atomic publication will protect reporting
+consistency and prevent overlapping refresh executions.
+
 ## Accepted deployment boundary
 
-| Role | Database | Schema |
-| --- | --- | --- |
-| Clinical source | `healthtech` | `clinical` |
+| Role                  | Database               | Schema      |
+| --------------------- | ---------------------- | ----------- |
+| Clinical source       | `healthtech`           | `clinical`  |
 | Reporting destination | `healthtech_reporting` | `reporting` |
 
 Both databases reside within the existing PostgreSQL instance. The original `healthtech` database, its `clinical` schema and source data must remain unchanged.
 
-The reporting schema is intended to contain fact tables, dimension tables, bridge tables, provider history and pre-computed reporting structures, as recorded in ADR-001. This overview does not select their detailed designs.
+The reporting schema is intended to contain fact tables, dimension tables, bridge tables, provider history and pre-computed reporting structures, as recorded in ADR-001. Their detailed designs are consolidated in [reporting_model.md](reporting_model.md) and [reporting_erd.md](reporting_erd.md).
 
 ## Data flow
 
@@ -34,7 +78,7 @@ flowchart LR
     users -->|Reporting queries| reporting
 ```
 
-The diagram expresses data flow and database placement. It does not select an ETL tool, execution host or refresh schedule.
+The diagram expresses data flow and database placement. The accepted [refresh design](refresh_design.md) specifies daily refreshes at 02:00 UTC using a consistent read-only source snapshot; the scheduled time is an engineering assumption. ETL tooling and the execution host remain implementation details.
 
 ## Rationale and limitations
 
