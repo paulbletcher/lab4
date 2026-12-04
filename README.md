@@ -93,6 +93,8 @@ support the supplied loading script without modifying it.
 | Container name     | healthtech_de04  |
 | Source database    | healthtech       |
 | Source schema      | clinical         |
+| Reporting database | healthtech_reporting |
+| Reporting schema   | reporting        |
 | Database user      | healthtech_admin |
 | Host               | 127.0.0.1        |
 | Host port          | 5434             |
@@ -192,30 +194,25 @@ displayed by PostgreSQL as 88 MB.
 Detailed measurements and observations are available in
 [Sample Dataset Baseline](docs/sample_baseline.md).
 
-## 8. Initial Architecture Direction
+## 8. Reporting Architecture
 
-The initial preference is to create a separate reporting
-database within the existing PostgreSQL instance.
+The implemented reporting layer uses a separate PostgreSQL
+database within the existing instance: seven dimensions,
+two facts, two bridges, four summaries and publication metadata.
+Refreshes use a consistent read-only source snapshot, a
+non-blocking advisory lock and transactional publication.
 
-This provides clearer separation between the clinical and
-reporting environments and allows the reporting database
-to be migrated to a dedicated server in the future if
-resource contention becomes a problem.
-
-The final architecture decision will be based on source
-analysis, performance measurements and implementation
-requirements.
-
-See [Initial Architecture Considerations](docs/initial_architecture.md).
+See the [reporting model](docs/architecture/reporting_model.md)
+and [refresh design](docs/architecture/refresh_design.md).
 
 ## 9. Project Roadmap
 
 - [x] Phase 0: Environment setup and source data loading
-- [ ] Phase 1: Source database analysis and ERD
-- [ ] Phase 2: Baseline queries and data quality diagnosis
-- [ ] Phase 3: Reporting architecture and design decisions
-- [ ] Phase 4: Reporting tables and ERDs
-- [ ] Phase 5: ETL, provider history and reliable refresh
+- [x] Phase 1: Source database analysis and ERD
+- [x] Phase 2: Baseline queries and data quality diagnosis
+- [x] Phase 3: Reporting architecture and design decisions
+- [x] Phase 4: Reporting tables and ERDs
+- [x] Phase 5: ETL, provider history and reliable refresh
 - [ ] Phase 6: Reporting accuracy validation
 - [ ] Phase 7: Performance testing and optimization
 - [ ] Phase 8: NoSQL and CAP evaluation
@@ -258,11 +255,21 @@ is to permanently remove the database storage volume.
 
 ## 12. Current Project Status
 
-The PostgreSQL environment has been configured and verified.
-The sample clinical dataset has been loaded successfully,
-and initial row counts and storage measurements have been
-documented.
+**Phases 0–5 are complete as of 2026-12-04.** Actual refreshes
+successfully extracted 698,172 records across all eight source
+tables and passed reconciliation and integrity validation.
+Repeating the staged load produced an exact match across all
+15 data tables; publication timestamps are excluded from this
+idempotency comparison. Details are in the
+[project progress record](docs/project/project_progress.md).
 
-Source data analysis, data quality investigation, scaling,
-reporting model implementation and performance testing
-will be completed in subsequent phases.
+Provider-version mappings remain NULL for all 138,688 encounters:
+the first observed assignments begin on 2026-12-04, after the
+latest encounter on 2026-08-31. All 81,254 recorded encounter
+departments remain preserved. Historical event observations do
+not establish exclusive assignment intervals, so provider
+versions are not backdated. See the
+[provider history evidence](docs/architecture/provider_history_recoverability.md).
+
+**Next:** Phase 6 — reporting accuracy validation. Phases 6–10
+remain pending.

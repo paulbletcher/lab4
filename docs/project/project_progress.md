@@ -1,3 +1,8 @@
+# Project Progress
+
+**Current status (2026-12-04): Phases 0–5 complete; Phase 6 is next.**
+Earlier entries below record the status at the time of each activity.
+
 ### Phase 2 — Task 1.1: Specialty Activity
 
 Status: Completed
@@ -874,3 +879,25 @@ Review confirmed:
 This consolidation changed documentation only. No database access, DDL creation/execution, SQL or source CSV changes, business-rule changes, commit or push occurred.
 
 **Next:** Phase 4 — implement the reporting tables, constraints and indexes against the approved model and consolidated ERD.
+
+### Phase 4 — Reporting Tables and ERD
+
+**Status:** Complete.
+
+The reporting database and schema (`healthtech_reporting.reporting`) contain seven dimensions, two facts, two bridges, four summaries and publication metadata, following the [reporting model](../architecture/reporting_model.md) and [Phase 4 DDL](../../sql/04_reporting_ddl/).
+
+### Phase 5 — ETL, Provider History and Reliable Refresh
+
+**Status:** Complete — actual refresh and validation succeeded on 2026-12-04.
+
+Local execution evidence in `logs/refresh.log` records successful actual refreshes, most recently at **11:45:32 UTC**:
+
+- Extracted **698,172 records across all eight source tables** using one consistent read-only snapshot; retained all 138,688 encounters and 136,612 billing records.
+- Passed encounter/billing reconciliation, dimension mappings, bridge integrity, billing and summary reconciliation, provider SCD integrity and stable-key validation, including independent provider-mapping checks.
+- Repeated the same staged load and verified **exact equality across all 15 data tables** (seven dimensions, two facts, two bridges and four summaries). Publication metadata timestamps are excluded. No duplicate provider versions or other data rows were introduced.
+
+The [refresh script](../../scripts/refresh_reporting.py) publishes reporting data and metadata atomically under the shared advisory lock. The [refresh design](../architecture/refresh_design.md) documents the schedule, failure handling, safe retry and reader availability. All 11 focused provider-mapping tests passed using read-only synthetic SQL fixtures.
+
+**Provider mapping limitation:** All 138,688 encounter provider-version keys remain NULL. The first assignment observation is 2026-12-04, while the latest encounter is 2026-08-31. Independent validation categorized 240 encounters as having missing or unmatched source provider IDs and 138,448 as predating the first observed version; the other two unresolved categories were zero. All 81,254 recorded encounter departments remain preserved independently of provider keys. The 81,106 valid historical provider/date/department observations include 50 conflicting provider-days covering 114 encounters; they establish event associations, not exclusive assignment intervals. The [approved history design](../architecture/provider_history_design.md) therefore prohibits backdating versions or fabricating historical assignments; see the [recoverability evidence](../architecture/provider_history_recoverability.md).
+
+**Next:** Phase 6 — reporting accuracy validation. Phases 6–10 remain pending; Phase 5 refresh checks do not replace that work.
