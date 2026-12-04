@@ -1,32 +1,149 @@
 # HealthTech Analytics — Reporting ERD and Table Definitions
 
-**Status:** Consolidated — Phase 3.8 final design review
-**Date:** 2026-12-03
+**Status:** Physical model — Phase 4.8 preparation; database execution unverified
+**Date:** 2026-12-04
 
 ## 1. Scope and design authority
 
 This document consolidates the reporting ERD and table definitions from the approved [reporting model](reporting_model.md). All tables belong to `healthtech_reporting.reporting`. Uppercase entity labels in the diagram represent the lowercase table names in the definitions below.
 
-The model contains seven dimensions, two facts, two bridges and four summaries. Supporting publication metadata is specified separately; its physical table name, columns and key are not prescribed by the approved model and must be defined during Phase 4 without changing its atomic-publication requirement.
+The prepared physical model contains 16 tables: seven dimensions, two facts, two bridges, four summaries and `publication_metadata`. The [Phase 4 DDL](../../sql/04_reporting_ddl/) supplies their physical definitions; Phase 4.6 specifies the metadata columns and singleton key without changing the approved atomic-publication requirement. This document describes those scripts, not a verified live database deployment. The [read-only physical validator](../../sql/04_reporting_ddl/08_validate_reporting_structure.sql) has been prepared but not executed.
 
 The approved consolidated model resolves earlier provisional implementation options: unresolved patient and provider relationships use nullable fact keys, and diagnosis/procedure keys use `integer`. Earlier logical documents retain their decision rationale; the consolidated model supplies the implementation specification.
 
-PK = primary key; FK = foreign key; UQ = unique constraint. Optional parent relationships in the diagram correspond to nullable foreign keys. Required dimension relationships use unknown members where specified. Summary relationships are dimension references, not direct links to individual fact rows. The readmission summary has at most one row per specialty, enforced by its primary key.
+PK = primary key; FK = foreign key; UQ = unique constraint (`UK` in Mermaid). Composite keys apply to the listed columns together. Only primary-key columns are non-nullable in the prepared DDL; all other columns retain nullable definitions and have no defaults or automatic key generators. Diagram cardinalities reflect that physical nullability, including nullable fact date, specialty and visit-type keys. The approved loading rules still require unknown members where specified. Date and specialty are conformed dimensions shared by encounter and billing reporting. Summary relationships reference dimensions, not individual fact rows. The readmission summary has at most one row per specialty, enforced by its primary key.
 
 ## 2. Consolidated reporting ERD
 
 ```mermaid
 erDiagram
-    DIM_DATE ||--o{ FACT_ENCOUNTER : admission_date
-    DIM_DATE ||--o{ FACT_ENCOUNTER : discharge_date
-    DIM_DATE ||--o{ FACT_BILLING : billing_date
+    DIM_DATE {
+        integer date_key PK
+        date full_date UK
+        smallint day
+        text day_name
+        smallint month
+        text month_name
+        smallint quarter
+        smallint year
+    }
+    DIM_SPECIALTY {
+        integer specialty_key PK
+        integer specialty_id UK
+        text specialty_name
+    }
+    DIM_PATIENT {
+        bigint patient_key PK
+        integer patient_id UK
+    }
+    DIM_PROVIDER {
+        bigint provider_key PK
+        integer provider_id "UQ together with valid_from"
+        text full_name
+        text npi
+        boolean active
+        date hired_at
+        integer department_id
+        text department_name
+        integer hospital_id
+        text hospital_name
+        timestamptz valid_from "UQ together with provider_id"
+        timestamptz valid_to "NULL for a current version"
+        boolean is_current
+    }
+    DIM_VISIT_TYPE {
+        integer visit_type_key PK
+        text visit_type UK
+        text standardized_label
+    }
+    DIM_DIAGNOSIS {
+        integer diagnosis_key PK
+        text icd10_code UK
+        text icd10_description
+    }
+    DIM_PROCEDURE {
+        integer procedure_key PK
+        text cpt_code UK
+        text cpt_description
+    }
+    FACT_ENCOUNTER {
+        bigint encounter_key PK
+        integer encounter_id UK
+        integer source_patient_id
+        integer source_provider_id
+        integer source_specialty_id
+        integer recorded_department_id
+        bigint patient_key FK
+        bigint provider_key FK
+        integer specialty_key FK
+        integer visit_type_key FK
+        integer admission_date_key FK
+        integer discharge_date_key FK
+        text admission_source
+        text discharge_disposition
+        boolean readmission_eligible
+        boolean readmitted_within_30_days
+    }
+    FACT_BILLING {
+        bigint billing_key PK
+        integer billing_id UK
+        integer source_encounter_id
+        bigint encounter_key FK
+        integer specialty_key FK
+        integer billing_date_key FK
+        numeric charge_amount "numeric(12,2)"
+        numeric paid_amount "numeric(12,2)"
+        text payer_type
+        text payment_status
+    }
+    BRIDGE_ENCOUNTER_DIAGNOSIS {
+        bigint encounter_key PK,FK
+        integer diagnosis_key PK,FK
+    }
+    BRIDGE_ENCOUNTER_PROCEDURE {
+        bigint encounter_key PK,FK
+        integer procedure_key PK,FK
+    }
+    AGG_MONTHLY_SPECIALTY_ACTIVITY {
+        integer month_key PK,FK
+        integer specialty_key PK,FK
+        integer visit_type_key PK,FK
+        bigint encounter_count
+        bigint distinct_patient_count
+    }
+    AGG_DIAGNOSIS_PROCEDURE {
+        integer diagnosis_key PK,FK
+        integer procedure_key PK,FK
+        bigint encounter_count
+    }
+    AGG_SPECIALTY_READMISSION {
+        integer specialty_key PK,FK
+        bigint eligible_discharge_count
+        bigint readmitted_discharge_count
+    }
+    AGG_MONTHLY_SPECIALTY_REVENUE {
+        integer month_key PK,FK
+        integer specialty_key PK,FK
+        bigint billing_record_count
+        numeric total_charges
+        numeric total_paid
+    }
+    PUBLICATION_METADATA {
+        smallint metadata_id PK "CHECK metadata_id = 1"
+        timestamptz last_successful_refresh_at "nullable; no default"
+        timestamptz source_snapshot_at "nullable; no default"
+    }
 
-    DIM_SPECIALTY ||--o{ FACT_ENCOUNTER : specialty
-    DIM_SPECIALTY ||--o{ FACT_BILLING : specialty
+    DIM_DATE |o--o{ FACT_ENCOUNTER : admission_date
+    DIM_DATE |o--o{ FACT_ENCOUNTER : discharge_date
+    DIM_DATE |o--o{ FACT_BILLING : billing_date
+
+    DIM_SPECIALTY |o--o{ FACT_ENCOUNTER : specialty
+    DIM_SPECIALTY |o--o{ FACT_BILLING : specialty
 
     DIM_PATIENT |o--o{ FACT_ENCOUNTER : patient
     DIM_PROVIDER |o--o{ FACT_ENCOUNTER : provider_version
-    DIM_VISIT_TYPE ||--o{ FACT_ENCOUNTER : visit_type
+    DIM_VISIT_TYPE |o--o{ FACT_ENCOUNTER : visit_type
 
     FACT_ENCOUNTER |o--o{ FACT_BILLING : billing_records
 
@@ -43,18 +160,18 @@ erDiagram
     DIM_DIAGNOSIS ||--o{ AGG_DIAGNOSIS_PROCEDURE : diagnosis
     DIM_PROCEDURE ||--o{ AGG_DIAGNOSIS_PROCEDURE : procedure
 
-    DIM_SPECIALTY ||--o{ AGG_SPECIALTY_READMISSION : specialty
+    DIM_SPECIALTY ||--o| AGG_SPECIALTY_READMISSION : specialty
 
     DIM_DATE ||--o{ AGG_MONTHLY_SPECIALTY_REVENUE : month
     DIM_SPECIALTY ||--o{ AGG_MONTHLY_SPECIALTY_REVENUE : specialty
 ```
 
-The summary tables are derived from the detailed reporting model during refresh. Their derivation is not represented as a direct foreign key to individual fact records.
+The summary tables are derived from the detailed reporting model during refresh. Their derivation is not represented as a direct foreign key to individual fact records. `PUBLICATION_METADATA` has no foreign-key relationship; its connection to reporting publication is transactional, not relational. All 21 prepared foreign keys use nullable-compatible MATCH SIMPLE and NO ACTION rather than cascading actions.
 
 
 ## 3. Dimension Tables
 
-The following column definitions form the proposed physical implementation specification.
+The following column definitions reflect the prepared physical DDL and approved consolidated model. Non-key columns remain nullable, including provider identifiers and validity/state fields; this limits some provider-integrity enforcement as detailed below.
 
 PK = Primary key.
 FK = Foreign key.
@@ -124,13 +241,17 @@ Missing or unmatched patients will have NULL patient keys in the encounter fact.
 | valid_to        | timestamptz        | Nullable          |
 | is_current      | boolean            |                   |
 
-Required constraints:
+Approved integrity requirements and prepared enforcement:
 
-- Unique combination of provider_id and valid_from.
-- At most one current version per provider.
-- Non-overlapping validity intervals.
-- Current versions have NULL valid_to.
-- Historical versions have valid_to greater than valid_from.
+- `uq_dim_provider_provider_id_valid_from`: UNIQUE (`provider_id`, `valid_from`), with PostgreSQL's default NULLS DISTINCT behavior.
+- `uq_dim_provider_current`: partial unique B-tree index on `provider_id` WHERE `is_current`, enforcing at most one current version for each non-NULL source provider identifier.
+- `ck_dim_provider_valid_interval`: CHECK (`valid_to IS NULL OR valid_to > valid_from`).
+- `ck_dim_provider_current_status`: CHECK (`is_current = (valid_to IS NULL)`).
+- **Unresolved:** cross-row interval overlap prevention has no approved enforcement mechanism and is not implemented. No extension, exclusion constraint or trigger was introduced.
+
+Provider validity uses half-open intervals: `valid_from <= observation_time AND (valid_to IS NULL OR observation_time < valid_to)`. Adjacent versions can meet at the same timestamp without overlapping. The row-local CHECK constraints do not enforce this cross-row rule.
+
+As explicitly retained during Phase 4.7 review, `provider_id`, `valid_from` and `is_current` remain nullable. UNIQUE permits multiple NULL keys, and CHECK expressions evaluating to UNKNOWN are accepted. Missing starts or state indicators can therefore bypass parts of the interval/state checks. **Provider-history integrity is not fully enforced**, even when every prepared structural check passes. Historical versions must still be preserved and observation times must not be invented.
 
 Version timestamps represent when assignments were observed, not independently verified employment effective dates.
 
@@ -270,13 +391,13 @@ Neither bridge contains financial measurements.
 
 **Grain:** One row per admission month, specialty and visit type.
 
-Columns:
-
-- month_key
-- specialty_key
-- visit_type_key
-- encounter_count
-- distinct_patient_count
+| Column                 | PostgreSQL type | Role             |
+| ---------------------- | --------------- | ---------------- |
+| month_key              | integer         | PK component, FK |
+| specialty_key          | integer         | PK component, FK |
+| visit_type_key         | integer         | PK component, FK |
+| encounter_count        | bigint          | Measure          |
+| distinct_patient_count | bigint          | Measure          |
 
 Composite primary key: (month_key, specialty_key, visit_type_key).
 
@@ -284,11 +405,11 @@ Composite primary key: (month_key, specialty_key, visit_type_key).
 
 **Grain:** One row per distinct diagnosis-procedure code pair.
 
-Columns:
-
-- diagnosis_key
-- procedure_key
-- encounter_count
+| Column          | PostgreSQL type | Role             |
+| --------------- | --------------- | ---------------- |
+| diagnosis_key   | integer         | PK component, FK |
+| procedure_key   | integer         | PK component, FK |
+| encounter_count | bigint          | Measure          |
 
 Composite primary key: (diagnosis_key, procedure_key).
 
@@ -296,11 +417,11 @@ Composite primary key: (diagnosis_key, procedure_key).
 
 **Grain:** One row per original discharge specialty.
 
-Columns:
-
-- specialty_key
-- eligible_discharge_count
-- readmitted_discharge_count
+| Column                     | PostgreSQL type | Role    |
+| -------------------------- | --------------- | ------- |
+| specialty_key              | integer         | PK, FK  |
+| eligible_discharge_count   | bigint          | Measure |
+| readmitted_discharge_count | bigint          | Measure |
 
 Primary key: specialty_key.
 
@@ -310,13 +431,13 @@ Calculate readmission percentages from the stored numerator and denominator. A z
 
 **Grain:** One row per billing month and specialty.
 
-Columns:
-
-- month_key
-- specialty_key
-- billing_record_count
-- total_charges
-- total_paid
+| Column               | PostgreSQL type | Role             |
+| -------------------- | --------------- | ---------------- |
+| month_key            | integer         | PK component, FK |
+| specialty_key        | integer         | PK component, FK |
+| billing_record_count | bigint          | Measure          |
+| total_charges        | numeric         | Measure          |
+| total_paid           | numeric         | Measure          |
 
 Composite primary key: (month_key, specialty_key).
 
@@ -330,11 +451,19 @@ Missing financial amounts must not be converted to zero. Missing-amount counts m
 
 ## 7. Supporting Publication Metadata
 
-Maintain a small reporting publication-metadata table containing the last successful refresh timestamp and source snapshot timestamp.
+### publication_metadata
 
-Update this information atomically with the reporting data.
+**Grain:** At most one row describing the last successful reporting publication.
 
-Detailed refresh execution monitoring and stale-data detection will be implemented as the project's additional improvement.
+| Column                     | PostgreSQL type | Role                         |
+| -------------------------- | --------------- | ---------------------------- |
+| metadata_id                | smallint        | PK; CHECK (`metadata_id = 1`) |
+| last_successful_refresh_at | timestamptz     | Nullable publication time    |
+| source_snapshot_at         | timestamptz     | Nullable source snapshot time |
+
+The primary key and singleton CHECK permit only identifier 1. Neither timestamp has an automatic default, and no initial row is inserted by the DDL. Phase 5 will insert the first record during the first successful refresh, then update both timestamps within the same transaction that publishes reporting data. A rollback must preserve the previous data and metadata together.
+
+This is not a refresh execution log. Detailed refresh execution monitoring and stale-data detection remain Phase 9 work. No metadata foreign keys or additional columns are introduced.
 
 
 ## 8. Business rules and implementation boundary
@@ -345,4 +474,11 @@ Detailed refresh execution monitoring and stale-data detection will be implement
 - [Refresh design](refresh_design.md) defines daily 02:00 UTC refreshes, consistent read-only extraction, stable surrogate keys, a shared non-blocking transaction-level advisory lock, atomic publication and rollback. The schedule is an engineering assumption. Failed and skipped execution records persist outside a rolled-back publication transaction.
 - Distinct patient counts cannot be summed across groups. Readmission rates use combined numerators and denominators rather than averages of percentages. Missing financial amounts remain unknown; financial totals must not be multiplied through bridges.
 
-Phase 3 defines the design only. Physical constraints, indexes, publication metadata details and implementation validation belong to subsequent phases. No DDL or database changes are part of this consolidation. Performance and refresh behavior remain to be demonstrated at both required dataset scales.
+Phase 4.8 preparation documents the physical definitions in SQL files 01-07 and supplies a read-only validation script. Those scripts were not executed as part of this preparation, so live database conformance and row counts are not claimed. Accepted ADRs, grains and business rules are unchanged. Performance and refresh behavior remain to be demonstrated at both required dataset scales.
+
+## 9. Physical constraints, indexes and validation
+
+- The prepared model has 16 primary keys, nine natural/source/version UNIQUE constraints, 21 foreign keys, two provider CHECK constraints and the metadata singleton CHECK. UNIQUE constraints retain NULLS DISTINCT behavior; nullable unmatched fact relationships are preserved.
+- There are 16 explicit initial indexes: 15 B-tree indexes on FK columns not already leading a primary/unique index, plus the partial unique provider-current index. Primary and UNIQUE constraints provide their own backing indexes. The provider/version-start UNIQUE already supports provider-history lookups; summary primary keys support month filters.
+- The validator checks all 16 tables and 84 ordered columns, canonical PostgreSQL types, PK-only non-nullability, absent defaults/generators, all 49 named constraints and their definitions/validation state, and all 16 explicit index definitions and validity. It distinguishes missing, incorrect and unexpected table/column/constraint definitions, reports visible row counts without requiring loaded data, and exits unsuccessfully on a required failure.
+- A successful structural validation does not resolve provider interval overlaps or nullable provider-state gaps. It also does not validate ETL behavior, unknown-member loading, month-key semantics, readmission calculations, source reconciliation or reporting performance. These remain separate implementation/validation responsibilities.
