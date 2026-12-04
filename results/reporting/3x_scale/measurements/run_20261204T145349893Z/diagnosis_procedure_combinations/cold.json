@@ -1,0 +1,15 @@
+{
+    "stage":  "cold",
+    "status":  "success",
+    "elapsed_ms":  15.994,
+    "sqlstate":  "00000",
+    "error":  null,
+    "started_at_utc":  "2026-12-04T14:54:16.1083218Z",
+    "completed_at_utc":  "2026-12-04T14:54:16.9005543Z",
+    "deadline_seconds":  120,
+    "client_watchdog_expired":  false,
+    "psql_timing_evidence":  [
+                                 "Time: 15.994 ms",
+                                 "__RESULT_cold__ false 00000"
+                             ]
+}

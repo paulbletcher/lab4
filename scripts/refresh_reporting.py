@@ -4,6 +4,7 @@ Uses only psycopg2 and the standard library. Run --help without connecting.
 --verify-idempotency repeats loading of the SAME staged snapshot and compares
 all 15 data tables exactly before publishing. Publication timestamps are excluded.
 No scheduler is installed; manual and scheduled invocations use the same lock.
+--source-db and --destination-db select one approved pair; defaults are unchanged.
 """
 
 import argparse
@@ -24,6 +25,11 @@ SQL_DIR = ROOT / "sql" / "05_data_loading"
 # ADR-006 specifies the protocol but no numeric identifier. Designate this
 # fixed two-int key for ALL refresh entry points: ASCII DE04, operation 5.
 REFRESH_LOCK = (0x44453034, 5)
+DATABASE_PAIRS = {
+    "healthtech": "healthtech_reporting",
+    "healthtech_bench_4": "healthtech_reporting_4",
+    "healthtech_bench_12": "healthtech_reporting_12",
+}
 SOURCE_TABLES = {
     "specialties": "specialty_id specialty_name",
     "departments": "department_id department_name hospital_id hospital_name",
@@ -57,6 +63,14 @@ DATA_TABLES = tuple(DIMENSIONS) + (
 
 class RefreshError(Exception):
     """Messages are fixed check labels, never database records or diagnostics."""
+
+
+def validate_database_pair(source_db, destination_db):
+    """Fail closed before credentials, connections or reporting writes."""
+    if (source_db == destination_db or destination_db == "healthtech"
+            or source_db not in DATABASE_PAIRS
+            or DATABASE_PAIRS[source_db] != destination_db):
+        raise RefreshError("unapproved_database_pair")
 
 
 def read_credentials():
@@ -433,13 +447,15 @@ def run(args, logger):
     phase = "configuration"
     started = time.monotonic()
     try:
+        validate_database_pair(args.source_db, args.destination_db)
         credentials = read_credentials()
         staging_sql = (SQL_DIR / "create_staging_tables.sql").read_text(encoding="utf-8")
         transform_sql = (SQL_DIR / "transform_and_load.sql").read_text(encoding="utf-8")
         phase = "reporting_lock"
-        target = connect("healthtech_reporting", credentials)
+        target = connect(args.destination_db, credentials)
         with target.cursor() as cur:
-            require(cur, "target_database", "SELECT current_database() = 'healthtech_reporting'")
+            require(cur, "target_database", "SELECT current_database() = %s",
+                    (args.destination_db,))
             cur.execute("SELECT pg_try_advisory_xact_lock(%s, %s)", REFRESH_LOCK)
             if not cur.fetchone()[0]:
                 target.rollback()
@@ -451,16 +467,16 @@ def run(args, logger):
             save_existing_dimensions(cur)
             cur.execute(staging_sql)
             phase = "source_snapshot"
-            source = connect("healthtech", credentials, source=True)
+            source = connect(args.source_db, credentials, source=True)
             with source.cursor() as source_cur:
                 # The first source SELECT establishes the MVCC snapshot and
                 # records its observation time in the same statement.
                 source_cur.execute("""
-                    SELECT current_database() = 'healthtech'
+                    SELECT current_database() = %s
                        AND current_setting('transaction_read_only') = 'on'
                        AND current_setting('transaction_isolation') = 'repeatable read',
                            clock_timestamp(), pg_current_snapshot()
-                """)
+                """, (args.source_db,))
                 transaction_ok, snapshot_at, _ = source_cur.fetchone()
                 if transaction_ok is not True:
                     raise RefreshError("source_transaction")
@@ -526,6 +542,10 @@ def run(args, logger):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-db", default="healthtech",
+                        help="Source database in an approved source/destination pair")
+    parser.add_argument("--destination-db", default="healthtech_reporting",
+                        help="Reporting database paired with --source-db")
     parser.add_argument("--batch-size", type=int, default=5000,
                         help="Source records per fetch (1..50000; default 5000)")
     parser.add_argument("--verify-idempotency", action="store_true",
@@ -533,6 +553,10 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.batch_size <= 50000:
         parser.error("--batch-size must be between 1 and 50000")
+    try:
+        validate_database_pair(args.source_db, args.destination_db)
+    except RefreshError:
+        parser.error("unapproved source/destination database pair")
     (ROOT / "logs").mkdir(exist_ok=True)
     handler = logging.FileHandler(ROOT / "logs" / "refresh.log", encoding="utf-8")
     formatter = logging.Formatter("%(asctime)sZ %(levelname)s %(message)s")

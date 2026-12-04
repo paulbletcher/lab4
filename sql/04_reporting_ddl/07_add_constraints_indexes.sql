@@ -2,7 +2,7 @@
 -- References: reporting_model.md, reporting_erd.md, dimension_design.md,
 -- bridge_design.md, provider_history_design.md, grain_definition.md,
 -- refresh_design.md and accepted ADR-001 through ADR-006.
--- Run with PostgreSQL 16 psql connected to healthtech_reporting, using -X -f
+-- Run with PostgreSQL 16 psql connected to an approved reporting database, using -X -f
 -- or \i. Run outside an existing transaction; this script manages its own.
 -- No data, column definitions, primary keys or publication metadata are changed.
 -- REVIEW GAP: provider interval overlap enforcement has no approved mechanism.
@@ -22,8 +22,8 @@ DO $guard$
 DECLARE
     expected_table text;
 BEGIN
-    IF current_database() <> 'healthtech_reporting' THEN
-        RAISE EXCEPTION 'Unexpected database: %. Expected healthtech_reporting.',
+    IF current_database() NOT IN ('healthtech_reporting', 'healthtech_reporting_4', 'healthtech_reporting_12') THEN
+        RAISE EXCEPTION 'Unexpected database: %. Expected an approved reporting database.',
             current_database();
     END IF;
     IF NOT EXISTS (
@@ -237,7 +237,7 @@ FROM expected
 ORDER BY expected.table_name, expected.index_name
 \gexec
 
-\echo 'Verification: active database (expected healthtech_reporting)'
+\echo 'Verification: active database (approved reporting destination)'
 SELECT current_database() AS active_database;
 
 -- One row per expected constraint makes omissions visible as false, not absent rows.

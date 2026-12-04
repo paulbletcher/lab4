@@ -1,6 +1,6 @@
 -- DE04 Phase 4.8: Read-only physical validation of the prepared reporting model.
 -- References: reporting_model.md, reporting_erd.md and Phase 4.1-4.7 SQL.
--- Use PostgreSQL 16 psql -X -f in a fresh session on healthtech_reporting.
+-- Use PostgreSQL 16 psql -X -f in a fresh session on an approved reporting database.
 -- Do not use --single-transaction. No DDL or data modifications are executed.
 -- Generated row-count statements are SELECT only; all specifications are client
 -- variables, not temporary tables. Empty reporting tables are permitted.
@@ -16,7 +16,7 @@ SET LOCAL search_path TO pg_catalog;
 
 SELECT current_database() AS active_database,
        current_setting('transaction_read_only') AS transaction_read_only;
-SELECT current_database() = 'healthtech_reporting'
+SELECT current_database() IN ('healthtech_reporting', 'healthtech_reporting_4', 'healthtech_reporting_12')
    AND current_setting('transaction_read_only') = 'on'
    AND EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'reporting')
        AS phase48_environment_ok
@@ -24,7 +24,7 @@ SELECT current_database() = 'healthtech_reporting'
 \if :phase48_environment_ok
     \echo 'PASS: expected database, reporting schema and read-only transaction.'
 \else
-    \echo 'FAIL: expected healthtech_reporting, an existing reporting schema and a read-only transaction.'
+    \echo 'FAIL: expected an approved reporting database, an existing reporting schema and a read-only transaction.'
     ROLLBACK;
     -- Deliberate read-only error gives psql a nonzero exit under ON_ERROR_STOP.
     SELECT 1 / 0 AS invalid_validation_environment;

@@ -18,6 +18,8 @@ pg_cancel_backend targets ONLY this runner's uniquely named connection, with a
 timeout setting is changed. Control SQL has a 20-second GNU timeout, plus 5-second
 grace; readiness uses ReadinessTimeoutSeconds. Recoverable SQL errors allow the
 remaining stages to be attempted. Broken sessions mark later stages not attempted.
+With -FailFast, the first failure stops the entire run with a terminating error;
+partial evidence and explicit not-attempted stages are saved before exit.
 
 Only the unchanged reporting statement is timed with psql \timing. Report output
 goes to /dev/null. Timings include result transfer/client handling, excluding
@@ -29,7 +31,10 @@ readmission self-join workloads disproportionately.
 For later reporting runs use Layer, QueryDirectory, SchemaName and TableNames.
 DatabasePrefix permits only healthtech_bench or healthtech_reporting, at factor
 4 or 12. The original healthtech database is never an allowed SQL target. Queries
-must contain one SELECT/WITH in BEGIN TRANSACTION READ ONLY ... COMMIT.
+must contain one SELECT/WITH, either wrapped in BEGIN TRANSACTION READ ONLY ...
+COMMIT or (for Layer reporting) standalone. The runner supplies the read-only
+transaction in both cases. Only the SQL subset/functions used by these reports
+are accepted; this is not a general-purpose SQL runner.
 .EXAMPLE
 powershell -NoProfile -File scripts/run_measurements.ps1 -Mode Prepare
 .EXAMPLE
@@ -40,6 +45,7 @@ param(
     [ValidateSet('Prepare','Run')][string]$Mode='Prepare',
     [ValidateSet(4,12)][int[]]$Factor=@(4,12),
     [switch]$ProcedureReviewed,
+    [switch]$FailFast,
     [ValidateRange(1,86400)][int]$TimeoutSeconds=120,
     [ValidateRange(10,600)][int]$ReadinessTimeoutSeconds=90,
     [ValidateSet('baseline','reporting')][string]$Layer='baseline',
@@ -73,14 +79,38 @@ function Assert-Target([string]$Database) {
 }
 function Read-Query([IO.FileInfo]$File) {
     $text=[IO.File]::ReadAllText($File.FullName)
-    $match=[regex]::Match($text,'(?is)\A(?<pre>.*?)\bBEGIN\s+TRANSACTION\s+READ\s+ONLY\s*;(?<body>.*?)\bCOMMIT\s*;\s*\z')
-    if (-not $match.Success) { throw "Unsupported read-only transaction format: $($File.Name)" }
-    $pre=[regex]::Replace($match.Groups['pre'].Value,'(?m)--[^\r\n]*','').Trim()
-    $body=$match.Groups['body'].Value
-    $check=[regex]::Replace($body,'(?m)--[^\r\n]*','').Trim()
-    if ($pre -or $check -notmatch '^(?is)(SELECT|WITH)\b' -or -not $check.EndsWith(';') -or
-        [regex]::Matches($check,';').Count -ne 1 -or $check -match '(?m)^\s*\\' -or
-        $check -match '(?i)\b(INSERT|UPDATE|DELETE|MERGE|CREATE|ALTER|DROP|TRUNCATE|COPY|CALL|DO|SET|RESET|INTO)\b') { throw "Expected one inspected read-only reporting statement: $($File.Name)" }
+    # Mask line comments and ordinary SQL string literals, preserving offsets.
+    # Unsupported quoting/comments fail closed below, rather than hiding tokens.
+    $masked=[regex]::Replace($text,"(?m)--[^\r\n]*|'(?:''|[^'\\])*'", {
+        param($token)
+        [regex]::Replace($token.Value,'[^\r\n]',' ')
+    })
+    $match=[regex]::Match($masked,'(?is)\A\s*BEGIN\s+TRANSACTION\s+READ\s+ONLY\s*;(?<body>.*?)\bCOMMIT\s*;\s*\z')
+    if ($match.Success) {
+        $part=$match.Groups['body']
+        $body=$text.Substring($part.Index,$part.Length)
+        $check=$part.Value.Trim()
+    } elseif ($Layer -eq 'reporting') {
+        $body=$text
+        $check=$masked.Trim()
+    } else { throw "Unsupported read-only transaction format: $($File.Name)" }
+    if ($check -notmatch '^(?is)(SELECT|WITH)\b' -or -not $check.EndsWith(';') -or
+        [regex]::Matches($check,';').Count -ne 1 -or
+        $check -notmatch '\A[\sA-Za-z0-9_.,()*+/%<>=!|&^~:;\-]+\z' -or
+        $check -match '/\*|\*/|(?<!:):(?!:)' -or
+        $check -match '(?i)\b(INSERT|UPDATE|DELETE|MERGE|CREATE|ALTER|DROP|TRUNCATE|COPY|CALL|DO|SET|RESET|INTO|BEGIN|COMMIT|END|ROLLBACK|ABORT|START|SAVEPOINT|RELEASE|GRANT|REVOKE|VACUUM|ANALYZE|EXPLAIN|EXECUTE|PREPARE|DEALLOCATE|DISCARD|LOAD|IMPORT|REFRESH|REINDEX|CLUSTER|LOCK|SHARE|LISTEN|UNLISTEN|NOTIFY|CHECKPOINT|COMMENT|SECURITY|REASSIGN)\b') {
+        throw "Expected one inspected read-only reporting statement: $($File.Name)"
+    }
+    # SELECT can invoke functions with side effects even in a read-only transaction.
+    # Permit only existing report functions and SQL constructs followed by '('.
+    if ($check -match '(?i)\b[A-Za-z_]\w*\s*\.\s*[A-Za-z_]\w*\s*\(') {
+        throw "Qualified function calls are not supported: $($File.Name)"
+    }
+    foreach ($call in [regex]::Matches($check,'(?i)\b([A-Za-z_][A-Za-z0-9_]*)\s*\(')) {
+        if ($call.Groups[1].Value -notin @('COUNT','SUM','MAX','DATE_TRUNC','ROUND','NULLIF','AS','IN','EXISTS')) {
+            throw "Unsupported function or SQL construct: $($File.Name)"
+        }
+    }
     [pscustomobject]@{ name=$File.BaseName; path=$File.FullName; sha256=(Get-FileHash $File.FullName).Hash; statement=$body }
 }
 function Assert-Unchanged($Query) {
@@ -203,7 +233,16 @@ function Run-Stage($Session,$Query,[string]$Name,[string]$Sql) {
         if (-not $result.client_watchdog_expired -and $watch.Elapsed.TotalSeconds -ge $TimeoutSeconds) {
             $result.client_watchdog_expired=$true
             $result.error="Client execution deadline exceeded ($TimeoutSeconds seconds)"
-            $null=Control-Sql $Session.Database "SELECT pg_cancel_backend(pid) FROM pg_stat_activity WHERE application_name='$($Session.App)' AND datname=current_database();"
+            try {
+                $null=Control-Sql $Session.Database "SELECT pg_cancel_backend(pid) FROM pg_stat_activity WHERE application_name='$($Session.App)' AND datname=current_database();"
+            } catch {
+                if (-not $FailFast) { throw }
+                $Session.Broken=$true
+                $result.status='cancellation_failed'
+                $result.error+='; cancellation failed: '+$_.Exception.Message
+                $result.completed_at_utc=[DateTime]::UtcNow.ToString('o')
+                return $result
+            }
         }
         if ($result.client_watchdog_expired -and $watch.Elapsed.TotalSeconds -gt ($TimeoutSeconds+30)) { $Session.Broken=$true; break }
     }
@@ -279,6 +318,7 @@ try {
             median_method='Numeric middle of exactly five successful warm timings; otherwise null'
             started_at_utc=[DateTime]::UtcNow.ToString('o'); completed_at_utc=$null
             database_metadata=$null; resources_before=$null; resources_after=$null; queries=@() }
+        if ($FailFast) { $manifest['fail_fast']=$true }
         foreach ($query in $queries) {
             $queryDir=Join-Path $runDir $query.name
             $null=New-Item -ItemType Directory -Path $queryDir -Force
@@ -320,14 +360,24 @@ COMMIT;
             Assert-Unchanged $query
             $entry=@($manifest.queries | Where-Object { $_.name -eq $query.name })[0]
             $queryDir=Join-Path $runDir $query.name
+            $failurePoint='restart_readiness'
             try {
                 Write-Host "$database / $($query.name): verifying, restarting, waiting for readiness."
                 $entry.restart=Restart-ForCold $database
+                $failurePoint='open_session'
                 $session=Open-Session $database
                 foreach ($stage in @('cold','prime','warm_1','warm_2','warm_3','warm_4','warm_5','plan')) {
+                    $failurePoint=$stage
                     Write-Host "$database / $($query.name) / $stage"
                     $sql=[IO.File]::ReadAllText((Join-Path $queryDir "$stage.sql"))
-                    $result=Run-Stage $session $query $stage $sql
+                    $stageStarted=[DateTime]::UtcNow.ToString('o')
+                    try { $result=Run-Stage $session $query $stage $sql }
+                    catch {
+                        if (-not $FailFast) { throw }
+                        $result=[ordered]@{ stage=$stage; status='execution_failed'; elapsed_ms=$null; sqlstate=$null
+                            error=$_.Exception.Message; started_at_utc=$stageStarted; completed_at_utc=[DateTime]::UtcNow.ToString('o')
+                            deadline_seconds=$TimeoutSeconds; client_watchdog_expired=$false }
+                    }
                     if ($result.Contains('plan_json')) {
                         $planPath=Join-Path $queryDir 'explain_analyze_buffers.json'
                         [IO.File]::WriteAllText($planPath,$result.plan_json,$utf8)
@@ -340,17 +390,35 @@ COMMIT;
                     Write-Json (Join-Path $queryDir "$stage.json") $result
                     Write-Json $manifestPath $manifest
                     Write-Host "  $($result.status); elapsed_ms=$($result.elapsed_ms); SQLSTATE=$($result.sqlstate)"
+                    if ($FailFast -and $result.status -ne 'success') {
+                        throw "Fail-fast: $database / $($query.name) / $stage ($($result.status)): $($result.error)"
+                    }
                 }
                 $warm=@($entry.stages | Where-Object { $_.stage -like 'warm_*' -and $_.status -eq 'success' })
                 if ($warm.Count -eq 5) { $entry.median_warm_ms=@($warm.elapsed_ms | Sort-Object)[2] }
                 $entry.status=if (@($entry.stages | Where-Object { $_.status -ne 'success' }).Count -eq 0) { 'success' } else { 'completed_with_failures' }
             } catch {
                 $entry.status='failed_incomplete'; $entry.error=$_.Exception.Message
+                if ($FailFast) { $entry['failure_point']=$failurePoint; throw }
                 Write-Host "  Pair failed: $($entry.error)"
             } finally {
-                if ($null -ne $session) { Close-Session $session; $session=$null }
-                Assert-Unchanged $query
-                Write-Json $manifestPath $manifest
+                if ($FailFast) {
+                    try {
+                        if ($null -ne $session) {
+                            $closing=$session; $session=$null
+                            Close-Session $closing
+                        }
+                        Assert-Unchanged $query
+                    } catch {
+                        $entry.status='failed_incomplete'
+                        $entry['cleanup_error']=$_.Exception.Message
+                        throw
+                    } finally { Write-Json $manifestPath $manifest }
+                } else {
+                    if ($null -ne $session) { Close-Session $session; $session=$null }
+                    Assert-Unchanged $query
+                    Write-Json $manifestPath $manifest
+                }
             }
         }
         $manifest.resources_after=Resource-Snapshot
@@ -361,7 +429,28 @@ COMMIT;
         Write-Host "$database complete: $($manifest.status). Evidence: $runDir"
     }
 } catch {
-    if ($null -ne $manifest) { $manifest.status='failed_incomplete'; $manifest['error']=$_.Exception.Message; Write-Json $manifestPath $manifest }
+    if ($null -ne $manifest) {
+        $manifest.status='failed_incomplete'; $manifest['error']=$_.Exception.Message
+        if ($FailFast) {
+            $manifest.completed_at_utc=[DateTime]::UtcNow.ToString('o')
+            foreach ($partial in $manifest.queries) {
+                if ($partial.status -eq 'not_attempted' -and $partial.stages.Count -gt 0) { $partial.status='failed_incomplete' }
+                $warm=@($partial.stages | Where-Object { $_.stage -like 'warm_*' -and $_.status -eq 'success' })
+                $partial['successful_warm_sample_count']=$warm.Count
+                if ($warm.Count -eq 5) { $partial.median_warm_ms=@($warm.elapsed_ms | Sort-Object)[2] }
+                foreach ($remaining in @('cold','prime','warm_1','warm_2','warm_3','warm_4','warm_5','plan')) {
+                    if (@($partial.stages | Where-Object { $_.stage -eq $remaining }).Count -eq 0) {
+                        $unattempted=[ordered]@{ stage=$remaining; status='not_attempted'; elapsed_ms=$null; sqlstate=$null
+                            error='Run stopped before this stage'; started_at_utc=$null; completed_at_utc=$null
+                            deadline_seconds=$TimeoutSeconds; client_watchdog_expired=$false }
+                        $partial.stages += $unattempted
+                        Write-Json (Join-Path (Join-Path $runDir $partial.name) "$remaining.json") $unattempted
+                    }
+                }
+            }
+        }
+        Write-Json $manifestPath $manifest
+    }
     throw
 } finally {
     if ($null -ne $session) { Close-Session $session }

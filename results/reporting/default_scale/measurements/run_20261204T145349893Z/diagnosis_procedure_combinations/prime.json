@@ -1,0 +1,14 @@
+{
+    "stage":  "prime",
+    "status":  "success",
+    "elapsed_ms":  null,
+    "sqlstate":  "00000",
+    "error":  null,
+    "started_at_utc":  "2026-12-04T14:53:57.9885758Z",
+    "completed_at_utc":  "2026-12-04T14:53:58.0093523Z",
+    "deadline_seconds":  120,
+    "client_watchdog_expired":  false,
+    "psql_timing_evidence":  [
+                                 "__RESULT_prime__ false 00000"
+                             ]
+}

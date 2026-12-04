@@ -1,6 +1,6 @@
 -- DE04 Phase 4.3: Create only the two approved reporting fact tables.
 -- References: reporting_model.md, reporting_erd.md, grain_definition.md.
--- Run with PostgreSQL 16 psql connected to healthtech_reporting.
+-- Run with PostgreSQL 16 psql connected to an approved reporting database.
 -- Use -X -f, or \i from psql; do not paste as individual commands.
 -- Run outside an existing transaction; this script manages its own transaction.
 
@@ -13,9 +13,9 @@
 -- Reject other databases and require the schema established in Phase 4.1.
 DO $guard$
 BEGIN
-    IF current_database() <> 'healthtech_reporting' THEN
+    IF current_database() NOT IN ('healthtech_reporting', 'healthtech_reporting_4', 'healthtech_reporting_12') THEN
         RAISE EXCEPTION
-            'Unexpected database: %. Expected healthtech_reporting.',
+            'Unexpected database: %. Expected an approved reporting database.',
             current_database();
     END IF;
 
@@ -84,7 +84,7 @@ CREATE TABLE IF NOT EXISTS reporting.fact_billing (
 );
 
 -- Verify both expected tables; exclude views and other non-table objects.
-\echo 'Verification: active database (expected healthtech_reporting)'
+\echo 'Verification: active database (approved reporting destination)'
 SELECT current_database() AS active_database;
 
 \echo 'Verification: both reporting fact tables (each should show t)'

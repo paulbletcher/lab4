@@ -1,0 +1,656 @@
+{
+  "task": "DE04 Phase 7 - 12x reporting database preparation",
+  "status": "PASS",
+  "completed_at_utc": "2026-12-04 14:23:31 UTC",
+  "endpoint": "127.0.0.1:5434",
+  "container": "healthtech_de04",
+  "postgresql_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "source": {
+    "database": "healthtech_bench_12",
+    "identity": {
+      "database": "healthtech_bench_12",
+      "read_only": "on",
+      "isolation": "repeatable read",
+      "snapshot": "896:896:",
+      "observed_at_utc": "2026-12-04T13:53:19.971655+00:00"
+    },
+    "row_counts": {
+      "specialties": 12,
+      "departments": 33,
+      "providers": 318,
+      "patients": 40520,
+      "encounters": 1664256,
+      "diagnoses": 3067344,
+      "procedures": 1516524,
+      "billing": 1639344
+    },
+    "total_rows": 7928351,
+    "row_counts_after": {
+      "specialties": 12,
+      "departments": 33,
+      "providers": 318,
+      "patients": 40520,
+      "encounters": 1664256,
+      "diagnoses": 3067344,
+      "procedures": 1516524,
+      "billing": 1639344
+    },
+    "mutation_counters_before": [
+      [
+        "billing",
+        0,
+        0,
+        0
+      ],
+      [
+        "departments",
+        0,
+        0,
+        0
+      ],
+      [
+        "diagnoses",
+        0,
+        0,
+        0
+      ],
+      [
+        "encounters",
+        0,
+        0,
+        0
+      ],
+      [
+        "patients",
+        0,
+        0,
+        0
+      ],
+      [
+        "procedures",
+        0,
+        0,
+        0
+      ],
+      [
+        "providers",
+        0,
+        0,
+        0
+      ],
+      [
+        "specialties",
+        0,
+        0,
+        0
+      ]
+    ],
+    "mutation_counters_after": [
+      [
+        "billing",
+        0,
+        0,
+        0
+      ],
+      [
+        "departments",
+        0,
+        0,
+        0
+      ],
+      [
+        "diagnoses",
+        0,
+        0,
+        0
+      ],
+      [
+        "encounters",
+        0,
+        0,
+        0
+      ],
+      [
+        "patients",
+        0,
+        0,
+        0
+      ],
+      [
+        "procedures",
+        0,
+        0,
+        0
+      ],
+      [
+        "providers",
+        0,
+        0,
+        0
+      ],
+      [
+        "specialties",
+        0,
+        0,
+        0
+      ]
+    ],
+    "access": "Existing REPEATABLE READ READ ONLY source connection; source identity verified by ETL."
+  },
+  "destination": {
+    "database": "healthtech_reporting_12",
+    "existed_before_preparation": false,
+    "creation_status": "success",
+    "identity": {
+      "database": "healthtech_reporting_12",
+      "transaction_read_only": "on",
+      "isolation": "repeatable read",
+      "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+      "snapshot": "924:924:",
+      "assigned_xid": null
+    },
+    "schema": "reporting",
+    "reporting_table_counts": {
+      "dim_date": 733,
+      "dim_specialty": 13,
+      "dim_patient": 40520,
+      "dim_visit_type": 4,
+      "dim_diagnosis": 37,
+      "dim_procedure": 15,
+      "dim_provider": 318,
+      "fact_encounter": 1664256,
+      "fact_billing": 1639344,
+      "bridge_encounter_diagnosis": 3042144,
+      "bridge_encounter_procedure": 1516524,
+      "agg_monthly_specialty_activity": 864,
+      "agg_diagnosis_procedure": 555,
+      "agg_specialty_readmission": 12,
+      "agg_monthly_specialty_revenue": 312
+    },
+    "size": {
+      "bytes": 1112415255,
+      "postgresql_display": "1061 MB"
+    }
+  },
+  "ddl": {
+    "status": "success",
+    "scripts_in_dependency_order": [
+      "01_create_reporting_database.sql",
+      "02_create_dimensions.sql",
+      "03_create_fact_tables.sql",
+      "04_create_bridge_tables.sql",
+      "05_create_summary_tables.sql",
+      "06_create_publication_metadata.sql",
+      "07_add_constraints_indexes.sql"
+    ],
+    "expected_tables_verified_before_loading": 16,
+    "identity_guards": "Exact destination preguard plus the existing DDL allowlist; bootstrap rejects an existing destination.",
+    "runtime_warnings": []
+  },
+  "etl": {
+    "status": "success",
+    "command": "python -B scripts/refresh_reporting.py --source-db healthtech_bench_12 --destination-db healthtech_reporting_12 --batch-size 5000",
+    "batch_size": 5000,
+    "verify_idempotency": false,
+    "invoked_at_utc": "2026-12-04T13:54:49.440679+00:00",
+    "lock_acquired_at_utc": "2026-12-04T13:54:50.155Z",
+    "completed_at_utc": "2026-12-04T14:20:11.823Z",
+    "duration_seconds": 1521.707,
+    "exit_code": 0,
+    "reconciliation_status": "PASS",
+    "reconciliation_evidence": "2026-12-04 14:19:25,824Z INFO validation passed: counts mappings bridges billing summaries provider_history stable_keys",
+    "advisory_lock": "Existing ADR-006 transaction lock (ASCII DE04, operation 5)",
+    "publication": "Existing atomic target commit; no alternative transformations or manual records."
+  },
+  "publication_metadata": {
+    "metadata_id": 1,
+    "last_successful_refresh_at": "2026-12-04T14:20:10.876716+00:00",
+    "source_snapshot_at": "2026-12-04T13:54:50.255336+00:00",
+    "preserved_during_analyze": true
+  },
+  "analyze": {
+    "status": "success",
+    "data_tables_analyzed": 15,
+    "table_timestamps": {
+      "agg_diagnosis_procedure": "2026-12-04T14:20:48.291812+00:00",
+      "agg_monthly_specialty_activity": "2026-12-04T14:20:48.290281+00:00",
+      "agg_monthly_specialty_revenue": "2026-12-04T14:20:48.295464+00:00",
+      "agg_specialty_readmission": "2026-12-04T14:20:48.293565+00:00",
+      "bridge_encounter_diagnosis": "2026-12-04T14:20:47.002331+00:00",
+      "bridge_encounter_procedure": "2026-12-04T14:20:48.287489+00:00",
+      "dim_date": "2026-12-04T14:20:41.742631+00:00",
+      "dim_diagnosis": "2026-12-04T14:20:41.779182+00:00",
+      "dim_patient": "2026-12-04T14:20:41.776010+00:00",
+      "dim_procedure": "2026-12-04T14:20:41.780885+00:00",
+      "dim_provider": "2026-12-04T14:20:41.786593+00:00",
+      "dim_specialty": "2026-12-04T14:20:41.743923+00:00",
+      "dim_visit_type": "2026-12-04T14:20:41.777832+00:00",
+      "fact_billing": "2026-12-04T14:20:42.852493+00:00",
+      "fact_encounter": "2026-12-04T14:20:42.344400+00:00"
+    }
+  },
+  "fact_record_checks": {
+    "encounters": {
+      "expected": 1664256,
+      "actual": 1664256,
+      "status": "PASS"
+    },
+    "billing": {
+      "expected": 1639344,
+      "actual": 1639344,
+      "status": "PASS"
+    }
+  },
+  "smoke_tests": {
+    "specialty_activity": {
+      "status": "success",
+      "executions": 1,
+      "result_rows": 864,
+      "query_sha256": "c7ed86ff2ab7e412a204cb1357b88803a91fc21988c69dcfa040f1ca19701a26"
+    },
+    "diagnosis_procedure_combinations": {
+      "status": "success",
+      "executions": 1,
+      "result_rows": 555,
+      "query_sha256": "ae018c7f9c9ed67a231073efb5a46cab1f658fc5f39d5ae7b4aae58819d7a872"
+    },
+    "readmission_rates": {
+      "status": "success",
+      "executions": 1,
+      "result_rows": 12,
+      "query_sha256": "fe8a56e3f3ed4210a52bb597834f28224fc76f31dab9c4f015e636bae4239026"
+    },
+    "monthly_specialty_revenue": {
+      "status": "success",
+      "executions": 1,
+      "result_rows": 312,
+      "query_sha256": "2ab9bc7d3a7e2f68219b2a53e894b3cbebc9f8038f638012679af9879539fd7e"
+    }
+  },
+  "smoke_safety": "Each original reporting SELECT ran once, sequentially, in a verified REPEATABLE READ READ ONLY transaction. Results were consumed in memory and not exported; no XID assigned; rollback cleanup. No query timings collected.",
+  "source_and_reporting4_preservation": {
+    "source_counts_unchanged": true,
+    "source_mutation_counters_unchanged": true,
+    "reporting4_counts_unchanged": true,
+    "reporting4_mutation_counters_unchanged": true,
+    "reporting4_publication_unchanged": true,
+    "publication_metadata_preserved_by_analyze": true,
+    "existing_refresh_log_prefix_unchanged": true,
+    "reporting4_counts_before": {
+      "dim_date": 733,
+      "dim_specialty": 13,
+      "dim_patient": 40520,
+      "dim_visit_type": 4,
+      "dim_diagnosis": 37,
+      "dim_procedure": 15,
+      "dim_provider": 318,
+      "fact_encounter": 554752,
+      "fact_billing": 546448,
+      "bridge_encounter_diagnosis": 1014048,
+      "bridge_encounter_procedure": 505508,
+      "agg_monthly_specialty_activity": 864,
+      "agg_diagnosis_procedure": 555,
+      "agg_specialty_readmission": 12,
+      "agg_monthly_specialty_revenue": 312
+    },
+    "reporting4_counts_after": {
+      "dim_date": 733,
+      "dim_specialty": 13,
+      "dim_patient": 40520,
+      "dim_visit_type": 4,
+      "dim_diagnosis": 37,
+      "dim_procedure": 15,
+      "dim_provider": 318,
+      "fact_encounter": 554752,
+      "fact_billing": 546448,
+      "bridge_encounter_diagnosis": 1014048,
+      "bridge_encounter_procedure": 505508,
+      "agg_monthly_specialty_activity": 864,
+      "agg_diagnosis_procedure": 555,
+      "agg_specialty_readmission": 12,
+      "agg_monthly_specialty_revenue": 312
+    },
+    "reporting4_publication_before": [
+      [
+        1,
+        "2026-12-04T13:25:44.224603+00:00",
+        "2026-12-04T13:19:43.841952+00:00"
+      ]
+    ],
+    "reporting4_publication_after": [
+      [
+        1,
+        "2026-12-04T13:25:44.224603+00:00",
+        "2026-12-04T13:19:43.841952+00:00"
+      ]
+    ],
+    "reporting4_mutation_counters_before": [
+      [
+        "agg_diagnosis_procedure",
+        555,
+        0,
+        0
+      ],
+      [
+        "agg_monthly_specialty_activity",
+        864,
+        0,
+        0
+      ],
+      [
+        "agg_monthly_specialty_revenue",
+        312,
+        0,
+        0
+      ],
+      [
+        "agg_specialty_readmission",
+        12,
+        0,
+        0
+      ],
+      [
+        "bridge_encounter_diagnosis",
+        1014048,
+        0,
+        0
+      ],
+      [
+        "bridge_encounter_procedure",
+        505508,
+        0,
+        0
+      ],
+      [
+        "dim_date",
+        733,
+        0,
+        0
+      ],
+      [
+        "dim_diagnosis",
+        37,
+        37,
+        0
+      ],
+      [
+        "dim_patient",
+        40520,
+        0,
+        0
+      ],
+      [
+        "dim_procedure",
+        15,
+        15,
+        0
+      ],
+      [
+        "dim_provider",
+        318,
+        318,
+        0
+      ],
+      [
+        "dim_specialty",
+        13,
+        12,
+        0
+      ],
+      [
+        "dim_visit_type",
+        4,
+        0,
+        0
+      ],
+      [
+        "fact_billing",
+        546448,
+        0,
+        0
+      ],
+      [
+        "fact_encounter",
+        554752,
+        0,
+        0
+      ],
+      [
+        "publication_metadata",
+        1,
+        0,
+        0
+      ]
+    ],
+    "reporting4_mutation_counters_after": [
+      [
+        "agg_diagnosis_procedure",
+        555,
+        0,
+        0
+      ],
+      [
+        "agg_monthly_specialty_activity",
+        864,
+        0,
+        0
+      ],
+      [
+        "agg_monthly_specialty_revenue",
+        312,
+        0,
+        0
+      ],
+      [
+        "agg_specialty_readmission",
+        12,
+        0,
+        0
+      ],
+      [
+        "bridge_encounter_diagnosis",
+        1014048,
+        0,
+        0
+      ],
+      [
+        "bridge_encounter_procedure",
+        505508,
+        0,
+        0
+      ],
+      [
+        "dim_date",
+        733,
+        0,
+        0
+      ],
+      [
+        "dim_diagnosis",
+        37,
+        37,
+        0
+      ],
+      [
+        "dim_patient",
+        40520,
+        0,
+        0
+      ],
+      [
+        "dim_procedure",
+        15,
+        15,
+        0
+      ],
+      [
+        "dim_provider",
+        318,
+        318,
+        0
+      ],
+      [
+        "dim_specialty",
+        13,
+        12,
+        0
+      ],
+      [
+        "dim_visit_type",
+        4,
+        0,
+        0
+      ],
+      [
+        "fact_billing",
+        546448,
+        0,
+        0
+      ],
+      [
+        "fact_encounter",
+        554752,
+        0,
+        0
+      ],
+      [
+        "publication_metadata",
+        1,
+        0,
+        0
+      ]
+    ],
+    "method": "Read-only checks of row counts, publication metadata and table mutation counters; all writes were confined to the new destination."
+  },
+  "file_preservation": {
+    "existing_files_checked": 394,
+    "changed_existing_files": [],
+    "added_files_before_evidence_creation": []
+  },
+  "implementation_sha256": {
+    "sql/04_reporting_ddl/01_create_reporting_database.sql": "324e2f1b02315051d3559751a0757fd6ea82bedfb044f9b0bd46f027b382b5f2",
+    "sql/04_reporting_ddl/02_create_dimensions.sql": "745b4f821a88042addeb84431be1f4cd3971f90160d18145027e82dbe726d3e5",
+    "sql/04_reporting_ddl/03_create_fact_tables.sql": "3bf3afea7e0e918d8225c3bca08e8fc93834632dfbb816bcb95091d02c9175bc",
+    "sql/04_reporting_ddl/04_create_bridge_tables.sql": "96125fa61bfd1ba203b5609fb502412ca07e348eb73dc19c83bcc110c9f61d29",
+    "sql/04_reporting_ddl/05_create_summary_tables.sql": "b1373df57e44c318c842df74355d4169a947a26217e75f7afe8ead1804c64299",
+    "sql/04_reporting_ddl/06_create_publication_metadata.sql": "8e222220e05fcb303ebaa6404632c0848e99a04d5cfcba9a59873b0c1b0bc3b4",
+    "sql/04_reporting_ddl/07_add_constraints_indexes.sql": "96f3d57cf1b76e8f11bdd88a34108a86297b123af98fe9181c104ad396d0f209",
+    "sql/04_reporting_ddl/08_validate_reporting_structure.sql": "129b3b1f8d8d37a64420034f0fefd50d0d7e479a82c23f45f402f97437133ba4",
+    "sql/05_data_loading/create_staging_tables.sql": "6c3bef5f0b362d1ce3fb9da3074fb835b3d921e0bd8518eefa918f930ea5f436",
+    "sql/05_data_loading/transform_and_load.sql": "014945db470dc65bd180b837ff6be34c177ed0053d7bd18a8d7086c08f3f8e48",
+    "sql/07_reporting_queries/diagnosis_procedure_combinations.sql": "ae018c7f9c9ed67a231073efb5a46cab1f658fc5f39d5ae7b4aae58819d7a872",
+    "sql/07_reporting_queries/monthly_specialty_revenue.sql": "2ab9bc7d3a7e2f68219b2a53e894b3cbebc9f8038f638012679af9879539fd7e",
+    "sql/07_reporting_queries/readmission_rates.sql": "fe8a56e3f3ed4210a52bb597834f28224fc76f31dab9c4f015e636bae4239026",
+    "sql/07_reporting_queries/specialty_activity.sql": "c7ed86ff2ab7e412a204cb1357b88803a91fc21988c69dcfa040f1ca19701a26",
+    "scripts/refresh_reporting.py": "6356055554a0edbe257b631d2d1c4b76a5ea2af8b997142bb0083e014904ef2a",
+    "scripts/validate_reporting_scale.py": "6a1e72ff84a3d9a2484adef37a784c27aec2fdd6aee58ddfb5c2f18e7371e229"
+  },
+  "docker_resources_before": {
+    "image": "postgres:16.15",
+    "cpu_nano_units": 1000000000,
+    "memory_bytes": 1073741824,
+    "shared_memory_bytes": 67108864
+  },
+  "docker_resources_after": {
+    "image": "postgres:16.15",
+    "cpu_nano_units": 1000000000,
+    "memory_bytes": 1073741824,
+    "shared_memory_bytes": 67108864
+  },
+  "postgresql_settings_after": [
+    {
+      "name": "jit",
+      "setting": "on",
+      "unit": null
+    },
+    {
+      "name": "max_parallel_workers_per_gather",
+      "setting": "2",
+      "unit": null
+    },
+    {
+      "name": "shared_buffers",
+      "setting": "16384",
+      "unit": "8kB"
+    },
+    {
+      "name": "statement_timeout",
+      "setting": "0",
+      "unit": "ms"
+    },
+    {
+      "name": "work_mem",
+      "setting": "4096",
+      "unit": "kB"
+    }
+  ],
+  "configuration_changes_performed": false,
+  "refresh_log": {
+    "path": "logs/refresh.log",
+    "start_byte": 7906,
+    "existing_prefix_sha256": "ce1a45ed0eac8e8f389a2d598e35acd5db34a9e2e521a5b25f07e937c5eb3745",
+    "existing_prefix_preserved": true,
+    "run_lines": [
+      "2026-12-04 13:54:50,155Z INFO START lock_acquired idempotency=False",
+      "2026-12-04 13:54:50,274Z INFO extracted table=specialties rows=12",
+      "2026-12-04 13:54:50,285Z INFO extracted table=departments rows=33",
+      "2026-12-04 13:54:50,310Z INFO extracted table=providers rows=318",
+      "2026-12-04 13:54:50,718Z INFO extracted table=patients rows=40520",
+      "2026-12-04 13:56:11,352Z INFO extracted table=encounters rows=1664256",
+      "2026-12-04 13:57:27,103Z INFO extracted table=diagnoses rows=3067344",
+      "2026-12-04 13:58:03,963Z INFO extracted table=procedures rows=1516524",
+      "2026-12-04 13:59:39,735Z INFO extracted table=billing rows=1639344",
+      "2026-12-04 14:16:44,084Z INFO provider_mapping unresolved_reason=missing_source_provider_id count=2880",
+      "2026-12-04 14:16:44,097Z INFO provider_mapping unresolved_reason=no_provider_history_record count=0",
+      "2026-12-04 14:16:44,097Z INFO provider_mapping unresolved_reason=encounter_predates_first_observed_version count=1661376",
+      "2026-12-04 14:16:44,097Z INFO provider_mapping unresolved_reason=no_valid_version_covers_encounter_date count=0",
+      "2026-12-04 14:19:25,824Z INFO validation passed: counts mappings bridges billing summaries provider_history stable_keys",
+      "2026-12-04 14:20:10,842Z INFO quality metric=billing_missing_charges count=0",
+      "2026-12-04 14:20:10,843Z INFO quality metric=billing_missing_payments count=0",
+      "2026-12-04 14:20:10,843Z INFO quality metric=billing_negative_charges count=1692",
+      "2026-12-04 14:20:10,843Z INFO quality metric=billing_payments_exceed_charges count=6924",
+      "2026-12-04 14:20:10,843Z INFO quality metric=billing_unmatched_encounters count=3732",
+      "2026-12-04 14:20:10,843Z INFO quality metric=diagnosis_description_conflicts count=0",
+      "2026-12-04 14:20:10,843Z INFO quality metric=diagnosis_missing_codes count=0",
+      "2026-12-04 14:20:10,844Z INFO quality metric=diagnosis_unmatched_encounters count=0",
+      "2026-12-04 14:20:10,844Z INFO quality metric=encounter_unknown_specialties count=0",
+      "2026-12-04 14:20:10,844Z INFO quality metric=encounter_unknown_visit_types count=0",
+      "2026-12-04 14:20:10,844Z INFO quality metric=encounter_unresolved_patients count=1140",
+      "2026-12-04 14:20:10,844Z INFO quality metric=encounter_unresolved_provider_versions count=1664256",
+      "2026-12-04 14:20:10,844Z INFO quality metric=procedure_description_conflicts count=0",
+      "2026-12-04 14:20:10,844Z INFO quality metric=procedure_missing_codes count=0",
+      "2026-12-04 14:20:10,844Z INFO quality metric=procedure_unmatched_encounters count=0",
+      "2026-12-04 14:20:11,823Z INFO SUCCESS elapsed_seconds=1521.707"
+    ]
+  },
+  "data_quality_metrics": {
+    "billing_missing_charges": 0,
+    "billing_missing_payments": 0,
+    "billing_negative_charges": 1692,
+    "billing_payments_exceed_charges": 6924,
+    "billing_unmatched_encounters": 3732,
+    "diagnosis_description_conflicts": 0,
+    "diagnosis_missing_codes": 0,
+    "diagnosis_unmatched_encounters": 0,
+    "encounter_unknown_specialties": 0,
+    "encounter_unknown_visit_types": 0,
+    "encounter_unresolved_patients": 1140,
+    "encounter_unresolved_provider_versions": 1664256,
+    "procedure_description_conflicts": 0,
+    "procedure_missing_codes": 0,
+    "procedure_unmatched_encounters": 0
+  },
+  "retained_data_quality_warnings": {
+    "billing_negative_charges": 1692,
+    "billing_payments_exceed_charges": 6924,
+    "billing_unmatched_encounters": 3732,
+    "encounter_unresolved_patients": 1140,
+    "encounter_unresolved_provider_versions": 1664256
+  },
+  "errors": [],
+  "independent_correctness_validator_run": false,
+  "performance_benchmarks_run": false,
+  "optimization_performed": false,
+  "refresh_repeated": false,
+  "git_diff_check": "PASS"
+}

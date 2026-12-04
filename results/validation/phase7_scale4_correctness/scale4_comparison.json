@@ -1,0 +1,1173 @@
+{
+  "factor": 4,
+  "source_database": "healthtech_bench_4",
+  "reporting_database": "healthtech_reporting_4",
+  "endpoint": "127.0.0.1:5434",
+  "status": "PASS",
+  "execution_status": "SUCCESS",
+  "started_at_utc": "2026-12-04T13:47:32.911965+00:00",
+  "sessions": {
+    "source": {
+      "start": {
+        "database": "healthtech_bench_4",
+        "transaction_read_only": "on",
+        "default_transaction_read_only": "on",
+        "isolation": "repeatable read",
+        "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+        "snapshot": "896:896:",
+        "assigned_transaction_id": null,
+        "captured_at_utc": "2026-12-04T13:47:33.117393+00:00"
+      },
+      "end": {
+        "database": "healthtech_bench_4",
+        "transaction_read_only": "on",
+        "default_transaction_read_only": "on",
+        "isolation": "repeatable read",
+        "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+        "snapshot": "896:896:",
+        "assigned_transaction_id": null,
+        "captured_at_utc": "2026-12-04T13:48:19.661391+00:00"
+      }
+    },
+    "reporting": {
+      "start": {
+        "database": "healthtech_reporting_4",
+        "transaction_read_only": "on",
+        "default_transaction_read_only": "on",
+        "isolation": "repeatable read",
+        "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+        "snapshot": "896:896:",
+        "assigned_transaction_id": null,
+        "captured_at_utc": "2026-12-04T13:47:33.182198+00:00"
+      },
+      "end": {
+        "database": "healthtech_reporting_4",
+        "transaction_read_only": "on",
+        "default_transaction_read_only": "on",
+        "isolation": "repeatable read",
+        "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+        "snapshot": "896:896:",
+        "assigned_transaction_id": null,
+        "captured_at_utc": "2026-12-04T13:48:19.662757+00:00"
+      }
+    }
+  },
+  "query_executions": [
+    {
+      "role": "source",
+      "report": "specialty_activity",
+      "started_at_utc": "2026-12-04T13:47:33.181659+00:00",
+      "result_rows": 864,
+      "completed_at_utc": "2026-12-04T13:47:50.753811+00:00",
+      "diagnostic_duration_seconds": 17.57198189990595
+    },
+    {
+      "role": "source",
+      "report": "diagnosis_procedure_combinations",
+      "started_at_utc": "2026-12-04T13:47:50.753940+00:00",
+      "result_rows": 555,
+      "completed_at_utc": "2026-12-04T13:48:06.929556+00:00",
+      "diagnostic_duration_seconds": 16.175621500005946
+    },
+    {
+      "role": "source",
+      "report": "readmission_rates",
+      "started_at_utc": "2026-12-04T13:48:06.929649+00:00",
+      "result_rows": 12,
+      "completed_at_utc": "2026-12-04T13:48:13.421186+00:00",
+      "diagnostic_duration_seconds": 6.49154179985635
+    },
+    {
+      "role": "source",
+      "report": "monthly_specialty_revenue",
+      "started_at_utc": "2026-12-04T13:48:13.421247+00:00",
+      "result_rows": 312,
+      "completed_at_utc": "2026-12-04T13:48:16.450362+00:00",
+      "diagnostic_duration_seconds": 3.0291243998799473
+    },
+    {
+      "role": "reporting",
+      "report": "specialty_activity",
+      "started_at_utc": "2026-12-04T13:48:19.536442+00:00",
+      "result_rows": 864,
+      "completed_at_utc": "2026-12-04T13:48:19.590611+00:00",
+      "diagnostic_duration_seconds": 0.054166199872270226
+    },
+    {
+      "role": "reporting",
+      "report": "diagnosis_procedure_combinations",
+      "started_at_utc": "2026-12-04T13:48:19.590678+00:00",
+      "result_rows": 555,
+      "completed_at_utc": "2026-12-04T13:48:19.607296+00:00",
+      "diagnostic_duration_seconds": 0.016631399979814887
+    },
+    {
+      "role": "reporting",
+      "report": "readmission_rates",
+      "started_at_utc": "2026-12-04T13:48:19.607368+00:00",
+      "result_rows": 12,
+      "completed_at_utc": "2026-12-04T13:48:19.620457+00:00",
+      "diagnostic_duration_seconds": 0.013098600087687373
+    },
+    {
+      "role": "reporting",
+      "report": "monthly_specialty_revenue",
+      "started_at_utc": "2026-12-04T13:48:19.620521+00:00",
+      "result_rows": 312,
+      "completed_at_utc": "2026-12-04T13:48:19.632935+00:00",
+      "diagnostic_duration_seconds": 0.012433000141754746
+    }
+  ],
+  "write_safety": "Verified default/transaction read-only=on, REPEATABLE READ, unchanged per-database snapshots and no assigned transaction IDs at start/end. SELECT-only execution; rollback cleanup.",
+  "validator_sha256": "6a1e72ff84a3d9a2484adef37a784c27aec2fdd6aee58ddfb5c2f18e7371e229",
+  "query_sha256": {
+    "sql/02_baseline_queries/specialty_activity.sql": "e0fe533c881085973510bf7a6ad2450149e52cc9c3ed3f2e6c0675008879c46e",
+    "sql/02_baseline_queries/diagnosis_procedure_combinations.sql": "b7821f88c4e450103979ec2205e672acfda03157c516ca6699d9651669860673",
+    "sql/02_baseline_queries/readmission_rates.sql": "38e94bf7d5d378ccb3f7ab02ed810667d0690d2d1579b621e704afb653b5da66",
+    "sql/02_baseline_queries/monthly_specialty_revenue.sql": "91accf1d540abc2bef890dfad53019efdd44ed6cae477c20f99a59568426f0e1",
+    "sql/07_reporting_queries/specialty_activity.sql": "c7ed86ff2ab7e412a204cb1357b88803a91fc21988c69dcfa040f1ca19701a26",
+    "sql/07_reporting_queries/diagnosis_procedure_combinations.sql": "ae018c7f9c9ed67a231073efb5a46cab1f658fc5f39d5ae7b4aae58819d7a872",
+    "sql/07_reporting_queries/readmission_rates.sql": "fe8a56e3f3ed4210a52bb597834f28224fc76f31dab9c4f015e636bae4239026",
+    "sql/07_reporting_queries/monthly_specialty_revenue.sql": "2ab9bc7d3a7e2f68219b2a53e894b3cbebc9f8038f638012679af9879539fd7e"
+  },
+  "supplementary_sql_sha256": {
+    "valid_patients": "8fb9a6a6530890f630c1eec28a13a17dadd814acf63080ca26631c7fb34c85a9",
+    "blank_codes": "06616fb0336a04324a2bb707909bb16610e0f9f6da55a59ebde7a7e6877839c8"
+  },
+  "supplementary_result_rows": {
+    "valid_patient_aggregation": 864,
+    "blank_code_inspection": 2
+  },
+  "publication_metadata": [
+    {
+      "metadata_id": 1,
+      "last_successful_refresh_at": "2026-12-04T13:25:44.224603+00:00",
+      "source_snapshot_at": "2026-12-04T13:19:43.841952+00:00"
+    }
+  ],
+  "comparisons": {
+    "specialty_activity": {
+      "source_groups": 864,
+      "reporting_groups": 864,
+      "exact_groups": 864,
+      "different_groups": 0,
+      "missing_groups": 0,
+      "extra_groups": 0,
+      "source_duplicate_groups": 0,
+      "reporting_duplicate_groups": 0,
+      "metric_differences": [],
+      "missing_business_keys": [],
+      "extra_business_keys": [],
+      "source_duplicates": [],
+      "reporting_duplicates": [],
+      "status": "PASS",
+      "source_original_duplicate_groups": 0,
+      "source_original_duplicates": [],
+      "source_formula_errors": [],
+      "metrics": [
+        "encounter_count",
+        "distinct_patient_count"
+      ]
+    },
+    "diagnosis_procedure_combinations": {
+      "source_groups": 555,
+      "reporting_groups": 555,
+      "exact_groups": 555,
+      "different_groups": 0,
+      "missing_groups": 0,
+      "extra_groups": 0,
+      "source_duplicate_groups": 0,
+      "reporting_duplicate_groups": 0,
+      "metric_differences": [],
+      "missing_business_keys": [],
+      "extra_business_keys": [],
+      "source_duplicates": [],
+      "reporting_duplicates": [],
+      "status": "PASS",
+      "source_original_duplicate_groups": 0,
+      "source_original_duplicates": [],
+      "source_formula_errors": [],
+      "metrics": [
+        "encounter_count"
+      ]
+    },
+    "readmission_rates": {
+      "source_groups": 12,
+      "reporting_groups": 12,
+      "exact_groups": 12,
+      "different_groups": 0,
+      "missing_groups": 0,
+      "extra_groups": 0,
+      "source_duplicate_groups": 0,
+      "reporting_duplicate_groups": 0,
+      "metric_differences": [],
+      "missing_business_keys": [],
+      "extra_business_keys": [],
+      "source_duplicates": [],
+      "reporting_duplicates": [],
+      "status": "PASS",
+      "source_original_duplicate_groups": 0,
+      "source_original_duplicates": [],
+      "source_formula_errors": [],
+      "metrics": [
+        "eligible_discharges",
+        "readmitted_discharges",
+        "readmission_rate_pct"
+      ]
+    },
+    "monthly_specialty_revenue": {
+      "source_groups": 312,
+      "reporting_groups": 312,
+      "exact_groups": 312,
+      "different_groups": 0,
+      "missing_groups": 0,
+      "extra_groups": 0,
+      "source_duplicate_groups": 0,
+      "reporting_duplicate_groups": 0,
+      "metric_differences": [],
+      "missing_business_keys": [],
+      "extra_business_keys": [],
+      "source_duplicates": [],
+      "reporting_duplicates": [],
+      "status": "PASS",
+      "source_original_duplicate_groups": 0,
+      "source_original_duplicates": [],
+      "source_formula_errors": [],
+      "metrics": [
+        "billing_record_count",
+        "total_charges",
+        "total_paid",
+        "charge_payment_difference"
+      ]
+    }
+  },
+  "diagnostics": {
+    "activity": {
+      "baseline_encounter_reconciliation": {
+        "source_groups": 864,
+        "reporting_groups": 864,
+        "exact_groups": 864,
+        "different_groups": 0,
+        "missing_groups": 0,
+        "extra_groups": 0,
+        "source_duplicate_groups": 0,
+        "reporting_duplicate_groups": 0,
+        "metric_differences": [],
+        "missing_business_keys": [],
+        "extra_business_keys": [],
+        "source_duplicates": [],
+        "reporting_duplicates": [],
+        "status": "PASS"
+      },
+      "original_baseline_raw_patient_cell_sum": 137389,
+      "normalized_groups_merging_original_groups": 0,
+      "unmerged_baseline_raw_patient_mismatches": [],
+      "raw_vs_valid_different_groups": 88,
+      "raw_vs_valid_differences": [
+        {
+          "business_key": [
+            "2024-09-01",
+            107,
+            "outpatient"
+          ],
+          "raw_patients": 296,
+          "valid_patients": 295,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-09-01",
+            108,
+            "emergency"
+          ],
+          "raw_patients": 126,
+          "valid_patients": 125,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-10-01",
+            104,
+            "outpatient"
+          ],
+          "raw_patients": 401,
+          "valid_patients": 399,
+          "valid_minus_raw": -2
+        },
+        {
+          "business_key": [
+            "2024-10-01",
+            108,
+            "outpatient"
+          ],
+          "raw_patients": 322,
+          "valid_patients": 321,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-11-01",
+            102,
+            "outpatient"
+          ],
+          "raw_patients": 248,
+          "valid_patients": 247,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-11-01",
+            105,
+            "emergency"
+          ],
+          "raw_patients": 86,
+          "valid_patients": 85,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-11-01",
+            108,
+            "outpatient"
+          ],
+          "raw_patients": 332,
+          "valid_patients": 331,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-12-01",
+            101,
+            "outpatient"
+          ],
+          "raw_patients": 263,
+          "valid_patients": 262,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-12-01",
+            103,
+            "inpatient"
+          ],
+          "raw_patients": 135,
+          "valid_patients": 134,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-12-01",
+            105,
+            "outpatient"
+          ],
+          "raw_patients": 260,
+          "valid_patients": 259,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-12-01",
+            108,
+            "inpatient"
+          ],
+          "raw_patients": 167,
+          "valid_patients": 166,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-12-01",
+            111,
+            "emergency"
+          ],
+          "raw_patients": 86,
+          "valid_patients": 85,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2024-12-01",
+            112,
+            "outpatient"
+          ],
+          "raw_patients": 274,
+          "valid_patients": 273,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-01-01",
+            104,
+            "outpatient"
+          ],
+          "raw_patients": 398,
+          "valid_patients": 397,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-01-01",
+            110,
+            "inpatient"
+          ],
+          "raw_patients": 116,
+          "valid_patients": 115,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-02-01",
+            108,
+            "outpatient"
+          ],
+          "raw_patients": 321,
+          "valid_patients": 320,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-02-01",
+            112,
+            "outpatient"
+          ],
+          "raw_patients": 251,
+          "valid_patients": 249,
+          "valid_minus_raw": -2
+        },
+        {
+          "business_key": [
+            "2025-03-01",
+            103,
+            "inpatient"
+          ],
+          "raw_patients": 101,
+          "valid_patients": 100,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-03-01",
+            106,
+            "outpatient"
+          ],
+          "raw_patients": 175,
+          "valid_patients": 173,
+          "valid_minus_raw": -2
+        },
+        {
+          "business_key": [
+            "2025-03-01",
+            109,
+            "outpatient"
+          ],
+          "raw_patients": 284,
+          "valid_patients": 283,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-04-01",
+            104,
+            "inpatient"
+          ],
+          "raw_patients": 153,
+          "valid_patients": 152,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-04-01",
+            105,
+            "emergency"
+          ],
+          "raw_patients": 101,
+          "valid_patients": 100,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-04-01",
+            107,
+            "emergency"
+          ],
+          "raw_patients": 103,
+          "valid_patients": 102,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-04-01",
+            107,
+            "outpatient"
+          ],
+          "raw_patients": 288,
+          "valid_patients": 287,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-04-01",
+            111,
+            "emergency"
+          ],
+          "raw_patients": 72,
+          "valid_patients": 71,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-05-01",
+            108,
+            "inpatient"
+          ],
+          "raw_patients": 165,
+          "valid_patients": 164,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-05-01",
+            109,
+            "inpatient"
+          ],
+          "raw_patients": 103,
+          "valid_patients": 102,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-05-01",
+            112,
+            "outpatient"
+          ],
+          "raw_patients": 264,
+          "valid_patients": 263,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-07-01",
+            103,
+            "emergency"
+          ],
+          "raw_patients": 114,
+          "valid_patients": 113,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-07-01",
+            107,
+            "emergency"
+          ],
+          "raw_patients": 110,
+          "valid_patients": 109,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-07-01",
+            110,
+            "emergency"
+          ],
+          "raw_patients": 98,
+          "valid_patients": 97,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-08-01",
+            106,
+            "emergency"
+          ],
+          "raw_patients": 66,
+          "valid_patients": 65,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-08-01",
+            107,
+            "outpatient"
+          ],
+          "raw_patients": 299,
+          "valid_patients": 298,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-08-01",
+            109,
+            "emergency"
+          ],
+          "raw_patients": 112,
+          "valid_patients": 111,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-09-01",
+            104,
+            "inpatient"
+          ],
+          "raw_patients": 155,
+          "valid_patients": 154,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-09-01",
+            112,
+            "inpatient"
+          ],
+          "raw_patients": 90,
+          "valid_patients": 89,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-10-01",
+            103,
+            "outpatient"
+          ],
+          "raw_patients": 347,
+          "valid_patients": 346,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-10-01",
+            104,
+            "outpatient"
+          ],
+          "raw_patients": 406,
+          "valid_patients": 405,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-10-01",
+            106,
+            "outpatient"
+          ],
+          "raw_patients": 193,
+          "valid_patients": 192,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-10-01",
+            110,
+            "inpatient"
+          ],
+          "raw_patients": 120,
+          "valid_patients": 119,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-10-01",
+            112,
+            "outpatient"
+          ],
+          "raw_patients": 283,
+          "valid_patients": 282,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-11-01",
+            103,
+            "outpatient"
+          ],
+          "raw_patients": 300,
+          "valid_patients": 299,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-11-01",
+            105,
+            "outpatient"
+          ],
+          "raw_patients": 242,
+          "valid_patients": 241,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-12-01",
+            104,
+            "emergency"
+          ],
+          "raw_patients": 126,
+          "valid_patients": 125,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-12-01",
+            104,
+            "inpatient"
+          ],
+          "raw_patients": 129,
+          "valid_patients": 128,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-12-01",
+            106,
+            "emergency"
+          ],
+          "raw_patients": 72,
+          "valid_patients": 71,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2025-12-01",
+            106,
+            "outpatient"
+          ],
+          "raw_patients": 185,
+          "valid_patients": 184,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-01-01",
+            103,
+            "outpatient"
+          ],
+          "raw_patients": 323,
+          "valid_patients": 322,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-01-01",
+            104,
+            "inpatient"
+          ],
+          "raw_patients": 136,
+          "valid_patients": 135,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-01-01",
+            105,
+            "inpatient"
+          ],
+          "raw_patients": 79,
+          "valid_patients": 78,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-01-01",
+            108,
+            "outpatient"
+          ],
+          "raw_patients": 356,
+          "valid_patients": 355,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-01-01",
+            109,
+            "inpatient"
+          ],
+          "raw_patients": 118,
+          "valid_patients": 117,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-01-01",
+            110,
+            "outpatient"
+          ],
+          "raw_patients": 314,
+          "valid_patients": 313,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-02-01",
+            102,
+            "outpatient"
+          ],
+          "raw_patients": 233,
+          "valid_patients": 232,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-02-01",
+            103,
+            "inpatient"
+          ],
+          "raw_patients": 99,
+          "valid_patients": 98,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-02-01",
+            103,
+            "outpatient"
+          ],
+          "raw_patients": 291,
+          "valid_patients": 290,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-02-01",
+            104,
+            "inpatient"
+          ],
+          "raw_patients": 137,
+          "valid_patients": 136,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-02-01",
+            105,
+            "outpatient"
+          ],
+          "raw_patients": 257,
+          "valid_patients": 256,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-02-01",
+            108,
+            "outpatient"
+          ],
+          "raw_patients": 318,
+          "valid_patients": 317,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-02-01",
+            109,
+            "emergency"
+          ],
+          "raw_patients": 105,
+          "valid_patients": 104,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-02-01",
+            110,
+            "outpatient"
+          ],
+          "raw_patients": 280,
+          "valid_patients": 279,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-02-01",
+            112,
+            "outpatient"
+          ],
+          "raw_patients": 239,
+          "valid_patients": 237,
+          "valid_minus_raw": -2
+        },
+        {
+          "business_key": [
+            "2026-03-01",
+            101,
+            "emergency"
+          ],
+          "raw_patients": 77,
+          "valid_patients": 76,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-03-01",
+            103,
+            "inpatient"
+          ],
+          "raw_patients": 108,
+          "valid_patients": 107,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-03-01",
+            110,
+            "emergency"
+          ],
+          "raw_patients": 114,
+          "valid_patients": 113,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-04-01",
+            103,
+            "outpatient"
+          ],
+          "raw_patients": 325,
+          "valid_patients": 323,
+          "valid_minus_raw": -2
+        },
+        {
+          "business_key": [
+            "2026-04-01",
+            105,
+            "inpatient"
+          ],
+          "raw_patients": 100,
+          "valid_patients": 99,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-04-01",
+            112,
+            "emergency"
+          ],
+          "raw_patients": 99,
+          "valid_patients": 97,
+          "valid_minus_raw": -2
+        },
+        {
+          "business_key": [
+            "2026-04-01",
+            112,
+            "outpatient"
+          ],
+          "raw_patients": 258,
+          "valid_patients": 257,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-05-01",
+            108,
+            "emergency"
+          ],
+          "raw_patients": 167,
+          "valid_patients": 166,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-05-01",
+            109,
+            "inpatient"
+          ],
+          "raw_patients": 110,
+          "valid_patients": 109,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-05-01",
+            112,
+            "emergency"
+          ],
+          "raw_patients": 100,
+          "valid_patients": 99,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-06-01",
+            104,
+            "inpatient"
+          ],
+          "raw_patients": 147,
+          "valid_patients": 146,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-06-01",
+            108,
+            "outpatient"
+          ],
+          "raw_patients": 377,
+          "valid_patients": 376,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-06-01",
+            109,
+            "outpatient"
+          ],
+          "raw_patients": 314,
+          "valid_patients": 312,
+          "valid_minus_raw": -2
+        },
+        {
+          "business_key": [
+            "2026-07-01",
+            101,
+            "outpatient"
+          ],
+          "raw_patients": 244,
+          "valid_patients": 243,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-07-01",
+            103,
+            "emergency"
+          ],
+          "raw_patients": 102,
+          "valid_patients": 101,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-07-01",
+            103,
+            "inpatient"
+          ],
+          "raw_patients": 120,
+          "valid_patients": 119,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-07-01",
+            104,
+            "inpatient"
+          ],
+          "raw_patients": 133,
+          "valid_patients": 132,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-07-01",
+            107,
+            "outpatient"
+          ],
+          "raw_patients": 310,
+          "valid_patients": 309,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-07-01",
+            110,
+            "emergency"
+          ],
+          "raw_patients": 97,
+          "valid_patients": 96,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-07-01",
+            111,
+            "emergency"
+          ],
+          "raw_patients": 83,
+          "valid_patients": 82,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-08-01",
+            102,
+            "outpatient"
+          ],
+          "raw_patients": 250,
+          "valid_patients": 249,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-08-01",
+            105,
+            "emergency"
+          ],
+          "raw_patients": 80,
+          "valid_patients": 79,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-08-01",
+            108,
+            "outpatient"
+          ],
+          "raw_patients": 352,
+          "valid_patients": 351,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-08-01",
+            109,
+            "inpatient"
+          ],
+          "raw_patients": 100,
+          "valid_patients": 99,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-08-01",
+            110,
+            "outpatient"
+          ],
+          "raw_patients": 284,
+          "valid_patients": 283,
+          "valid_minus_raw": -1
+        },
+        {
+          "business_key": [
+            "2026-08-01",
+            112,
+            "emergency"
+          ],
+          "raw_patients": 110,
+          "valid_patients": 109,
+          "valid_minus_raw": -1
+        }
+      ],
+      "raw_patient_report_cell_sum": 137389,
+      "valid_patient_report_cell_sum": 137294,
+      "unresolved_patient_encounters": 380,
+      "note": "Cell sums are not network-wide distinct patients; no distinct counts were summed to merge groups."
+    },
+    "code_exclusions": {
+      "source_blank_code_rows": [
+        {
+          "record_type": "procedures",
+          "blank_code_rows": 0
+        },
+        {
+          "record_type": "diagnoses",
+          "blank_code_rows": 0
+        }
+      ],
+      "excluded_baseline_groups": 0,
+      "excluded_groups": [],
+      "note": "Blank-code exclusions match Phase 6 btrim rules; original usable code formatting is preserved."
+    }
+  },
+  "transactions_rolled_back_and_closed": true,
+  "query_hashes_unchanged": true,
+  "completed_at_utc": "2026-12-04T13:48:19.707998+00:00",
+  "diagnostic_duration_seconds": 46.794103800086305
+}

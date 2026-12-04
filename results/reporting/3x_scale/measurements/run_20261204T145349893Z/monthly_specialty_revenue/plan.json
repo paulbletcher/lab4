@@ -1,0 +1,15 @@
+{
+    "stage":  "plan",
+    "status":  "success",
+    "elapsed_ms":  null,
+    "sqlstate":  "00000",
+    "error":  null,
+    "started_at_utc":  "2026-12-04T14:54:20.7719649Z",
+    "completed_at_utc":  "2026-12-04T14:54:20.7874418Z",
+    "deadline_seconds":  120,
+    "client_watchdog_expired":  false,
+    "psql_timing_evidence":  [
+                                 "__RESULT_plan__ false 00000"
+                             ],
+    "plan_execution_time_ms":  0.776
+}

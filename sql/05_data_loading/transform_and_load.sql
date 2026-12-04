@@ -6,7 +6,7 @@
 
 DO $guard$
 BEGIN
-    IF current_database() <> 'healthtech_reporting' THEN
+    IF current_database() NOT IN ('healthtech_reporting', 'healthtech_reporting_4', 'healthtech_reporting_12') THEN
         RAISE EXCEPTION 'Unexpected reporting database';
     END IF;
     IF EXISTS (SELECT 1 FROM reporting.dim_date WHERE date_key = 0 AND full_date IS NOT NULL)

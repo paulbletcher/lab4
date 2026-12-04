@@ -1,0 +1,15 @@
+{
+    "stage":  "warm_3",
+    "status":  "success",
+    "elapsed_ms":  0.684,
+    "sqlstate":  "00000",
+    "error":  null,
+    "started_at_utc":  "2026-12-04T14:54:06.6375846Z",
+    "completed_at_utc":  "2026-12-04T14:54:06.6480138Z",
+    "deadline_seconds":  120,
+    "client_watchdog_expired":  false,
+    "psql_timing_evidence":  [
+                                 "Time: 0.684 ms",
+                                 "__RESULT_warm_3__ false 00000"
+                             ]
+}
