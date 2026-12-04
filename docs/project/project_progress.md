@@ -1,6 +1,6 @@
 # Project Progress
 
-**Current status (2026-12-04): Phases 0–5 complete; Phase 6 is next.**
+**Current status (2026-12-04): Phases 0–6 complete; Phase 6 is COMPLETED. Phase 7 is next.**
 Earlier entries below record the status at the time of each activity.
 
 ### Phase 2 — Task 1.1: Specialty Activity
@@ -901,3 +901,73 @@ The [refresh script](../../scripts/refresh_reporting.py) publishes reporting dat
 **Provider mapping limitation:** All 138,688 encounter provider-version keys remain NULL. The first assignment observation is 2026-12-04, while the latest encounter is 2026-08-31. Independent validation categorized 240 encounters as having missing or unmatched source provider IDs and 138,448 as predating the first observed version; the other two unresolved categories were zero. All 81,254 recorded encounter departments remain preserved independently of provider keys. The 81,106 valid historical provider/date/department observations include 50 conflicting provider-days covering 114 encounters; they establish event associations, not exclusive assignment intervals. The [approved history design](../architecture/provider_history_design.md) therefore prohibits backdating versions or fabricating historical assignments; see the [recoverability evidence](../architecture/provider_history_recoverability.md).
 
 **Next:** Phase 6 — reporting accuracy validation. Phases 6–10 remain pending; Phase 5 refresh checks do not replace that work.
+
+### Phase 6 — Reporting Accuracy Validation
+
+**Status:** COMPLETED on 2026-12-04 (UTC).
+
+Completed the baseline/business-rule inspection, created the four
+[reporting queries](../../sql/07_reporting_queries/), and reconciled the
+original source results against the reporting layer. The
+[Phase 6 final summary](../../results/validation/phase6_final_summary.md)
+consolidates the actual SQL, aggregate evidence, results and limitations.
+
+Completion evidence:
+
+- [Initial comparison](../../results/validation/phase6_initial_comparison/comparison_summary.md):
+  all 864 specialty-activity groups, 555 diagnosis-procedure pairs,
+  12 readmission specialty groups and 312 monthly revenue groups match
+  under the adopted rules. The expected raw-versus-valid patient
+  difference affects 88 groups and reduces summed report-cell counts
+  by 95; these sums are not network-wide distinct patient totals.
+  Both databases reproduce **32,471 / 132,249 = 24.55%** readmissions.
+- [Encounter and mapping validation](../../results/validation/phase6_mapping_validation/mapping_validation_summary.md):
+  **69 checks passed**. All 138,688 encounters have exactly one fact;
+  source identifiers are preserved; 138,593 valid patient references
+  map correctly and 95 unmatched references have NULL patient keys.
+  All 81,254 non-NULL recorded departments remain intact. All provider
+  keys correctly remain NULL: 240 unmatched-provider references and
+  138,448 encounters predating observed history. Historical assignments
+  were not reconstructed or backdated.
+- [Billing integrity](../../results/validation/phase6_billing_validation/billing_validation_summary.md):
+  **63 checks passed**. All 136,612 billing records remain distinct,
+  with exact individual charges, payments and encounter associations.
+  Totals match at 265,274,207.01 charges and 183,612,932.65 payments;
+  141 negative-charge records and 577 overpayment records are preserved.
+  All 311 orphan bills retain NULL encounter keys, with 636,177.56 in
+  charges. No billing multiplication was found. No NULL financial
+  amounts existed in this snapshot, so that scenario was not observed
+  empirically.
+- [Edge-case validation](../../results/validation/phase6_edge_cases/edge_case_validation_summary.md):
+  **48 comparison/static checks passed**. All 253,512 diagnosis and
+  126,377 procedure bridge associations match; repeated source codes
+  collapse correctly. All four readmission boundaries have observed
+  isolating cases: same-day/day-31 returns are excluded and days 1/30
+  qualify. All 138,688 eligibility/outcome flag pairs match source.
+  The 5,599 incomplete windows are excluded, including 708 with visible
+  returns. All 419 multiple-bill encounters retain both bills, and
+  8,395 indexes with multiple qualifying returns count once each.
+  Shared returns across overlapping discharge windows remain valid.
+
+Deliverables include the four reporting queries, source/reporting
+validation SQL in [sql/08_validation/](../../sql/08_validation/), eight
+initial report CSVs, mapping/billing/edge-case aggregate evidence and
+the linked final summary. No unexplained Phase 6 discrepancies remain.
+
+**Reused evidence:** Phase 5 idempotency was not unnecessarily rerun.
+The existing [refresh log](../../logs/refresh.log) records exact equality
+across all 15 data tables at **11:45:11 UTC on 2026-12-04**, followed by
+successful completion at **11:45:32 UTC**; publication metadata timestamps
+are excluded. Task 6.6 also reused completed mapping and billing-integrity
+evidence while adding only the requested edge-case comparisons.
+
+All Phase 6 database executions used verified read-only transactions;
+no source/reporting data or Phase 0–5 implementation was modified, and
+no refresh or Git command was run. Final consolidation used saved
+evidence only, with no additional validation or database connection.
+Only aggregate evidence was saved; patient-level identifiers were not
+exposed. Provider-history, financial-interpretation and provisional
+observation-endpoint limitations remain documented.
+
+**Next:** Phase 7. Phases 7–10 remain pending; Phase 6 accuracy completion
+does not claim completion of later performance work.
