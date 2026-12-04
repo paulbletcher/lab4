@@ -127,6 +127,7 @@
 - `C:\Users\User\OneDrive\Desktop\amal\lab4\submission\05_additional_improvement\results\monitoring\09_create_refresh_run_history.sql.txt`
 - `C:\Users\User\OneDrive\Desktop\amal\lab4\submission\05_additional_improvement\results\monitoring\environment_preflight.json`
 - `C:\Users\User\OneDrive\Desktop\amal\lab4\submission\05_additional_improvement\results\monitoring\erd_catalog_review.json`
+- `C:\Users\User\OneDrive\Desktop\amal\lab4\submission\05_additional_improvement\results\monitoring\erd_type_review.json`
 - `C:\Users\User\OneDrive\Desktop\amal\lab4\submission\05_additional_improvement\results\monitoring\failed_refresh.json`
 - `C:\Users\User\OneDrive\Desktop\amal\lab4\submission\05_additional_improvement\results\monitoring\final_git_status.txt`
 - `C:\Users\User\OneDrive\Desktop\amal\lab4\submission\05_additional_improvement\results\monitoring\final_qa_summary.json`

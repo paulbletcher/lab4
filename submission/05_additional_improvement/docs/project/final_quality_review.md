@@ -12,7 +12,7 @@ Date: 2026-12-04. The lab brief is the grading authority. The attached HealthTec
 - Freshness queries executed against operational metadata; read-only fixtures passed FRESH, STALE and NEVER_PUBLISHED. A deliberately tiny demonstration threshold still reports STALE after recent failed/skipped attempts.
 - Forty focused monitoring and eight mocked configuration tests passed, zero errors/failures. No Phase 7 benchmark was repeated. Unknown-commit handling is covered by isolated tests, not a deliberately broken live COMMIT.
 - Clinical before/after aggregate counts and ordered row checksums match across all eight source tables. Every clinical connection made by this task was read-only; no source schema/load scripts ran.
-- Source and reporting ERDs contain matching column sets for 25 actual tables; target catalog validation independently checks physical types, order, nullability, defaults, constraints and indexes. The monitoring ERD is a separate no-FK addendum to the original core diagram.
+- Source and reporting ERDs contain matching column sets for 25 actual tables and matching PostgreSQL type families for all 148 columns; target catalog validation independently checks physical types, order, nullability, defaults, constraints and indexes. The monitoring ERD is a separate no-FK addendum to the original core diagram.
 - Six accepted ADRs and the Phase 8 documents are preserved. Generator default factor 4 and triple-default factor 12 are labelled accurately. Raw and reporting aggregate answers, cold/warm evidence and saved plans are included selectively.
 
 ## Deliverable coverage

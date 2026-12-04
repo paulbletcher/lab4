@@ -547,7 +547,7 @@
   {
     "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\project\\final_quality_review.md",
     "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\docs\\project\\final_quality_review.md",
-    "sha256": "3f9671eb761f7d8f1bd457debd66dc9c96015c352118312f1b4f60e09800b4f6"
+    "sha256": "1c5998791bf5728d50e8db9fc2245f5bc3fd66c49ad9c57bdcd2fdaaa9a7c4a7"
   },
   {
     "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\10_monitoring\\01_refresh_history.sql",
@@ -645,6 +645,11 @@
     "sha256": "3596bf8881f285949a411955ab7c91215a37f6a264423afae3aa02bfc04df38c"
   },
   {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\erd_type_review.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\erd_type_review.json",
+    "sha256": "7f55e1e74ae09ae5661c337b49b3f504ee6b162f753fa21b457197b54373f2c9"
+  },
+  {
     "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\failed_refresh.json",
     "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\failed_refresh.json",
     "sha256": "faf79898cee6f18b8bc788d6733c7a1f2cd533192cdf449bcadeb7ee05c1e50c"
@@ -652,12 +657,12 @@
   {
     "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\final_git_status.txt",
     "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\final_git_status.txt",
-    "sha256": "d16db58cbc067188ea4b1d9aeff24d2cb8d3dfee15529ade8dcdaff90099837a"
+    "sha256": "964feef85b1ca54ce49edac078fec30b1cd43675f77092bcc8d534fc6cf0376a"
   },
   {
     "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\final_qa_summary.json",
     "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\final_qa_summary.json",
-    "sha256": "26a0560a05179e71a4d850e11b0a17fe344c908543e1cd53e92c67796278cbdf"
+    "sha256": "c461c4be14e3ab28e7471349efeaa71f37dedb1512333e5d078b297899b2e28c"
   },
   {
     "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\freshness_fixtures.json",
