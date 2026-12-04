@@ -1,0 +1,10 @@
+Pager usage is off.
+BEGIN
+SET
+  last_successful_refresh_at   |      source_snapshot_at       |                run_id                | monitoring_status | records_processed | duration_ms | reconciliation_status 
+-------------------------------+-------------------------------+--------------------------------------+-------------------+-------------------+-------------+-----------------------
+ 2026-12-04 16:37:43.403522+00 | 2026-12-04 16:34:25.368121+00 | 5575e7bb-a8ca-48fa-b72f-bc732bdb5d7d | succeeded         |            698172 |      199120 | MATCH
+(1 row)
+
+COMMIT
+

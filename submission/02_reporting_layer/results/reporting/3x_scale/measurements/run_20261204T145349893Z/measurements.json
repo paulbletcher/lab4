@@ -1,0 +1,869 @@
+{
+    "status":  "success",
+    "mode":  "Run",
+    "run_id":  "20261204T145349893Z",
+    "database":  "healthtech_reporting_12",
+    "scale_factor":  12,
+    "layer":  "reporting",
+    "container":  "healthtech_de04",
+    "runner_sha256":  "C0E87FF7ED5BE94AF0B92858D8D4F76275705AA830C67A3BFAE540D83DF8B9F3",
+    "methodology_source":  "User-reviewed provisional cold-buffer procedure, 2026-12-02",
+    "official_shared_template":  "Not found; local JSON evidence format is provisional",
+    "cache_limitation":  "PostgreSQL restart resets shared buffers; operating-system caches are not guaranteed cleared",
+    "scaling_limitation":  "Patient IDs and encounter dates are reused; readmission self-joins can grow disproportionately",
+    "timeout_seconds":  120,
+    "readiness_timeout_seconds":  90,
+    "cancellation_grace_seconds":  30,
+    "timeout_method":  "Client watchdog cancels this runner connection only; no PostgreSQL timeout setting changed",
+    "timing_method":  "psql statement elapsed ms, including result transfer/client handling; output discarded inside container",
+    "median_method":  "Numeric middle of exactly five successful warm timings; otherwise null",
+    "started_at_utc":  "2026-12-04T14:54:10.8231286Z",
+    "completed_at_utc":  "2026-12-04T14:54:26.1717045Z",
+    "database_metadata":  {
+                              "database":  "healthtech_reporting_12",
+                              "server_version":  "16.15 (Debian 16.15-1.pgdg13+2)",
+                              "captured_at_utc":  "2026-12-04T14:54:11.702263+00:00",
+                              "size_bytes":  1112415255,
+                              "table_counts":  {
+                                                   "dim_visit_type":  4,
+                                                   "agg_specialty_readmission":  12,
+                                                   "dim_specialty":  13,
+                                                   "dim_procedure":  15,
+                                                   "dim_diagnosis":  37,
+                                                   "agg_monthly_specialty_revenue":  312,
+                                                   "agg_diagnosis_procedure":  555,
+                                                   "dim_date":  733,
+                                                   "dim_provider":  318,
+                                                   "agg_monthly_specialty_activity":  864,
+                                                   "dim_patient":  40520,
+                                                   "bridge_encounter_procedure":  1516524,
+                                                   "fact_billing":  1639344,
+                                                   "bridge_encounter_diagnosis":  3042144,
+                                                   "fact_encounter":  1664256
+                                               },
+                              "settings":  {
+                                               "shared_buffers":  "128MB",
+                                               "work_mem":  "4MB",
+                                               "max_parallel_workers_per_gather":  "2",
+                                               "statement_timeout":  "0",
+                                               "jit":  "on"
+                                           },
+                              "indexes":  [
+                                              {
+                                                  "indexname":  "agg_diagnosis_procedure_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX agg_diagnosis_procedure_pkey ON reporting.agg_diagnosis_procedure USING btree (diagnosis_key, procedure_key)"
+                                              },
+                                              {
+                                                  "indexname":  "agg_monthly_specialty_activity_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX agg_monthly_specialty_activity_pkey ON reporting.agg_monthly_specialty_activity USING btree (month_key, specialty_key, visit_type_key)"
+                                              },
+                                              {
+                                                  "indexname":  "agg_monthly_specialty_revenue_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX agg_monthly_specialty_revenue_pkey ON reporting.agg_monthly_specialty_revenue USING btree (month_key, specialty_key)"
+                                              },
+                                              {
+                                                  "indexname":  "agg_specialty_readmission_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX agg_specialty_readmission_pkey ON reporting.agg_specialty_readmission USING btree (specialty_key)"
+                                              },
+                                              {
+                                                  "indexname":  "bridge_encounter_diagnosis_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX bridge_encounter_diagnosis_pkey ON reporting.bridge_encounter_diagnosis USING btree (encounter_key, diagnosis_key)"
+                                              },
+                                              {
+                                                  "indexname":  "bridge_encounter_procedure_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX bridge_encounter_procedure_pkey ON reporting.bridge_encounter_procedure USING btree (encounter_key, procedure_key)"
+                                              },
+                                              {
+                                                  "indexname":  "dim_date_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX dim_date_pkey ON reporting.dim_date USING btree (date_key)"
+                                              },
+                                              {
+                                                  "indexname":  "dim_diagnosis_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX dim_diagnosis_pkey ON reporting.dim_diagnosis USING btree (diagnosis_key)"
+                                              },
+                                              {
+                                                  "indexname":  "dim_patient_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX dim_patient_pkey ON reporting.dim_patient USING btree (patient_key)"
+                                              },
+                                              {
+                                                  "indexname":  "dim_procedure_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX dim_procedure_pkey ON reporting.dim_procedure USING btree (procedure_key)"
+                                              },
+                                              {
+                                                  "indexname":  "dim_provider_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX dim_provider_pkey ON reporting.dim_provider USING btree (provider_key)"
+                                              },
+                                              {
+                                                  "indexname":  "dim_specialty_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX dim_specialty_pkey ON reporting.dim_specialty USING btree (specialty_key)"
+                                              },
+                                              {
+                                                  "indexname":  "dim_visit_type_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX dim_visit_type_pkey ON reporting.dim_visit_type USING btree (visit_type_key)"
+                                              },
+                                              {
+                                                  "indexname":  "fact_billing_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX fact_billing_pkey ON reporting.fact_billing USING btree (billing_key)"
+                                              },
+                                              {
+                                                  "indexname":  "fact_encounter_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX fact_encounter_pkey ON reporting.fact_encounter USING btree (encounter_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_agg_diagnosis_procedure_procedure_key",
+                                                  "indexdef":  "CREATE INDEX idx_agg_diagnosis_procedure_procedure_key ON reporting.agg_diagnosis_procedure USING btree (procedure_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_agg_monthly_specialty_activity_specialty_key",
+                                                  "indexdef":  "CREATE INDEX idx_agg_monthly_specialty_activity_specialty_key ON reporting.agg_monthly_specialty_activity USING btree (specialty_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_agg_monthly_specialty_activity_visit_type_key",
+                                                  "indexdef":  "CREATE INDEX idx_agg_monthly_specialty_activity_visit_type_key ON reporting.agg_monthly_specialty_activity USING btree (visit_type_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_agg_monthly_specialty_revenue_specialty_key",
+                                                  "indexdef":  "CREATE INDEX idx_agg_monthly_specialty_revenue_specialty_key ON reporting.agg_monthly_specialty_revenue USING btree (specialty_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_bridge_encounter_diagnosis_diagnosis_key",
+                                                  "indexdef":  "CREATE INDEX idx_bridge_encounter_diagnosis_diagnosis_key ON reporting.bridge_encounter_diagnosis USING btree (diagnosis_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_bridge_encounter_procedure_procedure_key",
+                                                  "indexdef":  "CREATE INDEX idx_bridge_encounter_procedure_procedure_key ON reporting.bridge_encounter_procedure USING btree (procedure_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_fact_billing_billing_date_key",
+                                                  "indexdef":  "CREATE INDEX idx_fact_billing_billing_date_key ON reporting.fact_billing USING btree (billing_date_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_fact_billing_encounter_key",
+                                                  "indexdef":  "CREATE INDEX idx_fact_billing_encounter_key ON reporting.fact_billing USING btree (encounter_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_fact_billing_specialty_key",
+                                                  "indexdef":  "CREATE INDEX idx_fact_billing_specialty_key ON reporting.fact_billing USING btree (specialty_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_fact_encounter_admission_date_key",
+                                                  "indexdef":  "CREATE INDEX idx_fact_encounter_admission_date_key ON reporting.fact_encounter USING btree (admission_date_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_fact_encounter_discharge_date_key",
+                                                  "indexdef":  "CREATE INDEX idx_fact_encounter_discharge_date_key ON reporting.fact_encounter USING btree (discharge_date_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_fact_encounter_patient_key",
+                                                  "indexdef":  "CREATE INDEX idx_fact_encounter_patient_key ON reporting.fact_encounter USING btree (patient_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_fact_encounter_provider_key",
+                                                  "indexdef":  "CREATE INDEX idx_fact_encounter_provider_key ON reporting.fact_encounter USING btree (provider_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_fact_encounter_specialty_key",
+                                                  "indexdef":  "CREATE INDEX idx_fact_encounter_specialty_key ON reporting.fact_encounter USING btree (specialty_key)"
+                                              },
+                                              {
+                                                  "indexname":  "idx_fact_encounter_visit_type_key",
+                                                  "indexdef":  "CREATE INDEX idx_fact_encounter_visit_type_key ON reporting.fact_encounter USING btree (visit_type_key)"
+                                              },
+                                              {
+                                                  "indexname":  "publication_metadata_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX publication_metadata_pkey ON reporting.publication_metadata USING btree (metadata_id)"
+                                              },
+                                              {
+                                                  "indexname":  "uq_dim_date_full_date",
+                                                  "indexdef":  "CREATE UNIQUE INDEX uq_dim_date_full_date ON reporting.dim_date USING btree (full_date)"
+                                              },
+                                              {
+                                                  "indexname":  "uq_dim_diagnosis_icd10_code",
+                                                  "indexdef":  "CREATE UNIQUE INDEX uq_dim_diagnosis_icd10_code ON reporting.dim_diagnosis USING btree (icd10_code)"
+                                              },
+                                              {
+                                                  "indexname":  "uq_dim_patient_patient_id",
+                                                  "indexdef":  "CREATE UNIQUE INDEX uq_dim_patient_patient_id ON reporting.dim_patient USING btree (patient_id)"
+                                              },
+                                              {
+                                                  "indexname":  "uq_dim_procedure_cpt_code",
+                                                  "indexdef":  "CREATE UNIQUE INDEX uq_dim_procedure_cpt_code ON reporting.dim_procedure USING btree (cpt_code)"
+                                              },
+                                              {
+                                                  "indexname":  "uq_dim_provider_current",
+                                                  "indexdef":  "CREATE UNIQUE INDEX uq_dim_provider_current ON reporting.dim_provider USING btree (provider_id) WHERE is_current"
+                                              },
+                                              {
+                                                  "indexname":  "uq_dim_provider_provider_id_valid_from",
+                                                  "indexdef":  "CREATE UNIQUE INDEX uq_dim_provider_provider_id_valid_from ON reporting.dim_provider USING btree (provider_id, valid_from)"
+                                              },
+                                              {
+                                                  "indexname":  "uq_dim_specialty_specialty_id",
+                                                  "indexdef":  "CREATE UNIQUE INDEX uq_dim_specialty_specialty_id ON reporting.dim_specialty USING btree (specialty_id)"
+                                              },
+                                              {
+                                                  "indexname":  "uq_dim_visit_type_visit_type",
+                                                  "indexdef":  "CREATE UNIQUE INDEX uq_dim_visit_type_visit_type ON reporting.dim_visit_type USING btree (visit_type)"
+                                              },
+                                              {
+                                                  "indexname":  "uq_fact_billing_billing_id",
+                                                  "indexdef":  "CREATE UNIQUE INDEX uq_fact_billing_billing_id ON reporting.fact_billing USING btree (billing_id)"
+                                              },
+                                              {
+                                                  "indexname":  "uq_fact_encounter_encounter_id",
+                                                  "indexdef":  "CREATE UNIQUE INDEX uq_fact_encounter_encounter_id ON reporting.fact_encounter USING btree (encounter_id)"
+                                              }
+                                          ],
+                              "analyze_statistics":  [
+                                                         {
+                                                             "relname":  "agg_diagnosis_procedure",
+                                                             "last_analyze":  "2026-12-04T14:20:48.291812+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "agg_monthly_specialty_activity",
+                                                             "last_analyze":  "2026-12-04T14:20:48.290281+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "agg_monthly_specialty_revenue",
+                                                             "last_analyze":  "2026-12-04T14:20:48.295464+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "agg_specialty_readmission",
+                                                             "last_analyze":  "2026-12-04T14:20:48.293565+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "bridge_encounter_diagnosis",
+                                                             "last_analyze":  "2026-12-04T14:20:47.002331+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "bridge_encounter_procedure",
+                                                             "last_analyze":  "2026-12-04T14:20:48.287489+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "dim_date",
+                                                             "last_analyze":  "2026-12-04T14:20:41.742631+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "dim_diagnosis",
+                                                             "last_analyze":  "2026-12-04T14:20:41.779182+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "dim_patient",
+                                                             "last_analyze":  "2026-12-04T14:20:41.77601+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "dim_procedure",
+                                                             "last_analyze":  "2026-12-04T14:20:41.780885+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "dim_provider",
+                                                             "last_analyze":  "2026-12-04T14:20:41.786593+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "dim_specialty",
+                                                             "last_analyze":  "2026-12-04T14:20:41.743923+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "dim_visit_type",
+                                                             "last_analyze":  "2026-12-04T14:20:41.777832+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "fact_billing",
+                                                             "last_analyze":  "2026-12-04T14:20:42.852493+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "fact_encounter",
+                                                             "last_analyze":  "2026-12-04T14:20:42.3444+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "publication_metadata",
+                                                             "last_analyze":  null
+                                                         }
+                                                     ]
+                          },
+    "resources_before":  {
+                             "cpu_nano_units":  1000000000,
+                             "memory_bytes":  1073741824,
+                             "shared_memory_bytes":  67108864
+                         },
+    "resources_after":  {
+                            "cpu_nano_units":  1000000000,
+                            "memory_bytes":  1073741824,
+                            "shared_memory_bytes":  67108864
+                        },
+    "queries":  [
+                    {
+                        "name":  "diagnosis_procedure_combinations",
+                        "original_file":  "sql/07_reporting_queries/diagnosis_procedure_combinations.sql",
+                        "sha256":  "AE018C7F9C9ED67A231073EFB5A46CAB1F658FC5F39D5AE7B4AAE58819D7A872",
+                        "status":  "success",
+                        "restart":  {
+                                        "started_at_utc":  "2026-12-04T14:54:14.6768345Z",
+                                        "ready_at_utc":  "2026-12-04T14:54:16.0887035Z",
+                                        "readiness_attempts":  1
+                                    },
+                        "cold_ms":  15.994,
+                        "warm_timings_ms":  [
+                                                5.23,
+                                                3.233,
+                                                5.169,
+                                                2.368,
+                                                2.482
+                                            ],
+                        "median_warm_ms":  3.233,
+                        "execution_plan_location":  "results/reporting/3x_scale/measurements/run_20261204T145349893Z/diagnosis_procedure_combinations/explain_analyze_buffers.json",
+                        "stages":  [
+                                       {
+                                           "stage":  "cold",
+                                           "status":  "success",
+                                           "elapsed_ms":  15.994,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:16.1083218Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:16.9005543Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 15.994 ms",
+                                                                        "__RESULT_cold__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "prime",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:16.9320208Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:16.9655545Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_prime__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_1",
+                                           "status":  "success",
+                                           "elapsed_ms":  5.23,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:16.9995553Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:17.0473553Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 5.230 ms",
+                                                                        "__RESULT_warm_1__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_2",
+                                           "status":  "success",
+                                           "elapsed_ms":  3.233,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:17.0810805Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:17.1311301Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 3.233 ms",
+                                                                        "__RESULT_warm_2__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_3",
+                                           "status":  "success",
+                                           "elapsed_ms":  5.169,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:17.1566250Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:17.3426082Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 5.169 ms",
+                                                                        "__RESULT_warm_3__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_4",
+                                           "status":  "success",
+                                           "elapsed_ms":  2.368,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:17.4067997Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:17.4235454Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 2.368 ms",
+                                                                        "__RESULT_warm_4__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_5",
+                                           "status":  "success",
+                                           "elapsed_ms":  2.482,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:17.4733859Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:17.5000185Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 2.482 ms",
+                                                                        "__RESULT_warm_5__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "plan",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:17.5551141Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:17.5700784Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_plan__ false 00000"
+                                                                    ],
+                                           "plan_execution_time_ms":  1.124
+                                       }
+                                   ],
+                        "error":  null
+                    },
+                    {
+                        "name":  "monthly_specialty_revenue",
+                        "original_file":  "sql/07_reporting_queries/monthly_specialty_revenue.sql",
+                        "sha256":  "2AB9BC7D3A7E2F68219B2A53E894B3CBEBC9F8038F638012679AF9879539FD7E",
+                        "status":  "success",
+                        "restart":  {
+                                        "started_at_utc":  "2026-12-04T14:54:18.9313452Z",
+                                        "ready_at_utc":  "2026-12-04T14:54:20.2850227Z",
+                                        "readiness_attempts":  1
+                                    },
+                        "cold_ms":  3.972,
+                        "warm_timings_ms":  [
+                                                1.887,
+                                                1.259,
+                                                1.972,
+                                                1.36,
+                                                1.836
+                                            ],
+                        "median_warm_ms":  1.836,
+                        "execution_plan_location":  "results/reporting/3x_scale/measurements/run_20261204T145349893Z/monthly_specialty_revenue/explain_analyze_buffers.json",
+                        "stages":  [
+                                       {
+                                           "stage":  "cold",
+                                           "status":  "success",
+                                           "elapsed_ms":  3.972,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:20.3012208Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:20.5519328Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 3.972 ms",
+                                                                        "__RESULT_cold__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "prime",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:20.5729894Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:20.5866162Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_prime__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_1",
+                                           "status":  "success",
+                                           "elapsed_ms":  1.887,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:20.6046682Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:20.6191306Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 1.887 ms",
+                                                                        "__RESULT_warm_1__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_2",
+                                           "status":  "success",
+                                           "elapsed_ms":  1.259,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:20.6435285Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:20.6559224Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 1.259 ms",
+                                                                        "__RESULT_warm_2__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_3",
+                                           "status":  "success",
+                                           "elapsed_ms":  1.972,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:20.6735273Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:20.6865274Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 1.972 ms",
+                                                                        "__RESULT_warm_3__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_4",
+                                           "status":  "success",
+                                           "elapsed_ms":  1.36,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:20.7057434Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:20.7176897Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 1.360 ms",
+                                                                        "__RESULT_warm_4__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_5",
+                                           "status":  "success",
+                                           "elapsed_ms":  1.836,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:20.7396224Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:20.7510417Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 1.836 ms",
+                                                                        "__RESULT_warm_5__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "plan",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:20.7719649Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:20.7874418Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_plan__ false 00000"
+                                                                    ],
+                                           "plan_execution_time_ms":  0.776
+                                       }
+                                   ],
+                        "error":  null
+                    },
+                    {
+                        "name":  "readmission_rates",
+                        "original_file":  "sql/07_reporting_queries/readmission_rates.sql",
+                        "sha256":  "FE8A56E3F3ED4210A52BB597834F28224FC76F31DAB9C4F015E636BAE4239026",
+                        "status":  "success",
+                        "restart":  {
+                                        "started_at_utc":  "2026-12-04T14:54:21.4313007Z",
+                                        "ready_at_utc":  "2026-12-04T14:54:22.6142166Z",
+                                        "readiness_attempts":  1
+                                    },
+                        "cold_ms":  5.117,
+                        "warm_timings_ms":  [
+                                                0.495,
+                                                0.54,
+                                                0.611,
+                                                0.748,
+                                                0.702
+                                            ],
+                        "median_warm_ms":  0.611,
+                        "execution_plan_location":  "results/reporting/3x_scale/measurements/run_20261204T145349893Z/readmission_rates/explain_analyze_buffers.json",
+                        "stages":  [
+                                       {
+                                           "stage":  "cold",
+                                           "status":  "success",
+                                           "elapsed_ms":  5.117,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:22.6308264Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:22.8890852Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 5.117 ms",
+                                                                        "__RESULT_cold__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "prime",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:22.9093164Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:22.9214020Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_prime__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_1",
+                                           "status":  "success",
+                                           "elapsed_ms":  0.495,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:22.9476032Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:22.9578593Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 0.495 ms",
+                                                                        "__RESULT_warm_1__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_2",
+                                           "status":  "success",
+                                           "elapsed_ms":  0.54,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:22.9787322Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:22.9912465Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 0.540 ms",
+                                                                        "__RESULT_warm_2__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_3",
+                                           "status":  "success",
+                                           "elapsed_ms":  0.611,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:23.0109018Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:23.0226955Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 0.611 ms",
+                                                                        "__RESULT_warm_3__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_4",
+                                           "status":  "success",
+                                           "elapsed_ms":  0.748,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:23.0433506Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:23.0554157Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 0.748 ms",
+                                                                        "__RESULT_warm_4__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_5",
+                                           "status":  "success",
+                                           "elapsed_ms":  0.702,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:23.0962822Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:23.1064318Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 0.702 ms",
+                                                                        "__RESULT_warm_5__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "plan",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:23.1304959Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:23.1478172Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_plan__ false 00000"
+                                                                    ],
+                                           "plan_execution_time_ms":  0.100
+                                       }
+                                   ],
+                        "error":  null
+                    },
+                    {
+                        "name":  "specialty_activity",
+                        "original_file":  "sql/07_reporting_queries/specialty_activity.sql",
+                        "sha256":  "C7ED86FF2AB7E412A204CB1357B88803A91FC21988C69DCFA040F1CA19701A26",
+                        "status":  "success",
+                        "restart":  {
+                                        "started_at_utc":  "2026-12-04T14:54:23.7668342Z",
+                                        "ready_at_utc":  "2026-12-04T14:54:24.9279614Z",
+                                        "readiness_attempts":  1
+                                    },
+                        "cold_ms":  7.533,
+                        "warm_timings_ms":  [
+                                                3.385,
+                                                5.409,
+                                                4.825,
+                                                3.163,
+                                                4.119
+                                            ],
+                        "median_warm_ms":  4.119,
+                        "execution_plan_location":  "results/reporting/3x_scale/measurements/run_20261204T145349893Z/specialty_activity/explain_analyze_buffers.json",
+                        "stages":  [
+                                       {
+                                           "stage":  "cold",
+                                           "status":  "success",
+                                           "elapsed_ms":  7.533,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:24.9433708Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:25.2069586Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 7.533 ms",
+                                                                        "__RESULT_cold__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "prime",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:25.2417676Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:25.2552850Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_prime__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_1",
+                                           "status":  "success",
+                                           "elapsed_ms":  3.385,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:25.2982352Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:25.3120687Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 3.385 ms",
+                                                                        "__RESULT_warm_1__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_2",
+                                           "status":  "success",
+                                           "elapsed_ms":  5.409,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:25.3378094Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:25.3565502Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 5.409 ms",
+                                                                        "__RESULT_warm_2__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_3",
+                                           "status":  "success",
+                                           "elapsed_ms":  4.825,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:25.5566109Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:25.6038218Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 4.825 ms",
+                                                                        "__RESULT_warm_3__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_4",
+                                           "status":  "success",
+                                           "elapsed_ms":  3.163,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:25.6282514Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:25.6436172Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 3.163 ms",
+                                                                        "__RESULT_warm_4__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_5",
+                                           "status":  "success",
+                                           "elapsed_ms":  4.119,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:25.6640336Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:25.6795487Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 4.119 ms",
+                                                                        "__RESULT_warm_5__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "plan",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-04T14:54:25.6999503Z",
+                                           "completed_at_utc":  "2026-12-04T14:54:25.7169981Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_plan__ false 00000"
+                                                                    ],
+                                           "plan_execution_time_ms":  2.202
+                                       }
+                                   ],
+                        "error":  null
+                    }
+                ],
+    "fail_fast":  true
+}

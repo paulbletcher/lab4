@@ -1,0 +1,10 @@
+Pager usage is off.
+BEGIN
+SET
+  last_successful_refresh_at   |      source_snapshot_at      | run_id | monitoring_status | records_processed | duration_ms |     reconciliation_status     
+-------------------------------+------------------------------+--------+-------------------+-------------------+-------------+-------------------------------
+ 2026-12-04 11:45:32.717047+00 | 2026-12-04 11:42:14.64456+00 |        |                   |                   |             | NO_MATCHING_MONITORING_RECORD
+(1 row)
+
+COMMIT
+

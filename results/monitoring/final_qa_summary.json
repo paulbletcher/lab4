@@ -1,0 +1,15 @@
+{
+  "protected_files_checked": 447,
+  "changed_protected_files": [],
+  "source_database_unchanged": true,
+  "submission_file_count": 149,
+  "credential_or_sensitive_input_issues": [],
+  "broken_internal_links": [],
+  "accepted_adr_count": 6,
+  "syntax_checks_passed": true,
+  "clinical_operations": "read-only; no source DDL or data writes",
+  "benchmarks_repeated": false,
+  "client_memo_pdf_pages": 1,
+  "client_memo_visually_inspected": true,
+  "git_diff_check_exit_code": 0
+}

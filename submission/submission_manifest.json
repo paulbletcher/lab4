@@ -1,0 +1,707 @@
+[
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\memos\\final_written_diagnosis.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\docs\\memos\\final_written_diagnosis.md",
+    "sha256": "2da42f43933ce7b30e97f7511cbb3caa64ed7499a42f39937c002732f193dc73"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\diagnosis\\data_quality_findings.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\docs\\diagnosis\\data_quality_findings.md",
+    "sha256": "f44fc608af8dbee4707b79c14fa73c92ee7594506de321dbe306cfc287634aaf"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\source_erd.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\docs\\architecture\\source_erd.md",
+    "sha256": "d7ccac9d3372c97efe74c1e1873272ce232500428db0e559b76681e421d21824"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\source_schema_analysis.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\docs\\architecture\\source_schema_analysis.md",
+    "sha256": "ed57b61920dcb41ffbead9dd501fc2235e62bac01664138f26197168e615c2d3"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\normalization_assessment.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\docs\\architecture\\normalization_assessment.md",
+    "sha256": "18309a7e4a403744daf36ec850e41223163f38fd9cbf6172f1e9fe041a1001ff"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\relationship_validation.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\docs\\architecture\\relationship_validation.md",
+    "sha256": "ac0bc0859f2d7c463db605e6db4b570786ab3f1a606ff67254ae964eb581a96c"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\logical_relationships.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\docs\\architecture\\logical_relationships.md",
+    "sha256": "8b8f098416f7080a962577bea7f871292f3f724ffe9d425065dbfeafa8c034ec"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\provider_history_recoverability.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\docs\\architecture\\provider_history_recoverability.md",
+    "sha256": "90bbcb4ddc99e82019fff8c6e2448a18e39e071a545f9d1f728e9d2fac797286"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\01_source_analysis\\hypothesis_queries.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\sql\\01_source_analysis\\hypothesis_queries.sql",
+    "sha256": "4cfc0158ad845edaa7bd2af0a99e625614631945cd0962dd376ae0d3214179bc"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\01_source_analysis\\normalization_checks.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\sql\\01_source_analysis\\normalization_checks.sql",
+    "sha256": "476a2a384c421801401740d8f624ec508d963e972b4c938882ad56192169b48d"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\01_source_analysis\\relationship_validation.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\sql\\01_source_analysis\\relationship_validation.sql",
+    "sha256": "57cde8cd258269dccdd8710729a1c15a12a7b5719f36cb93d2d608f0a41a6aeb"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\01_source_analysis\\schema_inspection.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\sql\\01_source_analysis\\schema_inspection.sql",
+    "sha256": "a1faa53f1346ae3466c8ee86bb5140b0b4bbb276e3351f34737925385a6c02a2"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\02_baseline_queries\\diagnosis_procedure_combinations.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\sql\\02_baseline_queries\\diagnosis_procedure_combinations.sql",
+    "sha256": "b7821f88c4e450103979ec2205e672acfda03157c516ca6699d9651669860673"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\02_baseline_queries\\monthly_specialty_revenue.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\sql\\02_baseline_queries\\monthly_specialty_revenue.sql",
+    "sha256": "91accf1d540abc2bef890dfad53019efdd44ed6cae477c20f99a59568426f0e1"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\02_baseline_queries\\readmission_rates.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\sql\\02_baseline_queries\\readmission_rates.sql",
+    "sha256": "38e94bf7d5d378ccb3f7ab02ed810667d0690d2d1579b621e704afb653b5da66"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\02_baseline_queries\\specialty_activity.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\sql\\02_baseline_queries\\specialty_activity.sql",
+    "sha256": "e0fe533c881085973510bf7a6ad2450149e52cc9c3ed3f2e6c0675008879c46e"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\03_data_quality\\01_data_quality_investigation.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\sql\\03_data_quality\\01_data_quality_investigation.sql",
+    "sha256": "2ef00e03679ae3ed5cd828ef44c8aba2d2f34bfe03580f8e07a160f8ea8f8370"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\data_quality\\investigation.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\data_quality\\investigation.json",
+    "sha256": "ee3b0666df20fc79159cbe90c5cb57d93a533d5ef55d15134f5ae29dc593f594"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\data_quality\\validation.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\data_quality\\validation.json",
+    "sha256": "0cfa720b20270bbf3474dfc8f8aa528db361040c9f479e812471d53f1b026e38"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_initial_comparison\\source_diagnosis_procedure_combinations.csv",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\validation\\phase6_initial_comparison\\source_diagnosis_procedure_combinations.csv",
+    "sha256": "1ef93da730a60b4dfe8b6354ac323b8b56bf403b35d260793b71c9f817c9245b"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_initial_comparison\\source_monthly_specialty_revenue.csv",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\validation\\phase6_initial_comparison\\source_monthly_specialty_revenue.csv",
+    "sha256": "99e4274f934a27594599879b4439b328aa5a8d33af7371d7ab8d0845fb3be31f"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_initial_comparison\\source_readmission_rates.csv",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\validation\\phase6_initial_comparison\\source_readmission_rates.csv",
+    "sha256": "bb2a06746158fb2b06e613d256d223ff4d19e561ff65f2874f5dcea7c27a1f0e"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_initial_comparison\\source_specialty_activity.csv",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\validation\\phase6_initial_comparison\\source_specialty_activity.csv",
+    "sha256": "8a1f477074e709fd0cf0af314e415cd7b3ae178d698edc23683a95619451fe1a"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\memos\\reporting_layer_handover.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\docs\\memos\\reporting_layer_handover.md",
+    "sha256": "b3972ce47c16c3e88f2e8c80e4d24b1950dfea7d5af8eaa7d1c3f65ff8f23797"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\architecture_overview.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\docs\\architecture\\architecture_overview.md",
+    "sha256": "e35210a73a0843159a55406d8a92f80bcffd779aeb12ccdd4ec893079dd0765b"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\reporting_erd.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\docs\\architecture\\reporting_erd.md",
+    "sha256": "8bbed81fd183b4e57ad0a6d776ca67ac2f745e3a110d0285e93a24fddebc0af7"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\reporting_model.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\docs\\architecture\\reporting_model.md",
+    "sha256": "ee8045e429e724f008fe27367765491be9f79d1f28d6e1a7d8d3146d3f99c162"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\grain_definition.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\docs\\architecture\\grain_definition.md",
+    "sha256": "10614539ee6d77cafe5b597514beccd65d65e092d457d476d093ec155525645d"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\dimension_design.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\docs\\architecture\\dimension_design.md",
+    "sha256": "aabeb2f46b3017951ea37ab48b85a49c3005e49297b2bd02686fb90d01817aac"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\bridge_design.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\docs\\architecture\\bridge_design.md",
+    "sha256": "5c21bfc95f41da92357c307b00bf49dd144b0d5cc58ddcc54bb5aa283ce97c88"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\provider_history_design.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\docs\\architecture\\provider_history_design.md",
+    "sha256": "271ba2fd333e32b3e3d691c92f5e50794efb2de640da6908ae39bb083c6afdc1"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\refresh_design.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\docs\\architecture\\refresh_design.md",
+    "sha256": "bdba4e9cae3afdc0c8650726162b395aba1ca49f9ac9327a8736748d6c97dec7"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\architecture\\business_requirements.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\docs\\architecture\\business_requirements.md",
+    "sha256": "3ef9d4c9baff91bed0eac891d8aa19a97162236f8c50975d8a87768077beadbd"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\04_reporting_ddl\\01_create_reporting_database.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\04_reporting_ddl\\01_create_reporting_database.sql",
+    "sha256": "324e2f1b02315051d3559751a0757fd6ea82bedfb044f9b0bd46f027b382b5f2"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\04_reporting_ddl\\02_create_dimensions.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\04_reporting_ddl\\02_create_dimensions.sql",
+    "sha256": "745b4f821a88042addeb84431be1f4cd3971f90160d18145027e82dbe726d3e5"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\04_reporting_ddl\\03_create_fact_tables.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\04_reporting_ddl\\03_create_fact_tables.sql",
+    "sha256": "3bf3afea7e0e918d8225c3bca08e8fc93834632dfbb816bcb95091d02c9175bc"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\04_reporting_ddl\\04_create_bridge_tables.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\04_reporting_ddl\\04_create_bridge_tables.sql",
+    "sha256": "96125fa61bfd1ba203b5609fb502412ca07e348eb73dc19c83bcc110c9f61d29"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\04_reporting_ddl\\05_create_summary_tables.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\04_reporting_ddl\\05_create_summary_tables.sql",
+    "sha256": "b1373df57e44c318c842df74355d4169a947a26217e75f7afe8ead1804c64299"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\04_reporting_ddl\\06_create_publication_metadata.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\04_reporting_ddl\\06_create_publication_metadata.sql",
+    "sha256": "8e222220e05fcb303ebaa6404632c0848e99a04d5cfcba9a59873b0c1b0bc3b4"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\04_reporting_ddl\\07_add_constraints_indexes.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\04_reporting_ddl\\07_add_constraints_indexes.sql",
+    "sha256": "96f3d57cf1b76e8f11bdd88a34108a86297b123af98fe9181c104ad396d0f209"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\04_reporting_ddl\\08_validate_reporting_structure.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\04_reporting_ddl\\08_validate_reporting_structure.sql",
+    "sha256": "323e2fcdcd55cc54fb0aaa5bb1504720d3eb3264c121bfc8ea3b2b9af56e4ccc"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\04_reporting_ddl\\09_create_refresh_run_history.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\04_reporting_ddl\\09_create_refresh_run_history.sql",
+    "sha256": "1f42e7e49ecbe5e728145445eddd80e7b9d9e8657d45c2201109c8cda9053cbf"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\05_data_loading\\create_staging_tables.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\05_data_loading\\create_staging_tables.sql",
+    "sha256": "6c3bef5f0b362d1ce3fb9da3074fb835b3d921e0bd8518eefa918f930ea5f436"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\05_data_loading\\transform_and_load.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\05_data_loading\\transform_and_load.sql",
+    "sha256": "014945db470dc65bd180b837ff6be34c177ed0053d7bd18a8d7086c08f3f8e48"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\07_reporting_queries\\diagnosis_procedure_combinations.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\07_reporting_queries\\diagnosis_procedure_combinations.sql",
+    "sha256": "ae018c7f9c9ed67a231073efb5a46cab1f658fc5f39d5ae7b4aae58819d7a872"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\07_reporting_queries\\monthly_specialty_revenue.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\07_reporting_queries\\monthly_specialty_revenue.sql",
+    "sha256": "2ab9bc7d3a7e2f68219b2a53e894b3cbebc9f8038f638012679af9879539fd7e"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\07_reporting_queries\\readmission_rates.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\07_reporting_queries\\readmission_rates.sql",
+    "sha256": "fe8a56e3f3ed4210a52bb597834f28224fc76f31dab9c4f015e636bae4239026"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\07_reporting_queries\\specialty_activity.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\07_reporting_queries\\specialty_activity.sql",
+    "sha256": "c7ed86ff2ab7e412a204cb1357b88803a91fc21988c69dcfa040f1ca19701a26"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\billing_integrity_reporting.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\billing_integrity_reporting.sql",
+    "sha256": "c7b68ae5e560704286e19553cee4ef94f6c1ae4d51d743b511cb5fa060f3c093"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\billing_integrity_source.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\billing_integrity_source.sql",
+    "sha256": "9e95b85811c68c6e899b3f44735f35fc471ba0221aed3c0487515152fa6f010e"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\edge_case_billing_counts_reporting.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\edge_case_billing_counts_reporting.sql",
+    "sha256": "32284a29d101466cd8778f089341514b2e4bd10bf75aab9243ccb74bd89d17cf"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\edge_case_billing_counts_source.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\edge_case_billing_counts_source.sql",
+    "sha256": "82a9a24a5cc013f190d89e81df820f1d50fd5921b43f7ead05c98fc3f9e46233"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\edge_case_multiplicity_reporting.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\edge_case_multiplicity_reporting.sql",
+    "sha256": "7e5b526b74578537098415f9753d032ea5582ffe6edb8ec9e562a0ef5ca6c247"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\edge_case_multiplicity_source.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\edge_case_multiplicity_source.sql",
+    "sha256": "82cf36256b483fbd1be967b200047038083dc0dbb4883976cf59aa3ce019e94c"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\edge_case_readmission_reporting.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\edge_case_readmission_reporting.sql",
+    "sha256": "24cbf92ae69cf5cf61d9a1b4f7580c1a48f801c5975b1bd856a1cfc87fc91db6"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\edge_case_readmission_source.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\edge_case_readmission_source.sql",
+    "sha256": "3e73060069c570bf7b304b8d79636c2352220c7c85bea0a4fff097ef5cbd789a"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\encounter_mapping_reporting.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\encounter_mapping_reporting.sql",
+    "sha256": "bfcc58e9a6309035e59e9dad4cfdd1182055ca15460cf98ef23a8ad345f9f53e"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\encounter_mapping_source.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\encounter_mapping_source.sql",
+    "sha256": "91e755e671dca29ec15ee8d5f7a65dd83c2fc8ea605a68254eb6dd2ad3e32e87"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\validate_diagnosis_procedure.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\validate_diagnosis_procedure.sql",
+    "sha256": "db15e07313d0cb33abaf3a8774a0ec8691f952b0cb7130bfbe2c395e32faa99f"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\validate_monthly_specialty_revenue.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\validate_monthly_specialty_revenue.sql",
+    "sha256": "970c4a24a25a856b8755fac06912b68b4e568a797e44e036ec56b8ba914464f6"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\validate_readmission_rates.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\validate_readmission_rates.sql",
+    "sha256": "9edf12d923c772d7c92855505cd1c5a05b81f49fe107714698c1fc31a31a1dec"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\08_validation\\validate_specialty_activity.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\sql\\08_validation\\validate_specialty_activity.sql",
+    "sha256": "ef881bd9f5ed7f9646c3aa7020812fde01cc8385a5cee6c287293bb53b48f66e"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\scripts\\refresh_reporting.py",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\scripts\\refresh_reporting.py",
+    "sha256": "50faf9d917e833212b40648835519705cf669ebed35e6f2e5d2a3d4532743e65"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_final_summary.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase6_final_summary.md",
+    "sha256": "9653ca11d34f377417e1e8001972f706414352ec8b48f2c5013fb9ba3cce9144"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_billing_validation\\billing_validation_summary.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase6_billing_validation\\billing_validation_summary.md",
+    "sha256": "96f4a0dfec67e7994f1f3eed8e8a36bd174864d4e60b7985fd0344de8a68c88f"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_edge_cases\\edge_case_validation_summary.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase6_edge_cases\\edge_case_validation_summary.md",
+    "sha256": "3d5ff88265d5e60df294bbc88be755d6bc6fb23b5a406c39e7e872394d2ccb69"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_initial_comparison\\comparison_summary.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase6_initial_comparison\\comparison_summary.md",
+    "sha256": "5069ec70c89c7a61d1e84462ff01390352f4ea5ad533414493296c6dde17deab"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_mapping_validation\\mapping_validation_summary.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase6_mapping_validation\\mapping_validation_summary.md",
+    "sha256": "f5aef3196087f9befef175962922367e22707a7acfcfa3ba0a7cb2014da2edd8"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase7_scale12_correctness\\scale12_comparison_summary.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase7_scale12_correctness\\scale12_comparison_summary.md",
+    "sha256": "a572231d7cbd7479db4221585e693f2f42d5277b735f0e0064258a5c04606014"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase7_scale12_preparation\\scale12_preparation_summary.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase7_scale12_preparation\\scale12_preparation_summary.md",
+    "sha256": "359362a1b8cfa710254bf6cc95f8ba4eda09d236d09388882fa942d466415705"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase7_scale4_correctness\\scale4_comparison_summary.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase7_scale4_correctness\\scale4_comparison_summary.md",
+    "sha256": "0808bdf458d830c5d05b0062bee388767c752aee6555f3e559a9f951466f3627"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_initial_comparison\\reporting_diagnosis_procedure_combinations.csv",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase6_initial_comparison\\reporting_diagnosis_procedure_combinations.csv",
+    "sha256": "287935312282f095357da9a994dcf0e37fbcb652f0c43b061521bda8d9bbf804"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_initial_comparison\\reporting_monthly_specialty_revenue.csv",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase6_initial_comparison\\reporting_monthly_specialty_revenue.csv",
+    "sha256": "daa614b41f2334acc6a8650de9ef7977f91897d8fb067f5cd8c0f30e7744289e"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_initial_comparison\\reporting_readmission_rates.csv",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase6_initial_comparison\\reporting_readmission_rates.csv",
+    "sha256": "53dcd54ca1e5b1c94929e0b14965e820d158fba17eaad0ba8d7f4f15c30a1067"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\validation\\phase6_initial_comparison\\reporting_specialty_activity.csv",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\validation\\phase6_initial_comparison\\reporting_specialty_activity.csv",
+    "sha256": "57f5bcf1638fc2aed2005678b5d07404dc5d9771b5be3240ff3be7f59e9a2d18"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\performance\\phase7_execution_plan_analysis.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\performance\\phase7_execution_plan_analysis.md",
+    "sha256": "2fa0f4204622df20a0150c09423d3ea375444b7e43c6879175632db5466ec214"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\performance\\phase7_final_performance_report.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\performance\\phase7_final_performance_report.md",
+    "sha256": "c668efecd76fdc601be3cd77b556e141a42001715d069e81adad51116ce88fda"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\performance\\phase7_optimization_decisions.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\performance\\phase7_optimization_decisions.md",
+    "sha256": "cc52453350c431a9c2c4422cb6bc34e5fdbfff416910d828a9cd278c6b9b643d"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\measurements.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\measurements.json",
+    "sha256": "82417fb3495d2b96145b0743bd4216771cc28ad391d53f51f515be38ed583cdc"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\explain_analyze_buffers.json",
+    "sha256": "96ec6348c949883911122ed871c64eb5d6a5e17d666bee2e9cc3c6b20e2af6b6"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\explain_analyze_buffers.json",
+    "sha256": "527afc0c6bdd5ad0c573cd2a5fd3802526c6d8a550d4f409fba727c4d94fc941"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\explain_analyze_buffers.json",
+    "sha256": "974dc96abe133caaa6c0fd3addf385e0e4392ef10229e12b45303bac43a6f96c"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\explain_analyze_buffers.json",
+    "sha256": "711e033551697da047ba7a729c26625b154d342c87461126d363ae82b760352d"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\measurements.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\measurements.json",
+    "sha256": "6ba2d2774d071daa54c412038da221ba8c4996f558a4839aa690a719a8092d2a"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\explain_analyze_buffers.json",
+    "sha256": "8f16839304ed688cb2ef3f50367ea07b9e929c8eb39b5c5da8064ba15c86e59f"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\explain_analyze_buffers.json",
+    "sha256": "eba06fa9a920996da21fe1fb30d8708c8a5bbcf5d7320809063a0bf912a9d686"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\explain_analyze_buffers.json",
+    "sha256": "d3832a4f9cecd486d343c5438b060a95b6c4f415022cec1f45fcf686810200d7"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\01_written_diagnosis\\results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\explain_analyze_buffers.json",
+    "sha256": "bc0da5e498015aca06a61b6f6a8870718ef4810aae8b8c1a67fff2e52982929b"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\reporting\\default_scale\\measurements\\run_20261204T145349893Z\\measurements.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\reporting\\default_scale\\measurements\\run_20261204T145349893Z\\measurements.json",
+    "sha256": "613ad4bc202bb1db64f1fc467828c4602e053a3e19876e8dc24368e86d1181d0"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\reporting\\default_scale\\measurements\\run_20261204T145349893Z\\diagnosis_procedure_combinations\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\reporting\\default_scale\\measurements\\run_20261204T145349893Z\\diagnosis_procedure_combinations\\explain_analyze_buffers.json",
+    "sha256": "6977365d860c9c6b9a5b6b80e61041c60c3c23966944ee1bc80aca5e0dba137a"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\reporting\\default_scale\\measurements\\run_20261204T145349893Z\\monthly_specialty_revenue\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\reporting\\default_scale\\measurements\\run_20261204T145349893Z\\monthly_specialty_revenue\\explain_analyze_buffers.json",
+    "sha256": "fb203479f9c0a163fe2bca3c68083afce3517dcc31fdb9b13b48a16e9e4d9356"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\reporting\\default_scale\\measurements\\run_20261204T145349893Z\\readmission_rates\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\reporting\\default_scale\\measurements\\run_20261204T145349893Z\\readmission_rates\\explain_analyze_buffers.json",
+    "sha256": "28ffed7dfd8a72e384029acd0651702aca95acbce4a627db5b9ca76e1990251d"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\reporting\\default_scale\\measurements\\run_20261204T145349893Z\\specialty_activity\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\reporting\\default_scale\\measurements\\run_20261204T145349893Z\\specialty_activity\\explain_analyze_buffers.json",
+    "sha256": "09a9330b88ded8a7ab180407fd14e999baa0322d0aa1b7ad2994a3800ad7a302"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\reporting\\3x_scale\\measurements\\run_20261204T145349893Z\\measurements.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\reporting\\3x_scale\\measurements\\run_20261204T145349893Z\\measurements.json",
+    "sha256": "8e273ce51a682c7e73464a675e9f2b97e601cef37eaad36d58e0a1d8e3266155"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\reporting\\3x_scale\\measurements\\run_20261204T145349893Z\\diagnosis_procedure_combinations\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\reporting\\3x_scale\\measurements\\run_20261204T145349893Z\\diagnosis_procedure_combinations\\explain_analyze_buffers.json",
+    "sha256": "a0b77c50d3cd01aea0bb630d44ef508e457cf104a21e4f2995ee01c01d51d6bd"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\reporting\\3x_scale\\measurements\\run_20261204T145349893Z\\monthly_specialty_revenue\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\reporting\\3x_scale\\measurements\\run_20261204T145349893Z\\monthly_specialty_revenue\\explain_analyze_buffers.json",
+    "sha256": "aa24693936645c9def6c2a6066da6347159e4e8d84d2ad42cac559fe162e9eeb"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\reporting\\3x_scale\\measurements\\run_20261204T145349893Z\\readmission_rates\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\reporting\\3x_scale\\measurements\\run_20261204T145349893Z\\readmission_rates\\explain_analyze_buffers.json",
+    "sha256": "23489f4106d4279d447b967230550e37497f82eec22c93425ad24afcd8380395"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\reporting\\3x_scale\\measurements\\run_20261204T145349893Z\\specialty_activity\\explain_analyze_buffers.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\02_reporting_layer\\results\\reporting\\3x_scale\\measurements\\run_20261204T145349893Z\\specialty_activity\\explain_analyze_buffers.json",
+    "sha256": "f3d2c11db68999ecff357979f3facdfd70daf0b40cd7e350ef68bf9f76a53ed7"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\adrs\\ADR-001-reporting-database.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\03_decision_notes\\docs\\adrs\\ADR-001-reporting-database.md",
+    "sha256": "38349cdf2c3001c487f9c63d678712123eb5e9e4bf9079806bb486a65b1f6af0"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\adrs\\ADR-002-separate-encounter-and-billing-facts.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\03_decision_notes\\docs\\adrs\\ADR-002-separate-encounter-and-billing-facts.md",
+    "sha256": "ab8c7e1c2e06b884c755e5ddcba908e455e852c41ba981a8912a78d4c896381f"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\adrs\\ADR-003-diagnosis-procedure-bridges.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\03_decision_notes\\docs\\adrs\\ADR-003-diagnosis-procedure-bridges.md",
+    "sha256": "989090459ae02fc14cbc954107d4c6ac4bbf0d91c3d8818e328c73fc22b6547c"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\adrs\\ADR-004-provider-department-history.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\03_decision_notes\\docs\\adrs\\ADR-004-provider-department-history.md",
+    "sha256": "5c1a26c49007986c9b340142934b3c20166765d1a35bcc65f1067c072d1cda56"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\adrs\\ADR-005-precomputed-reporting-summaries.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\03_decision_notes\\docs\\adrs\\ADR-005-precomputed-reporting-summaries.md",
+    "sha256": "654103af678b2d59d2c4247416c9faae38ed0772e87174f275a77b0c4c3d5aa6"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\adrs\\ADR-006-refresh-concurrency.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\03_decision_notes\\docs\\adrs\\ADR-006-refresh-concurrency.md",
+    "sha256": "d87922561006d6f0e5f39c4d4a53d98b955025c0ddd0d2cabd302c40e0d7a4a8"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\design_notes\\nosql_evaluation.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\03_decision_notes\\docs\\design_notes\\nosql_evaluation.md",
+    "sha256": "d932605b2212bfd76320fcb9101a5e582da699a85c0681fa693b30938e7db433"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\memos\\storage_recommendation.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\03_decision_notes\\docs\\memos\\storage_recommendation.md",
+    "sha256": "f22dfb57388c775a53a40a0b7fa407774316b591026f6574535a9967b6dbeccb"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\memos\\client_memo.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\04_client_memo\\docs\\memos\\client_memo.md",
+    "sha256": "88ec9e848908e6f26764ad0185b52dcc05baa0c4b9533f1d5847d29177ed1127"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\memos\\client_memo.pdf",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\04_client_memo\\docs\\memos\\client_memo.pdf",
+    "sha256": "f0e077005d122d08da57ff4e70fa410fb894638619f73f97ea447dc4f6273d0b"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\design_notes\\refresh_monitoring.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\docs\\design_notes\\refresh_monitoring.md",
+    "sha256": "590ec920a1ca97140d27f1582fe38efd77b5b2dfac42aafa9dbca6da505e8392"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\docs\\project\\final_quality_review.md",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\docs\\project\\final_quality_review.md",
+    "sha256": "3f9671eb761f7d8f1bd457debd66dc9c96015c352118312f1b4f60e09800b4f6"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\10_monitoring\\01_refresh_history.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\sql\\10_monitoring\\01_refresh_history.sql",
+    "sha256": "f39142049ea44b5d9c6bbbf600fc9176b3e692f44eaab302e17af28b1cf407c7"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\10_monitoring\\02_latest_publication.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\sql\\10_monitoring\\02_latest_publication.sql",
+    "sha256": "3f515f71642669be2fdafff72c0a8ab2fe706ba3711cb1af7283783dd245da03"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\10_monitoring\\03_reporting_freshness.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\sql\\10_monitoring\\03_reporting_freshness.sql",
+    "sha256": "05050c54575780e16255fa09d430a719bcbf2107a1fefe758ed062e7965c08a8"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\sql\\10_monitoring\\04_interrupted_runs.sql",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\sql\\10_monitoring\\04_interrupted_runs.sql",
+    "sha256": "85aa5824c11b1c3483b06a560665d45e90fd914195e6e89520863d0e5f3e4dff"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\tests\\test_refresh_monitoring.py",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\tests\\test_refresh_monitoring.py",
+    "sha256": "8fd9f48900759d8548b76945cd96e3b2de27605670a3d339b088df0c2f903ef3"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\tests\\test_benchmark_configuration.py",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\tests\\test_benchmark_configuration.py",
+    "sha256": "05a8191c8cc8192ff0d6a10156b681f959dbdf377d09f9aab9007cb0fa1dcbe5"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\tests\\run_monitoring_lab_checks.py",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\tests\\run_monitoring_lab_checks.py",
+    "sha256": "fac85f7f054bf078d54ed9c9401825d56dfd1e7ebb664193c94ec59951b555d4"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\01_refresh_history_during_run.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\01_refresh_history_during_run.txt",
+    "sha256": "b836ef929e22fbd2d7b8f92daa000f274343a04feb39c8cfd12e4b06ef215e49"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\01_refresh_history_final.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\01_refresh_history_final.txt",
+    "sha256": "d685c99db4f83a6a0d4f826f1e18a687b524b57cc1ed3b646461d045048ae235"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\02_latest_publication_during_run.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\02_latest_publication_during_run.txt",
+    "sha256": "c0bbbb7a4f0d74f42b6b3cf8dbc191d6bb4931400880fa19c180abe74b91354e"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\02_latest_publication_final.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\02_latest_publication_final.txt",
+    "sha256": "0d794273c5f245ab1ad1b01c449f5bcae5ff16febc63219829e462da501f21f8"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\03_reporting_freshness_during_run.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\03_reporting_freshness_during_run.txt",
+    "sha256": "b9622a3177ea72577c6a36917bbee39a39bc145a18dd6b2cb61e5f52001023e4"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\03_reporting_freshness_final.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\03_reporting_freshness_final.txt",
+    "sha256": "02225fe8c2b9949b83b80ed2309ac832d57305afa37bb23a7c236321c1b0f51f"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\04_interrupted_runs_during_run.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\04_interrupted_runs_during_run.txt",
+    "sha256": "6e9a24a92e85053a2cc840af7e2fdae2a49fac6efde8dd17866a0c42c523c53d"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\04_interrupted_runs_final.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\04_interrupted_runs_final.txt",
+    "sha256": "d0ae667aa9c3c803b807bfd353cf732039a6d8fd70950c035630515e6d4e6bb9"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\08_validate_reporting_structure.sql.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\08_validate_reporting_structure.sql.txt",
+    "sha256": "d2ab99d197f8dd1ea8ddf8592e7def1b3a25a70b8899946183baa53a391e87c5"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\09_create_refresh_run_history.sql.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\09_create_refresh_run_history.sql.txt",
+    "sha256": "2dfb1811ccb8843a5e488f9e7783fe5a2a0b9624da18b2aba1ca178f8095b969"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\environment_preflight.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\environment_preflight.json",
+    "sha256": "c9275f1cb43da91ea0f426e437100b97a7e2c18f0b00aa4ccdc6bac2970d09cf"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\erd_catalog_review.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\erd_catalog_review.json",
+    "sha256": "3596bf8881f285949a411955ab7c91215a37f6a264423afae3aa02bfc04df38c"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\failed_refresh.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\failed_refresh.json",
+    "sha256": "faf79898cee6f18b8bc788d6733c7a1f2cd533192cdf449bcadeb7ee05c1e50c"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\final_git_status.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\final_git_status.txt",
+    "sha256": "d16db58cbc067188ea4b1d9aeff24d2cb8d3dfee15529ade8dcdaff90099837a"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\final_qa_summary.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\final_qa_summary.json",
+    "sha256": "26a0560a05179e71a4d850e11b0a17fe344c908543e1cd53e92c67796278cbdf"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\freshness_fixtures.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\freshness_fixtures.json",
+    "sha256": "64e93799905cde526b167eb56b2d7d55bcd40a4546d1d5cc810d9f89af2c5cda"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\integration_summary.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\integration_summary.json",
+    "sha256": "a49593155b19cdbc6a5e477c84e4022c7fc6b81e6864f670d21b6f6dca1b943b"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\isolated_unit_tests.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\isolated_unit_tests.json",
+    "sha256": "d5ae15e68d608ca722c27c6de94a3502c06295a1b789a4d0d22a0d9943f530c5"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\isolated_unit_tests.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\isolated_unit_tests.txt",
+    "sha256": "00382c3bfe70e486b91f455f7b902acc7b96a45566b92b0a6317779321862deb"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\saved_report_output_inventory.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\saved_report_output_inventory.json",
+    "sha256": "0afe65c5d0fb9aa1c18259b08a652ca42df26786a5e041346cfab6e63da2e32d"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\skipped_refresh.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\skipped_refresh.json",
+    "sha256": "0b2ebad4c5317843c8cee56f12a10368d9413ee9f9e3447648e2830fb2e2f6c1"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\source_postflight.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\source_postflight.json",
+    "sha256": "55b692b57b11d9afc902a94f5ec5fb0b2c0e253bce90b2e97e732a4ac21b13c2"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\stale_despite_failed_and_skipped_attempts.txt",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\stale_despite_failed_and_skipped_attempts.txt",
+    "sha256": "1b6bf81845cdca44714a59114a3d53f094e5104f871236cd5666b67ff1a89fc2"
+  },
+  {
+    "source": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\results\\monitoring\\succeeded_refresh.json",
+    "submission": "C:\\Users\\User\\OneDrive\\Desktop\\amal\\lab4\\submission\\05_additional_improvement\\results\\monitoring\\succeeded_refresh.json",
+    "sha256": "8fe77eabd9c803ffa525602cb9b39c250d52e222d3edfe1f93bcb96b6e9783fc"
+  }
+]

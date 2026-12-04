@@ -1,0 +1,141 @@
+{
+  "checked_at": "2026-12-04T16:30:59.575119+00:00",
+  "approved_pair": {
+    "source": "healthtech",
+    "destination": "healthtech_reporting"
+  },
+  "healthtech": {
+    "database": "healthtech",
+    "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+    "read_only": "on",
+    "tables": [
+      "billing",
+      "departments",
+      "diagnoses",
+      "encounters",
+      "patients",
+      "procedures",
+      "providers",
+      "specialties"
+    ]
+  },
+  "source_before": {
+    "specialties": {
+      "rows": 12,
+      "checksum": "04b6c33f455ba4a176f0aba4367271c9"
+    },
+    "departments": {
+      "rows": 33,
+      "checksum": "32f8bdfa4d0341f0c062b8b167350711"
+    },
+    "providers": {
+      "rows": 318,
+      "checksum": "74715c88f4bc357f839b329d2dfd3dd8"
+    },
+    "patients": {
+      "rows": 40520,
+      "checksum": "1ee46746b9823c1cbbc39fb123c9c23d"
+    },
+    "encounters": {
+      "rows": 138688,
+      "checksum": "7768293aeb1f5a52ead29e81895e4249"
+    },
+    "diagnoses": {
+      "rows": 255612,
+      "checksum": "c92df5404e1cc14887d629b114090990"
+    },
+    "procedures": {
+      "rows": 126377,
+      "checksum": "8bc4bbebf8fc410e6e9d605a8ae19fc5"
+    },
+    "billing": {
+      "rows": 136612,
+      "checksum": "125ee0bee33d85415cecb1ba89a37409"
+    }
+  },
+  "healthtech_reporting": {
+    "database": "healthtech_reporting",
+    "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+    "read_only": "on",
+    "tables": [
+      "agg_diagnosis_procedure",
+      "agg_monthly_specialty_activity",
+      "agg_monthly_specialty_revenue",
+      "agg_specialty_readmission",
+      "bridge_encounter_diagnosis",
+      "bridge_encounter_procedure",
+      "dim_date",
+      "dim_diagnosis",
+      "dim_patient",
+      "dim_procedure",
+      "dim_provider",
+      "dim_specialty",
+      "dim_visit_type",
+      "fact_billing",
+      "fact_encounter",
+      "publication_metadata"
+    ]
+  },
+  "reporting_before": {
+    "dim_date": {
+      "rows": 733,
+      "checksum": "5dbe24aab235cc5ac1e51af0b18d1ff7"
+    },
+    "dim_specialty": {
+      "rows": 13,
+      "checksum": "f2d4bfbdb861a1911b17998ec5922735"
+    },
+    "dim_patient": {
+      "rows": 40520,
+      "checksum": "9e278b3c305ef9e7c965ea1ea7607dd6"
+    },
+    "dim_visit_type": {
+      "rows": 4,
+      "checksum": "ca9044a2777a33194897b6ba93d22124"
+    },
+    "dim_diagnosis": {
+      "rows": 37,
+      "checksum": "b3d6b8ff017520d2239dbc801b620fc8"
+    },
+    "dim_procedure": {
+      "rows": 15,
+      "checksum": "218b164a0edfd38a2d6c3c0f8e980a8d"
+    },
+    "dim_provider": {
+      "rows": 318,
+      "checksum": "88251c189aff01ff023f3a15c4e9bcbc"
+    },
+    "fact_encounter": {
+      "rows": 138688,
+      "checksum": "6d97fddabbe3b603662d5e91f97e2aff"
+    },
+    "fact_billing": {
+      "rows": 136612,
+      "checksum": "170adf3e8e122d7e717e15402a0bc1bf"
+    },
+    "bridge_encounter_diagnosis": {
+      "rows": 253512,
+      "checksum": "cbf86f7723eefe61e833b96a64cb9e19"
+    },
+    "bridge_encounter_procedure": {
+      "rows": 126377,
+      "checksum": "e8cce484c851246ddf02d2ee64795fc0"
+    },
+    "agg_monthly_specialty_activity": {
+      "rows": 864,
+      "checksum": "a74bdce5a446dc6d62dad89038f0379e"
+    },
+    "agg_diagnosis_procedure": {
+      "rows": 555,
+      "checksum": "a72dcffc55d44cae256c2a09e66b22cd"
+    },
+    "agg_specialty_readmission": {
+      "rows": 12,
+      "checksum": "707faaa49d84bddf4b215f3579c526ac"
+    },
+    "agg_monthly_specialty_revenue": {
+      "rows": 312,
+      "checksum": "09d2f6c2d2c0fd6d13d7c2c0c43a0a95"
+    }
+  }
+}

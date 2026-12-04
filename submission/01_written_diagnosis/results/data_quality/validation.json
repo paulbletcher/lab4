@@ -1,0 +1,289 @@
+{
+  "protected_files": {
+    "sql\\00_setup\\load.sql": "07722d89bd8e62daef95378ce2f9a89e7aadb2ad3078d0339d120cee34ded58d",
+    "sql\\00_setup\\schema.sql": "db0f42ee9b080f35ba5bacd3a4c7621a5a11dada3d832b287d4f4251391064e5",
+    "sql\\01_source_analysis\\hypothesis_queries.sql": "4cfc0158ad845edaa7bd2af0a99e625614631945cd0962dd376ae0d3214179bc",
+    "sql\\01_source_analysis\\normalization_checks.sql": "476a2a384c421801401740d8f624ec508d963e972b4c938882ad56192169b48d",
+    "sql\\01_source_analysis\\relationship_validation.sql": "57cde8cd258269dccdd8710729a1c15a12a7b5719f36cb93d2d608f0a41a6aeb",
+    "sql\\01_source_analysis\\schema_inspection.sql": "a1faa53f1346ae3466c8ee86bb5140b0b4bbb276e3351f34737925385a6c02a2",
+    "sql\\02_baseline_queries\\diagnosis_procedure_combinations.sql": "b7821f88c4e450103979ec2205e672acfda03157c516ca6699d9651669860673",
+    "sql\\02_baseline_queries\\monthly_specialty_revenue.sql": "91accf1d540abc2bef890dfad53019efdd44ed6cae477c20f99a59568426f0e1",
+    "sql\\02_baseline_queries\\readmission_rates.sql": "38e94bf7d5d378ccb3f7ab02ed810667d0690d2d1579b621e704afb653b5da66",
+    "sql\\02_baseline_queries\\specialty_activity.sql": "e0fe533c881085973510bf7a6ad2450149e52cc9c3ed3f2e6c0675008879c46e",
+    "sql\\08_validation\\validate_diagnosis_procedure.sql": "db15e07313d0cb33abaf3a8774a0ec8691f952b0cb7130bfbe2c395e32faa99f",
+    "sql\\08_validation\\validate_monthly_specialty_revenue.sql": "970c4a24a25a856b8755fac06912b68b4e568a797e44e036ec56b8ba914464f6",
+    "sql\\08_validation\\validate_readmission_rates.sql": "9edf12d923c772d7c92855505cd1c5a05b81f49fe107714698c1fc31a31a1dec",
+    "sql\\08_validation\\validate_specialty_activity.sql": "ef881bd9f5ed7f9646c3aa7020812fde01cc8385a5cee6c287293bb53b48f66e",
+    "scripts\\load_scaled.ps1": "8dbf40f4e158f50721ca8d84f702d015ddb665fbb3dec03cd8b1bfea5dc8f4f2",
+    "scripts\\run_measurements.ps1": "ff3a9858fa9d385e406ee15e08ac230e6ebc3d0c7f0ad946cdd452f0f2387fe5",
+    "scripts\\validate_scaled.py": "df11d2ce9ce79e7ae226bcba5a1894c841b758ad4b3c83f8ce8cba31785da5d9",
+    "results\\baseline\\benchmark_summary_20261202T160730746Z.json": "8aa96d0e863c51b3c7f149acec9e88a4f488073d02c9d5a4b7d654df685f91a4",
+    "results\\baseline\\environment_validation.json": "59fd3a66103797f6cd6ad9bf12b39c3de6b8790d20ae72bbeba6a786829a86db",
+    "results\\baseline\\postflight_validation.json": "4fa5d5c9566a47a240035cdf1d7a60dd2f02e212872aa00596a99a39a436686e",
+    "results\\baseline\\source_database_verification.json": "bd9a5df2df156ce9ca3c289401e1f308e696f8974b9cba88b9908b94ff74ddd7",
+    "results\\baseline\\safety_checks_20261202T160730746Z\\safety_validation.json": "fafb7519612fed763a0f9efad4c1ed01fd78af0a4080e0648b287d0eea7af203",
+    "results\\baseline\\default_scale\\20261202T153330760Z\\error_resolution.json": "eb3562446cffbcc88dc49a9ec52840aa786620b440ed74ac594600a330326553",
+    "results\\baseline\\default_scale\\20261202T153330760Z\\failure.json": "8bc8165d7ae1bc1f3300a672549cf1caf7595f212a3616641ed4853a016c1a70",
+    "results\\baseline\\default_scale\\20261202T153330760Z\\input_hashes_before.json": "daf2249fa3121e13271e55a447b63156c8b62234b9e01435475ef2f25a7a8690",
+    "results\\baseline\\default_scale\\20261202T153330760Z\\preflight.json": "a290370307060770f06a079152570a76f5ce3838386cdf85b1562832e2956f0d",
+    "results\\baseline\\default_scale\\20261202T153523072Z\\database_validation.json": "a819ba36edacd236455b6badf1546e64d9086e1576d5add167e4e20adf909add",
+    "results\\baseline\\default_scale\\20261202T153523072Z\\existing_validation.json": "405ef091582808b74980508c6f629bff5aa5e8779628ba5b230f03fc318bd713",
+    "results\\baseline\\default_scale\\20261202T153523072Z\\input_hashes_after.json": "daf2249fa3121e13271e55a447b63156c8b62234b9e01435475ef2f25a7a8690",
+    "results\\baseline\\default_scale\\20261202T153523072Z\\input_hashes_before.json": "daf2249fa3121e13271e55a447b63156c8b62234b9e01435475ef2f25a7a8690",
+    "results\\baseline\\default_scale\\20261202T153523072Z\\preflight.json": "df97dafcc091870a7198dc57f60bf5ed97804c674a5ef5e5e9710542813738eb",
+    "results\\baseline\\default_scale\\20261202T153523072Z\\preload_counts.json": "70fa7cac1df38695ec87c054b7f8ab08198410d20237bf9256c2774f07f87a45",
+    "results\\baseline\\default_scale\\20261202T153523072Z\\summary.json": "70ebc3721522c67d4a8a9c8037c784a26aa0e0847e053678769a2cad427e4693",
+    "results\\baseline\\default_scale\\measurements\\prepared_20261202T155444651Z\\measurements.json": "8c2fa43a4602f4d70b6970f134291bc52aac005b261a9e1948805aa4f9ef57fb",
+    "results\\baseline\\default_scale\\measurements\\prepared_20261202T160725006Z\\measurements.json": "206a2b23e952bfbcc60ec7162764c17d5e7a776d226d14105777a01b609b4f96",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\measurements.json": "82417fb3495d2b96145b0743bd4216771cc28ad391d53f51f515be38ed583cdc",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\cold.json": "c333936931a5318ea34b861112e6a13e0c2713bbf81fbc47511bf4cf8dde0751",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\explain_analyze_buffers.json": "96ec6348c949883911122ed871c64eb5d6a5e17d666bee2e9cc3c6b20e2af6b6",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\plan.json": "4e58449f9103565518a2d9f0209a46392a11031be51ab7ee21be51dd441ccb79",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\prime.json": "98e624a408de5594ecbfa6c39645058ac2eb37338fca7f62fa6d0ea51e292234",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\warm_1.json": "4834bebd62a98c3c8f0d6c06f39d519602f86570717992bbf1cb1ce3d45de0fe",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\warm_2.json": "1b463c64651fc05da887c36ff5648ace2cf9601d9406f2c2aaecae68ce84cc7d",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\warm_3.json": "f67436b524be2361c01d2740e00ebb580c1fcce40f1116cfc55221ba344ff849",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\warm_4.json": "e04b69b050047bc72b9ca8e0e4d02bd599dbe1e42cbeda35cc612b0d5565e353",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\warm_5.json": "9b99b0c2c232d0fa0cef77b0139dd624d629eb8a88497b88bfb4f0531f083ef2",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\cold.json": "7a9ba7b307dfa9070c1be57b416ef9fb0b7fb58a86f9a15a185bcf42cf6b6549",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\explain_analyze_buffers.json": "527afc0c6bdd5ad0c573cd2a5fd3802526c6d8a550d4f409fba727c4d94fc941",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\plan.json": "4c8f815c6a43973ff341ab0f9d8bc73c3866dab6cf7f9fb9ac4ab0dcd0ce5971",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\prime.json": "5f97fcc5f94e1441f15fb44a5dd14c3bad7edd29fb391bb8119e59f70fce256c",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\warm_1.json": "37d60010d772d9d1955377369cf415b6291b04ddbc3d1dbf58581a722a82c3d2",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\warm_2.json": "6626a62c0a7775a83ef4098c31174fce3a6585ab5cee2075f0e656009bcaece5",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\warm_3.json": "07ffccacfe1d68fae966a51fa40d273ff0371c854a8b835d3a0f53abac78cabe",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\warm_4.json": "3f1f54feda586aef85e6541f74182710b8a78da1c52101e7c3dd6e30280ecdca",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\warm_5.json": "b04022efd3c089fa20929edd613fa9557fbf69fe26564db50dc004865723e4cf",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\cold.json": "40c8ca1de17852f8e4c85cb4258ab3c14ca7fe7d5296beb09823aeefb8d7b4ac",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\explain_analyze_buffers.json": "974dc96abe133caaa6c0fd3addf385e0e4392ef10229e12b45303bac43a6f96c",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\plan.json": "8812b8d192fd93016075650add3f680ee4fd52a394fde64b77b75f3dc3f53999",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\prime.json": "b61375d93bc2aead8da0d3a43ebdb1f1ce9031e612787d3c271028a6a5acb8cc",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\warm_1.json": "67ceead533034556a55322a781f51262a79fa152a7657fa9ba6775ca8bdd3d15",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\warm_2.json": "71bd6e6124521568464f34c6fc95ab4c742fdbc14ad186745bdaa6b833be2392",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\warm_3.json": "1df801b7b8f9632813794e350e89cbc62a1a9c82b90ad701a769089a409fbc6d",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\warm_4.json": "42b1a7e4693e0bbd835080e9435086f872662f76f825cedcd575da71c15c4716",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\warm_5.json": "1931d54f9c016d54a6bbb1632134a1161c0666bb0c37200748774979715cfffc",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\cold.json": "3b30e08da4314f19cff32cd56119ab4c1f3ecc63d9befcade1d581b8484c3af2",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\explain_analyze_buffers.json": "711e033551697da047ba7a729c26625b154d342c87461126d363ae82b760352d",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\plan.json": "462a0085df5d8db7c914167610a0a1bc0aec9cc768b90ed7565b32cfec462251",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\prime.json": "e95ccb64695e33068a37badf567daebbaefb0bd4f58f46e100e4797f1629a148",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\warm_1.json": "6fe141b80f038d18b2736fdadc9de31dccff357a2a6e0bf904e1e141bfa4cc5f",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\warm_2.json": "e8cda711d99d709f417f04d5b7ecc783da4d1347de0bd43b42c5f2e22316aa5a",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\warm_3.json": "75f62b671b2d3e8b16a4a0c693194a423367f8ca2ca8a16fff06153cb7828fd4",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\warm_4.json": "c135c0e9e3995dc70014466789474fcdc97ed91e6388a0872817faa2bc830aae",
+    "results\\baseline\\default_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\warm_5.json": "62c0a56f64977a09faefe9cee9ca7524bd3f4afb153b080795621eb448653fe3",
+    "results\\baseline\\3x_scale\\20261202T153618049Z\\database_validation.json": "6736812621a93300b087621d93e240aac1cf35aa963be8909c2d822f410be951",
+    "results\\baseline\\3x_scale\\20261202T153618049Z\\input_hashes_after.json": "6ddee8af21cd5f3647f40f34227a00fcd38e7931479271038bb6a4f515c96e34",
+    "results\\baseline\\3x_scale\\20261202T153618049Z\\input_hashes_before.json": "6ddee8af21cd5f3647f40f34227a00fcd38e7931479271038bb6a4f515c96e34",
+    "results\\baseline\\3x_scale\\20261202T153618049Z\\preflight.json": "071c8b158ce400242c6ab5235083d38268a197f584dbad4ebf76f48166f6d0a7",
+    "results\\baseline\\3x_scale\\20261202T153618049Z\\summary.json": "bf6bbd82dfd6618cc6ebacd98067ed10ff9b912c52c1d6e07c6b074d9a52aef2",
+    "results\\baseline\\3x_scale\\measurements\\prepared_20261202T155444651Z\\measurements.json": "5eb131354db98b3e7da9f42250d1a6f2ad38219a454eba3b0c2f92bc21774153",
+    "results\\baseline\\3x_scale\\measurements\\prepared_20261202T160725006Z\\measurements.json": "abf41e0e06a7274da409428eb0718a2724cee0f579a4fcd548254a81de717f0d",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\measurements.json": "6ba2d2774d071daa54c412038da221ba8c4996f558a4839aa690a719a8092d2a",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\cold.json": "ad101d3986ec548a305db58d0f2fd4c9984a919fd56c9d0c408964ac9200fa0d",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\explain_analyze_buffers.json": "8f16839304ed688cb2ef3f50367ea07b9e929c8eb39b5c5da8064ba15c86e59f",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\plan.json": "685f62fcef4e870a550d4437402a2c37a8d2adc255e37012d4d7010154f78982",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\prime.json": "5f9f2a3ac2f23a18252db1f7a46a9e44dcabeb97ac20d23b0db0e7108cc5c865",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\warm_1.json": "69494b463fc190e41081c60bab0c723add35939c1761c8738aec87a642b023a1",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\warm_2.json": "d75884ec7a726709c81382047fc6bd2624fb480cf3c44d7028c9b09f8f0ec224",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\warm_3.json": "03637cdc2f7b26b87484f38c2a8800661101b71c1b341b2d02dfdb80bfa42cba",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\warm_4.json": "d2a084a6ed1f33db5402add478580bceb23d758141b369c3f842a02e1d063e85",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\diagnosis_procedure_combinations\\warm_5.json": "e3056803f7632467892da5810964b36464bcb5c7aa2de05449387b09dd5c252a",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\cold.json": "8d91698df4a9ec72564be83edbd8d64c7c43d74608b0b0005698a52042c45167",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\explain_analyze_buffers.json": "eba06fa9a920996da21fe1fb30d8708c8a5bbcf5d7320809063a0bf912a9d686",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\plan.json": "3c0d6fc494ac0edcc25cb8769a86b4d7e73f37e523e2c58ab52c72d559dee261",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\prime.json": "7bb82bffce0e206ef8b37c04c84189ed90f346c7ef7b6fda7a58acf15e080ef2",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\warm_1.json": "d865096caf00c0f7ebfc545b738af28dd57a6632d2c254abbda05f3bb8c2aaf1",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\warm_2.json": "e25ba08d69eef22e84fb65ef385770a473ddacb7f001d64d2a488eb4f89f50c6",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\warm_3.json": "d91b279c920aa3b165a5bda0948332329a98a1de845b279ce72aa56c1f05bee0",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\warm_4.json": "faea56c00a5b235642e4aa9f2699e4ac04e806e0a74ac388a3d598fbc4c5f943",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\monthly_specialty_revenue\\warm_5.json": "310be44572670f000fcbc12fe7f175b8d50dc726fd59a2f926103252f252d1c4",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\cold.json": "2c452e9814789a8b3484a3c0f3c074edc075a20ffbb3b380c1df45e2c64721f5",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\explain_analyze_buffers.json": "d3832a4f9cecd486d343c5438b060a95b6c4f415022cec1f45fcf686810200d7",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\plan.json": "7ba59d7f79bfd37940ff6f001a26cfa3c640feb3633d37e884adba42e455f7d1",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\prime.json": "69c4d61628ff1b348250ba8b32346030e5c5b9fd52fe59697f7a0e3d706dfdc4",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\warm_1.json": "10cc4f92efafb5c792290ce1ef9194456ea94eeea5bbb8ffa00af487b8c9522c",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\warm_2.json": "274f56dfd6c1ce6f2b14e961e6db2cdf60417def24ff5d475925f60ac521c5b3",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\warm_3.json": "cdaa5d0c1a3d80037887e41c4d3a916f0a0269b702b2db2830876e71672e41a6",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\warm_4.json": "02c9603abc7801306eba9406d78e686bd9daeec8bed02e565926121b705ebac9",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\readmission_rates\\warm_5.json": "0c3b5023841f9d8bdf7632e152a8b9bb07f75c6e2535bdb2b7806cfd43050780",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\cold.json": "e3c226c45474f1ca9986e08c5656d9b3a4663466be9018d2fcd34d933eec79e6",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\explain_analyze_buffers.json": "bc0da5e498015aca06a61b6f6a8870718ef4810aae8b8c1a67fff2e52982929b",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\plan.json": "b844c06871e67f3ccb094559dd4fda60b6efe35a2c27f34fdb70697425911ad6",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\prime.json": "aef606290067519ce2db5a1de9a965311ca01cf39f97a2adb5ba73db90be1ff8",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\warm_1.json": "5cdfe18530c89d5f1c7556fd1695a229ca0b00e808625a4432d816dc21df180c",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\warm_2.json": "9062d8d7b34f37e792cb50edf65c72b68af6a90aae8d87463c7ceac99c696629",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\warm_3.json": "583313a4adbb6dfbb9307161638ec7d8ab187ee5922505ec1fe5c2358140d195",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\warm_4.json": "a7146327de655832f9c7093ce4e9dfd1cbee1c56643995412ed2b770805b01ee",
+    "results\\baseline\\3x_scale\\measurements\\run_20261202T160730746Z\\specialty_activity\\warm_5.json": "615f0d1a79bbdc181e515150a5166f59ae05e3e349a113ae775451e4a52bc788",
+    "data\\source\\billing.csv": "78641427f064b73076ba5544a72d700ac358fe769464561c113db10f7067b833",
+    "data\\source\\departments.csv": "e93f6ec3e414e1e4fa8648d504a0b3c38b0e9be7a4a3575cb23fa836939bc7d8",
+    "data\\source\\diagnoses.csv": "b426175deda1acf066d6ad46284b56145629fa1bdfe329b538d78b0e0112930b",
+    "data\\source\\encounters.csv": "b77ced09cef3522ca5c03a188dc8c3d5d70f8efe63487149c4f3d3270b092312",
+    "data\\source\\patients.csv": "13cd195c5ca7ecee5a29c60d878349ffbaf0a3e6acee4705af613d119015ad5a",
+    "data\\source\\procedures.csv": "e075a0ea8b48d52217a3d06cb7f3df7041324446323ce23e7931e361b2abd47f",
+    "data\\source\\providers.csv": "4b9fe7cf65b34fd84703d029312dea6469c195e81397784aa8af04afd4264ec3",
+    "data\\source\\specialties.csv": "61ff4b7ba94d69f55b2ae699b633228436a80e2704496401df08093c84ba8342",
+    "data\\billing.csv": "78641427f064b73076ba5544a72d700ac358fe769464561c113db10f7067b833",
+    "data\\departments.csv": "e93f6ec3e414e1e4fa8648d504a0b3c38b0e9be7a4a3575cb23fa836939bc7d8",
+    "data\\diagnoses.csv": "b426175deda1acf066d6ad46284b56145629fa1bdfe329b538d78b0e0112930b",
+    "data\\encounters.csv": "b77ced09cef3522ca5c03a188dc8c3d5d70f8efe63487149c4f3d3270b092312",
+    "data\\patients.csv": "13cd195c5ca7ecee5a29c60d878349ffbaf0a3e6acee4705af613d119015ad5a",
+    "data\\procedures.csv": "e075a0ea8b48d52217a3d06cb7f3df7041324446323ce23e7931e361b2abd47f",
+    "data\\providers.csv": "4b9fe7cf65b34fd84703d029312dea6469c195e81397784aa8af04afd4264ec3",
+    "data\\specialties.csv": "61ff4b7ba94d69f55b2ae699b633228436a80e2704496401df08093c84ba8342"
+  },
+  "history_search": {
+    "database_scope": "Original healthtech database: only eight clinical base tables, no additional user relations or clinical user triggers observed.",
+    "filesystem_scope": "Inspected repository file inventory, data/source, data/staging, logs, tests and submission; no historical provider snapshot/audit files found. Current providers.csv is one extract. Scaled copies are not historical snapshots.",
+    "git_scope": "git log --all --name-only --format= -- '*history*' '*audit*' '*snapshot*' '*providers*' returned no paths.",
+    "limitation": "External systems, backups, HR records and deleted/untracked artifacts outside inspected locations were not available; absence here does not prove no external history exists.",
+    "official_brief": "Standalone DE04 brief not located during preceding inspection; README roadmap and documented business requirements used."
+  },
+  "startup": {
+    "initial_container_state": "Exited (255)",
+    "action": "Started existing healthtech_de04 container; readiness checked; no recreation or resource/configuration changes."
+  },
+  "initial_run": {
+    "status": "success",
+    "check_sections": 24,
+    "elapsed_seconds": 67.004,
+    "reason_for_followup": "Added temporal/coverage overlap, duplicate billing amounts, readmission context and comparison-only patient duplicate sensitivity before final evidence run."
+  },
+  "validation_status": "passed",
+  "validated_at_utc": "2026-12-02T19:50:02.510731+00:00",
+  "final_run_sha256": "ee3b0666df20fc79159cbe90c5cb57d93a533d5ef55d15134f5ae29dc593f594",
+  "assertions": [
+    {
+      "check": "success_exit_no_errors",
+      "passed": true
+    },
+    {
+      "check": "29_unique_sections",
+      "passed": true
+    },
+    {
+      "check": "original_database_read_only_snapshot",
+      "passed": true
+    },
+    {
+      "check": "source_counts",
+      "passed": true
+    },
+    {
+      "check": "snapshot_content_digests",
+      "passed": true
+    },
+    {
+      "check": "all_50_columns_profiled",
+      "passed": true
+    },
+    {
+      "check": "missing_categories_disjoint",
+      "passed": true
+    },
+    {
+      "check": "relationship_categories_reconcile",
+      "passed": true
+    },
+    {
+      "check": "duplicate_group_arithmetic",
+      "passed": true
+    },
+    {
+      "check": "category_frequencies_reconcile",
+      "passed": true
+    },
+    {
+      "check": "eligibility_reproduces_prior_validation",
+      "passed": true
+    },
+    {
+      "check": "coverage_and_months_reconcile",
+      "passed": true
+    },
+    {
+      "check": "billing_status_matrix_reconciles",
+      "passed": true
+    },
+    {
+      "check": "billing_attribution_reproduces_prior_evidence",
+      "passed": true
+    },
+    {
+      "check": "issue_overlap_reconciles",
+      "passed": true
+    },
+    {
+      "check": "combination_occurrences_reproduce_prior_validation",
+      "passed": true
+    },
+    {
+      "check": "specialty_disagreements_reproduce_prior_evidence",
+      "passed": true
+    },
+    {
+      "check": "child_date_flag_overlap",
+      "passed": true
+    },
+    {
+      "check": "history_facts_reconcile",
+      "passed": true
+    },
+    {
+      "check": "protected_files_unchanged",
+      "passed": true
+    },
+    {
+      "check": "executed_sql_matches_final_script",
+      "passed": true
+    },
+    {
+      "check": "independent_post_transaction_content_check",
+      "passed": true
+    }
+  ],
+  "independent_post_transaction_source": [
+    {
+      "table_name": "specialties",
+      "rows": 12,
+      "content_digest": "d30248750a6f1fd0975bfe1f7d8484a5"
+    },
+    {
+      "table_name": "departments",
+      "rows": 33,
+      "content_digest": "51d6fedd1e3ae3b9ad7b17dcbd891884"
+    },
+    {
+      "table_name": "providers",
+      "rows": 318,
+      "content_digest": "8a1470be0e1151da8426a0d9ef479135"
+    },
+    {
+      "table_name": "patients",
+      "rows": 40520,
+      "content_digest": "3c49d57e87204ace7baedc41cdf22328"
+    },
+    {
+      "table_name": "billing",
+      "rows": 136612,
+      "content_digest": "c7971bdabd956a6dcfe5db58c7cd149f"
+    },
+    {
+      "table_name": "diagnoses",
+      "rows": 255612,
+      "content_digest": "2ad5bf49499decab128e178f43468200"
+    },
+    {
+      "table_name": "encounters",
+      "rows": 138688,
+      "content_digest": "099e9561831b067d06fe648440c1adb9"
+    },
+    {
+      "table_name": "procedures",
+      "rows": 126377,
+      "content_digest": "8191804598ae2d0091b112851b74adba"
+    }
+  ],
+  "snapshot_caveat": "Within-transaction digests share a repeatable-read snapshot; the separate post-transaction query additionally confirmed committed-state digests. Other applications were not locked out."
+}

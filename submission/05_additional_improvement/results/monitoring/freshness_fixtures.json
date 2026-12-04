@@ -1,0 +1,17 @@
+{
+  "FRESH": {
+    "actual": "FRESH",
+    "source_age_hours": "1.00000000194444444444",
+    "fixture_only": true
+  },
+  "STALE": {
+    "actual": "STALE",
+    "source_age_hours": "48.0000000013888889",
+    "fixture_only": true
+  },
+  "NEVER_PUBLISHED": {
+    "actual": "NEVER_PUBLISHED",
+    "source_age_hours": "None",
+    "fixture_only": true
+  }
+}

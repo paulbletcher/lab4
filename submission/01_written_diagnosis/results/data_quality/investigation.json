@@ -1,0 +1,2455 @@
+{
+  "status": "success",
+  "started_at_utc": "2026-12-02T19:47:40.477415+00:00",
+  "completed_at_utc": "2026-12-02T19:48:46.882279+00:00",
+  "elapsed_seconds": 66.405,
+  "database": "healthtech",
+  "schema": "clinical",
+  "transaction": "REPEATABLE READ READ ONLY",
+  "client_deadline_seconds": 300,
+  "sql_path": "sql/03_data_quality/01_data_quality_investigation.sql",
+  "sql_sha256": "2ef00e03679ae3ed5cd828ef44c8aba2d2f34bfe03580f8e07a160f8ea8f8370",
+  "exit_code": 0,
+  "errors": "",
+  "checks": [
+    {
+      "check": "DQ00_environment",
+      "rows": [
+        {
+          "database": "healthtech",
+          "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+          "transaction_read_only": "on",
+          "isolation": "repeatable read",
+          "measured_at": "2026-12-02T19:47:40.951124+00:00",
+          "foreign_keys": 0,
+          "indexes": 8,
+          "user_relations": [
+            "clinical.billing",
+            "clinical.departments",
+            "clinical.diagnoses",
+            "clinical.encounters",
+            "clinical.patients",
+            "clinical.procedures",
+            "clinical.providers",
+            "clinical.specialties"
+          ],
+          "user_triggers": null,
+          "provider_columns": [
+            "active",
+            "department_id",
+            "full_name",
+            "hired_at",
+            "npi",
+            "provider_id",
+            "specialty_id"
+          ]
+        }
+      ]
+    },
+    {
+      "check": "DQ00_source_before",
+      "rows": [
+        {
+          "table_name": "specialties",
+          "rows": 12,
+          "content_digest": "d30248750a6f1fd0975bfe1f7d8484a5"
+        },
+        {
+          "table_name": "departments",
+          "rows": 33,
+          "content_digest": "51d6fedd1e3ae3b9ad7b17dcbd891884"
+        },
+        {
+          "table_name": "providers",
+          "rows": 318,
+          "content_digest": "8a1470be0e1151da8426a0d9ef479135"
+        },
+        {
+          "table_name": "patients",
+          "rows": 40520,
+          "content_digest": "3c49d57e87204ace7baedc41cdf22328"
+        },
+        {
+          "table_name": "billing",
+          "rows": 136612,
+          "content_digest": "c7971bdabd956a6dcfe5db58c7cd149f"
+        },
+        {
+          "table_name": "diagnoses",
+          "rows": 255612,
+          "content_digest": "2ad5bf49499decab128e178f43468200"
+        },
+        {
+          "table_name": "encounters",
+          "rows": 138688,
+          "content_digest": "099e9561831b067d06fe648440c1adb9"
+        },
+        {
+          "table_name": "procedures",
+          "rows": 126377,
+          "content_digest": "8191804598ae2d0091b112851b74adba"
+        }
+      ]
+    },
+    {
+      "check": "DQ01_remaining_relationships",
+      "rows": [
+        {
+          "relationship": "providers.specialty_id -> specialties.specialty_id",
+          "total": 318,
+          "null_refs": 0,
+          "orphan_refs": 0,
+          "valid_refs": 318
+        },
+        {
+          "relationship": "providers.department_id -> departments.department_id",
+          "total": 318,
+          "null_refs": 0,
+          "orphan_refs": 0,
+          "valid_refs": 318
+        },
+        {
+          "relationship": "procedures.provider_id -> providers.provider_id",
+          "total": 126377,
+          "null_refs": 0,
+          "orphan_refs": 0,
+          "valid_refs": 126377
+        },
+        {
+          "relationship": "encounters.department_id -> departments.department_id",
+          "total": 138688,
+          "null_refs": 57434,
+          "orphan_refs": 0,
+          "valid_refs": 81254
+        }
+      ]
+    },
+    {
+      "check": "DQ02_missing_values",
+      "rows": [
+        {
+          "table_name": "specialties",
+          "column_name": "specialty_name",
+          "total": 12,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "specialties",
+          "column_name": "specialty_id",
+          "total": 12,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "departments",
+          "column_name": "hospital_id",
+          "total": 33,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "departments",
+          "column_name": "hospital_name",
+          "total": 33,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "departments",
+          "column_name": "department_name",
+          "total": 33,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "departments",
+          "column_name": "department_id",
+          "total": 33,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "providers",
+          "column_name": "active",
+          "total": 318,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "providers",
+          "column_name": "provider_id",
+          "total": 318,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "providers",
+          "column_name": "hired_at",
+          "total": 318,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "providers",
+          "column_name": "npi",
+          "total": 318,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "providers",
+          "column_name": "department_id",
+          "total": 318,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "providers",
+          "column_name": "specialty_id",
+          "total": 318,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "providers",
+          "column_name": "full_name",
+          "total": 318,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "patients",
+          "column_name": "registered_at",
+          "total": 40520,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "patients",
+          "column_name": "region",
+          "total": 40520,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "patients",
+          "column_name": "city",
+          "total": 40520,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "patients",
+          "column_name": "patient_id",
+          "total": 40520,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "patients",
+          "column_name": "sex",
+          "total": 40520,
+          "nulls": 3372,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "patients",
+          "column_name": "first_name",
+          "total": 40520,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "patients",
+          "column_name": "date_of_birth",
+          "total": 40520,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "patients",
+          "column_name": "last_name",
+          "total": 40520,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 277
+        },
+        {
+          "table_name": "procedures",
+          "column_name": "procedure_id",
+          "total": 126377,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "procedures",
+          "column_name": "cpt_code",
+          "total": 126377,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "procedures",
+          "column_name": "encounter_id",
+          "total": 126377,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "procedures",
+          "column_name": "provider_id",
+          "total": 126377,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "procedures",
+          "column_name": "performed_at",
+          "total": 126377,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "procedures",
+          "column_name": "cpt_description",
+          "total": 126377,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "billing",
+          "column_name": "payment_status",
+          "total": 136612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "diagnoses",
+          "column_name": "diagnosis_id",
+          "total": 255612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "diagnoses",
+          "column_name": "icd10_description",
+          "total": 255612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "diagnoses",
+          "column_name": "encounter_id",
+          "total": 255612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "diagnoses",
+          "column_name": "is_primary",
+          "total": 255612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "diagnoses",
+          "column_name": "diagnosed_at",
+          "total": 255612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "diagnoses",
+          "column_name": "icd10_code",
+          "total": 255612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "encounters",
+          "column_name": "provider_id",
+          "total": 138688,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "encounters",
+          "column_name": "discharge_disposition",
+          "total": 138688,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "encounters",
+          "column_name": "patient_id",
+          "total": 138688,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "encounters",
+          "column_name": "discharge_date",
+          "total": 138688,
+          "nulls": 565,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "encounters",
+          "column_name": "admission_date",
+          "total": 138688,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "encounters",
+          "column_name": "encounter_id",
+          "total": 138688,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "encounters",
+          "column_name": "admission_source",
+          "total": 138688,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "encounters",
+          "column_name": "specialty_id",
+          "total": 138688,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "encounters",
+          "column_name": "department_id",
+          "total": 138688,
+          "nulls": 57434,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "encounters",
+          "column_name": "visit_type",
+          "total": 138688,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "billing",
+          "column_name": "paid_amount",
+          "total": 136612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "billing",
+          "column_name": "payer_type",
+          "total": 136612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "billing",
+          "column_name": "encounter_id",
+          "total": 136612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "billing",
+          "column_name": "billed_at",
+          "total": 136612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "billing",
+          "column_name": "billing_id",
+          "total": 136612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        },
+        {
+          "table_name": "billing",
+          "column_name": "charge_amount",
+          "total": 136612,
+          "nulls": 0,
+          "empty_strings": 0,
+          "whitespace_only": 0,
+          "padded_nonblank": 0
+        }
+      ]
+    },
+    {
+      "check": "DQ03_duplicate_candidates",
+      "rows": [
+        {
+          "candidate_rule": "providers_npi",
+          "total": 318,
+          "incomplete_key_rows": 0,
+          "candidate_groups": 0,
+          "rows_in_candidate_groups": 0,
+          "excess_rows": 0
+        },
+        {
+          "candidate_rule": "patients_core_demographics",
+          "total": 40520,
+          "incomplete_key_rows": 3372,
+          "candidate_groups": 115,
+          "rows_in_candidate_groups": 230,
+          "excess_rows": 115
+        },
+        {
+          "candidate_rule": "patients_demographics_location",
+          "total": 40520,
+          "incomplete_key_rows": 3372,
+          "candidate_groups": 111,
+          "rows_in_candidate_groups": 222,
+          "excess_rows": 111
+        },
+        {
+          "candidate_rule": "encounters_business_key",
+          "total": 138688,
+          "incomplete_key_rows": 565,
+          "candidate_groups": 261,
+          "rows_in_candidate_groups": 522,
+          "excess_rows": 261
+        },
+        {
+          "candidate_rule": "diagnoses_business_key",
+          "total": 255612,
+          "incomplete_key_rows": 0,
+          "candidate_groups": 2100,
+          "rows_in_candidate_groups": 4200,
+          "excess_rows": 2100
+        },
+        {
+          "candidate_rule": "procedures_business_key",
+          "total": 126377,
+          "incomplete_key_rows": 0,
+          "candidate_groups": 0,
+          "rows_in_candidate_groups": 0,
+          "excess_rows": 0
+        },
+        {
+          "candidate_rule": "billing_business_key",
+          "total": 136612,
+          "incomplete_key_rows": 0,
+          "candidate_groups": 420,
+          "rows_in_candidate_groups": 840,
+          "excess_rows": 420
+        }
+      ]
+    },
+    {
+      "check": "DQ04_categories",
+      "rows": [
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "Nephrology",
+          "comparison_value": "nephrology",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "Orthopaedics",
+          "comparison_value": "orthopaedics",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "Cardiology",
+          "comparison_value": "cardiology",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "General Surgery",
+          "comparison_value": "general surgery",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "General Medicine",
+          "comparison_value": "general medicine",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "Psychiatry",
+          "comparison_value": "psychiatry",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "Paediatrics",
+          "comparison_value": "paediatrics",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "Oncology",
+          "comparison_value": "oncology",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "Emergency Medicine",
+          "comparison_value": "emergency medicine",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "Neurology",
+          "comparison_value": "neurology",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "Pulmonology",
+          "comparison_value": "pulmonology",
+          "records": 1
+        },
+        {
+          "field": "specialties.specialty_name",
+          "raw_value": "Obstetrics and Gynaecology",
+          "comparison_value": "obstetrics and gynaecology",
+          "records": 1
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "Nephrology",
+          "comparison_value": "nephrology",
+          "records": 3
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "Orthopaedics",
+          "comparison_value": "orthopaedics",
+          "records": 3
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "Cardiology",
+          "comparison_value": "cardiology",
+          "records": 3
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "General Surgery",
+          "comparison_value": "general surgery",
+          "records": 3
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "General Medicine",
+          "comparison_value": "general medicine",
+          "records": 3
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "Psychiatry",
+          "comparison_value": "psychiatry",
+          "records": 2
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "Paediatrics",
+          "comparison_value": "paediatrics",
+          "records": 3
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "Oncology",
+          "comparison_value": "oncology",
+          "records": 2
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "Emergency Medicine",
+          "comparison_value": "emergency medicine",
+          "records": 3
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "Neurology",
+          "comparison_value": "neurology",
+          "records": 2
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "Pulmonology",
+          "comparison_value": "pulmonology",
+          "records": 3
+        },
+        {
+          "field": "departments.department_name",
+          "raw_value": "Obstetrics and Gynaecology",
+          "comparison_value": "obstetrics and gynaecology",
+          "records": 3
+        },
+        {
+          "field": "providers.active",
+          "raw_value": "false",
+          "comparison_value": "false",
+          "records": 12
+        },
+        {
+          "field": "providers.active",
+          "raw_value": "true",
+          "comparison_value": "true",
+          "records": 306
+        },
+        {
+          "field": "patients.sex",
+          "raw_value": null,
+          "comparison_value": null,
+          "records": 3372
+        },
+        {
+          "field": "patients.sex",
+          "raw_value": "2",
+          "comparison_value": "2",
+          "records": 3337
+        },
+        {
+          "field": "patients.sex",
+          "raw_value": "U",
+          "comparison_value": "u",
+          "records": 3403
+        },
+        {
+          "field": "patients.sex",
+          "raw_value": "m",
+          "comparison_value": "m",
+          "records": 3467
+        },
+        {
+          "field": "patients.sex",
+          "raw_value": "Male",
+          "comparison_value": "male",
+          "records": 3354
+        },
+        {
+          "field": "patients.sex",
+          "raw_value": "1",
+          "comparison_value": "1",
+          "records": 3375
+        },
+        {
+          "field": "patients.sex",
+          "raw_value": "M",
+          "comparison_value": "m",
+          "records": 6557
+        },
+        {
+          "field": "patients.sex",
+          "raw_value": "Female",
+          "comparison_value": "female",
+          "records": 3431
+        },
+        {
+          "field": "patients.sex",
+          "raw_value": "F",
+          "comparison_value": "f",
+          "records": 6713
+        },
+        {
+          "field": "patients.sex",
+          "raw_value": "f",
+          "comparison_value": "f",
+          "records": 3511
+        },
+        {
+          "field": "patients.region",
+          "raw_value": "Upper East",
+          "comparison_value": "upper east",
+          "records": 4038
+        },
+        {
+          "field": "patients.region",
+          "raw_value": "Greater Accra",
+          "comparison_value": "greater accra",
+          "records": 4030
+        },
+        {
+          "field": "patients.region",
+          "raw_value": "Upper West",
+          "comparison_value": "upper west",
+          "records": 3946
+        },
+        {
+          "field": "patients.region",
+          "raw_value": "Central",
+          "comparison_value": "central",
+          "records": 3976
+        },
+        {
+          "field": "patients.region",
+          "raw_value": "Eastern",
+          "comparison_value": "eastern",
+          "records": 4097
+        },
+        {
+          "field": "patients.region",
+          "raw_value": "Volta",
+          "comparison_value": "volta",
+          "records": 4053
+        },
+        {
+          "field": "patients.region",
+          "raw_value": "Western",
+          "comparison_value": "western",
+          "records": 4034
+        },
+        {
+          "field": "patients.region",
+          "raw_value": "Northern",
+          "comparison_value": "northern",
+          "records": 4088
+        },
+        {
+          "field": "patients.region",
+          "raw_value": "Bono",
+          "comparison_value": "bono",
+          "records": 4142
+        },
+        {
+          "field": "patients.region",
+          "raw_value": "Ashanti",
+          "comparison_value": "ashanti",
+          "records": 4116
+        },
+        {
+          "field": "billing.payment_status",
+          "raw_value": "paid",
+          "comparison_value": "paid",
+          "records": 54113
+        },
+        {
+          "field": "billing.payment_status",
+          "raw_value": "partially_paid",
+          "comparison_value": "partially_paid",
+          "records": 27947
+        },
+        {
+          "field": "billing.payment_status",
+          "raw_value": "outstanding",
+          "comparison_value": "outstanding",
+          "records": 27444
+        },
+        {
+          "field": "billing.payment_status",
+          "raw_value": "written_off",
+          "comparison_value": "written_off",
+          "records": 27108
+        },
+        {
+          "field": "billing.payer_type",
+          "raw_value": "private_insurance",
+          "comparison_value": "private_insurance",
+          "records": 23410
+        },
+        {
+          "field": "encounters.discharge_disposition",
+          "raw_value": "planned_readmission",
+          "comparison_value": "planned_readmission",
+          "records": 4961
+        },
+        {
+          "field": "encounters.discharge_disposition",
+          "raw_value": "home_health",
+          "comparison_value": "home_health",
+          "records": 9516
+        },
+        {
+          "field": "encounters.discharge_disposition",
+          "raw_value": "against_advice",
+          "comparison_value": "against_advice",
+          "records": 5264
+        },
+        {
+          "field": "encounters.discharge_disposition",
+          "raw_value": "home",
+          "comparison_value": "home",
+          "records": 108051
+        },
+        {
+          "field": "encounters.discharge_disposition",
+          "raw_value": "expired",
+          "comparison_value": "expired",
+          "records": 2690
+        },
+        {
+          "field": "encounters.discharge_disposition",
+          "raw_value": "transferred",
+          "comparison_value": "transferred",
+          "records": 8206
+        },
+        {
+          "field": "billing.payer_type",
+          "raw_value": "NHIS",
+          "comparison_value": "nhis",
+          "records": 67940
+        },
+        {
+          "field": "billing.payer_type",
+          "raw_value": "self_pay",
+          "comparison_value": "self_pay",
+          "records": 22921
+        },
+        {
+          "field": "billing.payer_type",
+          "raw_value": "corporate",
+          "comparison_value": "corporate",
+          "records": 22341
+        },
+        {
+          "field": "encounters.admission_source",
+          "raw_value": "clinic",
+          "comparison_value": "clinic",
+          "records": 7523
+        },
+        {
+          "field": "encounters.admission_source",
+          "raw_value": "ambulance",
+          "comparison_value": "ambulance",
+          "records": 16131
+        },
+        {
+          "field": "encounters.admission_source",
+          "raw_value": "transfer",
+          "comparison_value": "transfer",
+          "records": 11189
+        },
+        {
+          "field": "encounters.admission_source",
+          "raw_value": "referral",
+          "comparison_value": "referral",
+          "records": 42952
+        },
+        {
+          "field": "encounters.admission_source",
+          "raw_value": "walk_in",
+          "comparison_value": "walk_in",
+          "records": 60893
+        },
+        {
+          "field": "encounters.visit_type",
+          "raw_value": "outpatient",
+          "comparison_value": "outpatient",
+          "records": 80676
+        },
+        {
+          "field": "encounters.visit_type",
+          "raw_value": "inpatient",
+          "comparison_value": "inpatient",
+          "records": 29470
+        },
+        {
+          "field": "encounters.visit_type",
+          "raw_value": "emergency",
+          "comparison_value": "emergency",
+          "records": 28542
+        }
+      ]
+    },
+    {
+      "check": "DQ04_code_variants",
+      "rows": [
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "27130",
+          "raw_variants": 1,
+          "records": 8383,
+          "raw_codes": [
+            "27130"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "31500",
+          "raw_variants": 1,
+          "records": 8289,
+          "raw_codes": [
+            "31500"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "36415",
+          "raw_variants": 1,
+          "records": 8454,
+          "raw_codes": [
+            "36415"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "44970",
+          "raw_variants": 1,
+          "records": 8278,
+          "raw_codes": [
+            "44970"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "50590",
+          "raw_variants": 1,
+          "records": 8355,
+          "raw_codes": [
+            "50590"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "59400",
+          "raw_variants": 1,
+          "records": 8434,
+          "raw_codes": [
+            "59400"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "71046",
+          "raw_variants": 1,
+          "records": 8345,
+          "raw_codes": [
+            "71046"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "80053",
+          "raw_variants": 1,
+          "records": 8245,
+          "raw_codes": [
+            "80053"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "85025",
+          "raw_variants": 1,
+          "records": 8374,
+          "raw_codes": [
+            "85025"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "90471",
+          "raw_variants": 1,
+          "records": 8342,
+          "raw_codes": [
+            "90471"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "90837",
+          "raw_variants": 1,
+          "records": 8531,
+          "raw_codes": [
+            "90837"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "93000",
+          "raw_variants": 1,
+          "records": 8275,
+          "raw_codes": [
+            "93000"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "96413",
+          "raw_variants": 1,
+          "records": 9222,
+          "raw_codes": [
+            "96413"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "99213",
+          "raw_variants": 1,
+          "records": 8506,
+          "raw_codes": [
+            "99213"
+          ]
+        },
+        {
+          "field": "procedures.cpt_code",
+          "comparison_code": "99285",
+          "raw_variants": 1,
+          "records": 8344,
+          "raw_codes": [
+            "99285"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "A09",
+          "raw_variants": 1,
+          "records": 12729,
+          "raw_codes": [
+            "A09"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "B509",
+          "raw_variants": 2,
+          "records": 12776,
+          "raw_codes": [
+            "B50.9",
+            "B509"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "C50911",
+          "raw_variants": 2,
+          "records": 13498,
+          "raw_codes": [
+            "C50.911",
+            "C50911"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "D571",
+          "raw_variants": 2,
+          "records": 12709,
+          "raw_codes": [
+            "D57.1",
+            "D571"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "E119",
+          "raw_variants": 2,
+          "records": 12741,
+          "raw_codes": [
+            "E11.9",
+            "E119"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "E785",
+          "raw_variants": 2,
+          "records": 12725,
+          "raw_codes": [
+            "E78.5",
+            "E785"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "F329",
+          "raw_variants": 2,
+          "records": 12766,
+          "raw_codes": [
+            "F32.9",
+            "F329"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "I10",
+          "raw_variants": 1,
+          "records": 12814,
+          "raw_codes": [
+            "I10"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "I509",
+          "raw_variants": 2,
+          "records": 12844,
+          "raw_codes": [
+            "I50.9",
+            "I509"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "I639",
+          "raw_variants": 2,
+          "records": 12748,
+          "raw_codes": [
+            "I63.9",
+            "I639"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "J189",
+          "raw_variants": 2,
+          "records": 12757,
+          "raw_codes": [
+            "J18.9",
+            "J189"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "J449",
+          "raw_variants": 2,
+          "records": 12709,
+          "raw_codes": [
+            "J44.9",
+            "J449"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "J45909",
+          "raw_variants": 2,
+          "records": 12693,
+          "raw_codes": [
+            "J45.909",
+            "J45909"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "K3580",
+          "raw_variants": 2,
+          "records": 12555,
+          "raw_codes": [
+            "K35.80",
+            "K3580"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "N183",
+          "raw_variants": 2,
+          "records": 12825,
+          "raw_codes": [
+            "N18.3",
+            "N183"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "N390",
+          "raw_variants": 2,
+          "records": 12767,
+          "raw_codes": [
+            "N39.0",
+            "N390"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "O80",
+          "raw_variants": 1,
+          "records": 12614,
+          "raw_codes": [
+            "O80"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "R079",
+          "raw_variants": 2,
+          "records": 12860,
+          "raw_codes": [
+            "R07.9",
+            "R079"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "S72001A",
+          "raw_variants": 2,
+          "records": 12776,
+          "raw_codes": [
+            "S72.001A",
+            "S72001A"
+          ]
+        },
+        {
+          "field": "diagnoses.icd10_code",
+          "comparison_code": "Z3800",
+          "raw_variants": 2,
+          "records": 12706,
+          "raw_codes": [
+            "Z38.00",
+            "Z3800"
+          ]
+        }
+      ]
+    },
+    {
+      "check": "DQ05_date_boundaries",
+      "rows": [
+        {
+          "field": "providers.hired_at",
+          "total": 318,
+          "recorded": 318,
+          "earliest": "2013-09-25",
+          "latest": "2024-07-29"
+        },
+        {
+          "field": "patients.registered_at",
+          "total": 40520,
+          "recorded": 40520,
+          "earliest": "2017-10-28",
+          "latest": "2024-09-01"
+        },
+        {
+          "field": "procedures.performed_at",
+          "total": 126377,
+          "recorded": 126377,
+          "earliest": "2024-09-01",
+          "latest": "2026-09-21"
+        },
+        {
+          "field": "billing.billed_at",
+          "total": 136612,
+          "recorded": 136612,
+          "earliest": "2024-09-01",
+          "latest": "2026-08-31"
+        },
+        {
+          "field": "encounters.admission_date",
+          "total": 138688,
+          "recorded": 138688,
+          "earliest": "2024-09-01",
+          "latest": "2026-08-31"
+        },
+        {
+          "field": "encounters.discharge_date",
+          "total": 138688,
+          "recorded": 138123,
+          "earliest": "2024-08-31",
+          "latest": "2026-08-31"
+        },
+        {
+          "field": "diagnoses.diagnosed_at",
+          "total": 255612,
+          "recorded": 255612,
+          "earliest": "2024-09-01",
+          "latest": "2026-08-31"
+        }
+      ]
+    },
+    {
+      "check": "DQ05_date_integrity",
+      "rows": [
+        {
+          "rule": "registration_before_birth",
+          "total_joined": 40520,
+          "comparable": 40520,
+          "affected": 1645
+        },
+        {
+          "rule": "discharge_before_admission",
+          "total_joined": 138688,
+          "comparable": 138123,
+          "affected": 180
+        },
+        {
+          "rule": "procedure_before_provider_hire",
+          "total_joined": 126377,
+          "comparable": 126377,
+          "affected": 0
+        },
+        {
+          "rule": "encounter_before_provider_hire",
+          "total_joined": 138448,
+          "comparable": 138448,
+          "affected": 0
+        },
+        {
+          "rule": "encounter_before_registration",
+          "total_joined": 138593,
+          "comparable": 138593,
+          "affected": 0
+        },
+        {
+          "rule": "encounter_before_birth",
+          "total_joined": 138593,
+          "comparable": 138593,
+          "affected": 139
+        },
+        {
+          "rule": "procedure_after_discharge",
+          "total_joined": 126377,
+          "comparable": 125864,
+          "affected": 159
+        },
+        {
+          "rule": "diagnosis_after_discharge",
+          "total_joined": 255612,
+          "comparable": 254528,
+          "affected": 314
+        },
+        {
+          "rule": "billing_before_admission",
+          "total_joined": 136301,
+          "comparable": 136301,
+          "affected": 0
+        },
+        {
+          "rule": "diagnosis_before_admission",
+          "total_joined": 255612,
+          "comparable": 255612,
+          "affected": 0
+        },
+        {
+          "rule": "procedure_before_admission",
+          "total_joined": 126377,
+          "comparable": 126377,
+          "affected": 0
+        }
+      ]
+    },
+    {
+      "check": "DQ05_readmission_exclusions",
+      "rows": [
+        {
+          "first_exclusion_reason": "02_orphan_patient",
+          "records": 95
+        },
+        {
+          "first_exclusion_reason": "04_null_discharge",
+          "records": 565
+        },
+        {
+          "first_exclusion_reason": "05_reversed_dates",
+          "records": 180
+        },
+        {
+          "first_exclusion_reason": "06_insufficient_followup",
+          "records": 5599
+        },
+        {
+          "first_exclusion_reason": "07_eligible",
+          "records": 132249
+        }
+      ]
+    },
+    {
+      "check": "DQ06_billing_flags",
+      "rows": [
+        {
+          "total": 136612,
+          "null_charge": 0,
+          "negative_charge": 141,
+          "zero_charge": 0,
+          "null_payment": 0,
+          "negative_payment": 0,
+          "zero_payment": 23032,
+          "payment_exceeds_charge": 577,
+          "positive_partial_payments": 68423,
+          "paid_label_below_positive_charge": 36256,
+          "paid_label_null_payment": 0,
+          "financial_flag_union": 577,
+          "total_charges": 265274207.01,
+          "total_payments": 183612932.65,
+          "flagged_charges": 399936.44,
+          "flagged_payments": 1163692.23
+        }
+      ]
+    },
+    {
+      "check": "DQ06_status_amount_matrix",
+      "rows": [
+        {
+          "payment_status": "outstanding",
+          "amount_class": "equal_positive_amounts",
+          "records": 9004,
+          "charges": 17556794.46,
+          "payments": 17556794.46
+        },
+        {
+          "payment_status": "outstanding",
+          "amount_class": "negative_or_refund_candidate",
+          "records": 22,
+          "charges": -43713.82,
+          "payments": 34388.42
+        },
+        {
+          "payment_status": "outstanding",
+          "amount_class": "payment_above_charge",
+          "records": 14,
+          "charges": 17595.39,
+          "payments": 26321.34
+        },
+        {
+          "payment_status": "outstanding",
+          "amount_class": "positive_partial_payment",
+          "records": 13546,
+          "charges": 26579544.1,
+          "payments": 19165308.38
+        },
+        {
+          "payment_status": "outstanding",
+          "amount_class": "zero_payment_positive_charge",
+          "records": 4858,
+          "charges": 9508399.52,
+          "payments": 0.0
+        },
+        {
+          "payment_status": "paid",
+          "amount_class": "equal_positive_amounts",
+          "records": 17759,
+          "charges": 34726212.55,
+          "payments": 34726212.55
+        },
+        {
+          "payment_status": "paid",
+          "amount_class": "negative_or_refund_candidate",
+          "records": 61,
+          "charges": -93354.41,
+          "payments": 58160.16
+        },
+        {
+          "payment_status": "paid",
+          "amount_class": "payment_above_charge",
+          "records": 37,
+          "charges": 83850.79,
+          "payments": 119077.37
+        },
+        {
+          "payment_status": "paid",
+          "amount_class": "positive_partial_payment",
+          "records": 27209,
+          "charges": 52501394.36,
+          "payments": 37553312.1
+        },
+        {
+          "payment_status": "paid",
+          "amount_class": "zero_payment_positive_charge",
+          "records": 9047,
+          "charges": 17300355.96,
+          "payments": 0.0
+        },
+        {
+          "payment_status": "partially_paid",
+          "amount_class": "equal_positive_amounts",
+          "records": 8910,
+          "charges": 17121451.74,
+          "payments": 17121451.74
+        },
+        {
+          "payment_status": "partially_paid",
+          "amount_class": "negative_or_refund_candidate",
+          "records": 36,
+          "charges": -86242.99,
+          "payments": 54192.27
+        },
+        {
+          "payment_status": "partially_paid",
+          "amount_class": "payment_above_charge",
+          "records": 362,
+          "charges": 542321.2,
+          "payments": 737874.91
+        },
+        {
+          "payment_status": "partially_paid",
+          "amount_class": "positive_partial_payment",
+          "records": 14069,
+          "charges": 27315053.0,
+          "payments": 19484588.68
+        },
+        {
+          "payment_status": "partially_paid",
+          "amount_class": "zero_payment_positive_charge",
+          "records": 4570,
+          "charges": 8923368.4,
+          "payments": 0.0
+        },
+        {
+          "payment_status": "written_off",
+          "amount_class": "equal_positive_amounts",
+          "records": 8923,
+          "charges": 17492450.53,
+          "payments": 17492450.53
+        },
+        {
+          "payment_status": "written_off",
+          "amount_class": "negative_or_refund_candidate",
+          "records": 22,
+          "charges": -74670.08,
+          "payments": 63601.06
+        },
+        {
+          "payment_status": "written_off",
+          "amount_class": "payment_above_charge",
+          "records": 23,
+          "charges": 54150.36,
+          "payments": 70076.7
+        },
+        {
+          "payment_status": "written_off",
+          "amount_class": "positive_partial_payment",
+          "records": 13599,
+          "charges": 26992758.32,
+          "payments": 19349121.98
+        },
+        {
+          "payment_status": "written_off",
+          "amount_class": "zero_payment_positive_charge",
+          "records": 4541,
+          "charges": 8856487.63,
+          "payments": 0.0
+        }
+      ]
+    },
+    {
+      "check": "DQ06_amount_distribution",
+      "rows": [
+        {
+          "q1": 195.81,
+          "q3": 1815.145,
+          "p99": 16357.65099999995,
+          "exploratory_high_fence": 6673.15,
+          "above_p99": 1365,
+          "above_high_fence": 13679,
+          "high_fence_charges": 151457496.12
+        }
+      ]
+    },
+    {
+      "check": "DQ06_billing_attribution",
+      "rows": [
+        {
+          "attribution": "attributable",
+          "records": 136301,
+          "charges": 264638029.45,
+          "payments": 183612932.65
+        },
+        {
+          "attribution": "orphan_encounter",
+          "records": 311,
+          "charges": 636177.56,
+          "payments": 0.0
+        }
+      ]
+    },
+    {
+      "check": "DQ07_encounter_coverage",
+      "rows": [
+        {
+          "visit_type": "emergency",
+          "encounters": 28542,
+          "no_diagnoses": 257,
+          "no_procedures": 11142,
+          "no_billing": 257,
+          "diagnoses_but_no_true_primary": 0,
+          "multiple_primary": 312,
+          "encounters_with_null_primary_flags": 0,
+          "multiple_billing": 76,
+          "any_coverage_gap": 11142
+        },
+        {
+          "visit_type": "inpatient",
+          "encounters": 29470,
+          "no_diagnoses": 270,
+          "no_procedures": 10954,
+          "no_billing": 270,
+          "diagnoses_but_no_true_primary": 0,
+          "multiple_primary": 337,
+          "encounters_with_null_primary_flags": 0,
+          "multiple_billing": 100,
+          "any_coverage_gap": 10954
+        },
+        {
+          "visit_type": "outpatient",
+          "encounters": 80676,
+          "no_diagnoses": 2279,
+          "no_procedures": 32056,
+          "no_billing": 2279,
+          "diagnoses_but_no_true_primary": 0,
+          "multiple_primary": 866,
+          "encounters_with_null_primary_flags": 0,
+          "multiple_billing": 243,
+          "any_coverage_gap": 32056
+        }
+      ]
+    },
+    {
+      "check": "DQ07_provider_consistency",
+      "rows": [
+        {
+          "procedures_with_encounter": 126377,
+          "comparable": 126377,
+          "different_recorded_providers": 208,
+          "differences_with_both_providers_valid": 0,
+          "missing_provider_on_either_side": 0
+        }
+      ]
+    },
+    {
+      "check": "DQ07_parent_activity",
+      "rows": [
+        {
+          "rule": "departments_without_encounters",
+          "records": 0
+        },
+        {
+          "rule": "providers_without_procedures",
+          "records": 0
+        },
+        {
+          "rule": "providers_without_encounters",
+          "records": 0
+        },
+        {
+          "rule": "patients_without_encounters",
+          "records": 14
+        }
+      ]
+    },
+    {
+      "check": "DQ08_monthly_department_coverage",
+      "rows": [
+        {
+          "encounter_month": "2024-09-01",
+          "encounters": 5523,
+          "null_department": 5523,
+          "orphan_department": 0,
+          "valid_department": 0,
+          "dated_provider_department_facts": 0,
+          "comparable_current_department": 0,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2024-10-01",
+          "encounters": 5833,
+          "null_department": 5833,
+          "orphan_department": 0,
+          "valid_department": 0,
+          "dated_provider_department_facts": 0,
+          "comparable_current_department": 0,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2024-11-01",
+          "encounters": 5624,
+          "null_department": 5624,
+          "orphan_department": 0,
+          "valid_department": 0,
+          "dated_provider_department_facts": 0,
+          "comparable_current_department": 0,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2024-12-01",
+          "encounters": 5995,
+          "null_department": 5995,
+          "orphan_department": 0,
+          "valid_department": 0,
+          "dated_provider_department_facts": 0,
+          "comparable_current_department": 0,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2025-01-01",
+          "encounters": 5930,
+          "null_department": 5930,
+          "orphan_department": 0,
+          "valid_department": 0,
+          "dated_provider_department_facts": 0,
+          "comparable_current_department": 0,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2025-02-01",
+          "encounters": 5318,
+          "null_department": 5318,
+          "orphan_department": 0,
+          "valid_department": 0,
+          "dated_provider_department_facts": 0,
+          "comparable_current_department": 0,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2025-03-01",
+          "encounters": 5837,
+          "null_department": 5837,
+          "orphan_department": 0,
+          "valid_department": 0,
+          "dated_provider_department_facts": 0,
+          "comparable_current_department": 0,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2025-04-01",
+          "encounters": 5809,
+          "null_department": 5809,
+          "orphan_department": 0,
+          "valid_department": 0,
+          "dated_provider_department_facts": 0,
+          "comparable_current_department": 0,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2025-05-01",
+          "encounters": 5847,
+          "null_department": 5847,
+          "orphan_department": 0,
+          "valid_department": 0,
+          "dated_provider_department_facts": 0,
+          "comparable_current_department": 0,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2025-06-01",
+          "encounters": 5718,
+          "null_department": 5718,
+          "orphan_department": 0,
+          "valid_department": 0,
+          "dated_provider_department_facts": 0,
+          "comparable_current_department": 0,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2025-07-01",
+          "encounters": 5842,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5842,
+          "dated_provider_department_facts": 5830,
+          "comparable_current_department": 5830,
+          "different_current_department": 504
+        },
+        {
+          "encounter_month": "2025-08-01",
+          "encounters": 5795,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5795,
+          "dated_provider_department_facts": 5786,
+          "comparable_current_department": 5786,
+          "different_current_department": 454
+        },
+        {
+          "encounter_month": "2025-09-01",
+          "encounters": 5598,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5598,
+          "dated_provider_department_facts": 5585,
+          "comparable_current_department": 5585,
+          "different_current_department": 416
+        },
+        {
+          "encounter_month": "2025-10-01",
+          "encounters": 5994,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5994,
+          "dated_provider_department_facts": 5984,
+          "comparable_current_department": 5984,
+          "different_current_department": 444
+        },
+        {
+          "encounter_month": "2025-11-01",
+          "encounters": 5755,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5755,
+          "dated_provider_department_facts": 5741,
+          "comparable_current_department": 5741,
+          "different_current_department": 375
+        },
+        {
+          "encounter_month": "2025-12-01",
+          "encounters": 5894,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5894,
+          "dated_provider_department_facts": 5885,
+          "comparable_current_department": 5885,
+          "different_current_department": 351
+        },
+        {
+          "encounter_month": "2026-01-01",
+          "encounters": 5918,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5918,
+          "dated_provider_department_facts": 5911,
+          "comparable_current_department": 5911,
+          "different_current_department": 333
+        },
+        {
+          "encounter_month": "2026-02-01",
+          "encounters": 5286,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5286,
+          "dated_provider_department_facts": 5278,
+          "comparable_current_department": 5278,
+          "different_current_department": 231
+        },
+        {
+          "encounter_month": "2026-03-01",
+          "encounters": 5929,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5929,
+          "dated_provider_department_facts": 5920,
+          "comparable_current_department": 5920,
+          "different_current_department": 215
+        },
+        {
+          "encounter_month": "2026-04-01",
+          "encounters": 5709,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5709,
+          "dated_provider_department_facts": 5697,
+          "comparable_current_department": 5697,
+          "different_current_department": 181
+        },
+        {
+          "encounter_month": "2026-05-01",
+          "encounters": 6055,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 6055,
+          "dated_provider_department_facts": 6044,
+          "comparable_current_department": 6044,
+          "different_current_department": 124
+        },
+        {
+          "encounter_month": "2026-06-01",
+          "encounters": 5710,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5710,
+          "dated_provider_department_facts": 5699,
+          "comparable_current_department": 5699,
+          "different_current_department": 21
+        },
+        {
+          "encounter_month": "2026-07-01",
+          "encounters": 5939,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5939,
+          "dated_provider_department_facts": 5922,
+          "comparable_current_department": 5922,
+          "different_current_department": 0
+        },
+        {
+          "encounter_month": "2026-08-01",
+          "encounters": 5830,
+          "null_department": 0,
+          "orphan_department": 0,
+          "valid_department": 5830,
+          "dated_provider_department_facts": 5824,
+          "comparable_current_department": 5824,
+          "different_current_department": 0
+        }
+      ]
+    },
+    {
+      "check": "DQ08_provider_history_summary",
+      "rows": [
+        {
+          "source_providers": 318,
+          "valid_dated_encounter_facts": 81106,
+          "earliest_fact": "2025-07-01",
+          "latest_fact": "2026-08-31",
+          "providers_with_facts": 318,
+          "providers_one_observed_department": 289,
+          "providers_multiple_observed_departments": 29,
+          "conflicting_provider_days": 50,
+          "facts_on_conflicting_days": 114,
+          "providers_with_conflicting_days": 20,
+          "single_department_provider_months": 4354,
+          "multi_department_provider_months": 98
+        }
+      ]
+    },
+    {
+      "check": "DQ08_monthly_history_confidence",
+      "rows": [
+        {
+          "month": "2025-07-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 310,
+          "ambiguous_groups": 8,
+          "facts": 5830
+        },
+        {
+          "month": "2025-08-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 304,
+          "ambiguous_groups": 14,
+          "facts": 5786
+        },
+        {
+          "month": "2025-09-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 308,
+          "ambiguous_groups": 10,
+          "facts": 5585
+        },
+        {
+          "month": "2025-10-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 307,
+          "ambiguous_groups": 11,
+          "facts": 5984
+        },
+        {
+          "month": "2025-11-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 312,
+          "ambiguous_groups": 6,
+          "facts": 5741
+        },
+        {
+          "month": "2025-12-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 309,
+          "ambiguous_groups": 9,
+          "facts": 5885
+        },
+        {
+          "month": "2026-01-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 308,
+          "ambiguous_groups": 10,
+          "facts": 5911
+        },
+        {
+          "month": "2026-02-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 309,
+          "ambiguous_groups": 9,
+          "facts": 5278
+        },
+        {
+          "month": "2026-03-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 310,
+          "ambiguous_groups": 8,
+          "facts": 5920
+        },
+        {
+          "month": "2026-04-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 314,
+          "ambiguous_groups": 4,
+          "facts": 5697
+        },
+        {
+          "month": "2026-05-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 312,
+          "ambiguous_groups": 6,
+          "facts": 6044
+        },
+        {
+          "month": "2026-06-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 315,
+          "ambiguous_groups": 3,
+          "facts": 5699
+        },
+        {
+          "month": "2026-07-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 318,
+          "ambiguous_groups": 0,
+          "facts": 5922
+        },
+        {
+          "month": "2026-08-01",
+          "provider_months": 318,
+          "single_department_observation_groups": 318,
+          "ambiguous_groups": 0,
+          "facts": 5824
+        }
+      ]
+    },
+    {
+      "check": "DQ09_encounter_issue_overlap",
+      "rows": [
+        {
+          "invalid_patient": false,
+          "invalid_provider": false,
+          "invalid_specialty": false,
+          "missing_or_invalid_department": false,
+          "incomplete_or_reversed_dates": false,
+          "encounters": 80504,
+          "associated_billing_rows": 79037,
+          "associated_charges": 151161783.79,
+          "associated_payments": 105021875.43
+        },
+        {
+          "invalid_patient": false,
+          "invalid_provider": false,
+          "invalid_specialty": false,
+          "missing_or_invalid_department": false,
+          "incomplete_or_reversed_dates": true,
+          "encounters": 538,
+          "associated_billing_rows": 537,
+          "associated_charges": 3274476.49,
+          "associated_payments": 2330555.47
+        },
+        {
+          "invalid_patient": false,
+          "invalid_provider": false,
+          "invalid_specialty": false,
+          "missing_or_invalid_department": true,
+          "incomplete_or_reversed_dates": false,
+          "encounters": 57106,
+          "associated_billing_rows": 56196,
+          "associated_charges": 108563779.18,
+          "associated_payments": 75091954.17
+        },
+        {
+          "invalid_patient": false,
+          "invalid_provider": false,
+          "invalid_specialty": false,
+          "missing_or_invalid_department": true,
+          "incomplete_or_reversed_dates": true,
+          "encounters": 205,
+          "associated_billing_rows": 204,
+          "associated_charges": 1098630.15,
+          "associated_payments": 786954.21
+        },
+        {
+          "invalid_patient": false,
+          "invalid_provider": true,
+          "invalid_specialty": false,
+          "missing_or_invalid_department": false,
+          "incomplete_or_reversed_dates": false,
+          "encounters": 146,
+          "associated_billing_rows": 141,
+          "associated_charges": 247617.15,
+          "associated_payments": 178515.68
+        },
+        {
+          "invalid_patient": false,
+          "invalid_provider": true,
+          "invalid_specialty": false,
+          "missing_or_invalid_department": false,
+          "incomplete_or_reversed_dates": true,
+          "encounters": 2,
+          "associated_billing_rows": 2,
+          "associated_charges": 10708.99,
+          "associated_payments": 8717.58
+        },
+        {
+          "invalid_patient": false,
+          "invalid_provider": true,
+          "invalid_specialty": false,
+          "missing_or_invalid_department": true,
+          "incomplete_or_reversed_dates": false,
+          "encounters": 92,
+          "associated_billing_rows": 91,
+          "associated_charges": 100126.76,
+          "associated_payments": 75893.63
+        },
+        {
+          "invalid_patient": true,
+          "invalid_provider": false,
+          "invalid_specialty": false,
+          "missing_or_invalid_department": false,
+          "incomplete_or_reversed_dates": false,
+          "encounters": 64,
+          "associated_billing_rows": 62,
+          "associated_charges": 132770.72,
+          "associated_payments": 85709.19
+        },
+        {
+          "invalid_patient": true,
+          "invalid_provider": false,
+          "invalid_specialty": false,
+          "missing_or_invalid_department": true,
+          "incomplete_or_reversed_dates": false,
+          "encounters": 31,
+          "associated_billing_rows": 31,
+          "associated_charges": 48136.22,
+          "associated_payments": 32757.29
+        }
+      ]
+    },
+    {
+      "check": "DQ09_activity_and_combination_impact",
+      "rows": [
+        {
+          "source_encounters": 138688,
+          "encounters_without_valid_patient": 95,
+          "unmatched_patient_id_values": 92,
+          "encounters_with_both_code_types": 84536,
+          "raw_join_pairs": 237018,
+          "distinct_encounter_code_pair_occurrences": 235126
+        }
+      ]
+    },
+    {
+      "check": "DQ09_specialty_difference_financial_impact",
+      "rows": [
+        {
+          "comparable_encounters": 138448,
+          "different_specialties": 1397,
+          "providers_with_difference": 314,
+          "billing_rows_for_differences": 1373,
+          "charges_for_differences": 2821752.55,
+          "payments_for_differences": 1947545.03
+        }
+      ]
+    },
+    {
+      "check": "DQ10_temporal_overlap",
+      "rows": [
+        {
+          "rule": "procedures_after_discharge",
+          "flagged_rows": 159,
+          "on_reversed_encounters": 159,
+          "on_nonreversed_encounters": 0,
+          "distinct_encounters": 107
+        },
+        {
+          "rule": "diagnoses_after_discharge",
+          "flagged_rows": 314,
+          "on_reversed_encounters": 314,
+          "on_nonreversed_encounters": 0,
+          "distinct_encounters": 174
+        }
+      ]
+    },
+    {
+      "check": "DQ10_billing_candidate_amounts",
+      "rows": [
+        {
+          "candidate_groups": 420,
+          "candidate_rows": 840,
+          "excess_rows": 420,
+          "candidate_row_charges": 1745641.2,
+          "candidate_row_payments": 1193568.44,
+          "hypothetical_excess_charges": 872820.6,
+          "hypothetical_excess_payments": 596784.22
+        }
+      ]
+    },
+    {
+      "check": "DQ10_patient_comparison_candidates",
+      "rows": [
+        {
+          "comparable_rows": 37148,
+          "candidate_groups": 392,
+          "candidate_rows": 784,
+          "excess_rows": 392
+        }
+      ]
+    },
+    {
+      "check": "DQ10_coverage_overlap",
+      "rows": [
+        {
+          "no_diagnosis": false,
+          "no_procedure": false,
+          "no_billing": false,
+          "encounters": 84536
+        },
+        {
+          "no_diagnosis": false,
+          "no_procedure": true,
+          "no_billing": false,
+          "encounters": 51346
+        },
+        {
+          "no_diagnosis": true,
+          "no_procedure": true,
+          "no_billing": true,
+          "encounters": 2806
+        }
+      ]
+    },
+    {
+      "check": "DQ10_readmission_context",
+      "rows": [
+        {
+          "discharge_disposition": "against_advice",
+          "eligible_discharges": 5023
+        },
+        {
+          "discharge_disposition": "expired",
+          "eligible_discharges": 2566
+        },
+        {
+          "discharge_disposition": "home",
+          "eligible_discharges": 102978
+        },
+        {
+          "discharge_disposition": "home_health",
+          "eligible_discharges": 9096
+        },
+        {
+          "discharge_disposition": "planned_readmission",
+          "eligible_discharges": 4759
+        },
+        {
+          "discharge_disposition": "transferred",
+          "eligible_discharges": 7827
+        }
+      ]
+    },
+    {
+      "check": "DQ99_source_after",
+      "rows": [
+        {
+          "table_name": "specialties",
+          "rows": 12,
+          "content_digest": "d30248750a6f1fd0975bfe1f7d8484a5"
+        },
+        {
+          "table_name": "departments",
+          "rows": 33,
+          "content_digest": "51d6fedd1e3ae3b9ad7b17dcbd891884"
+        },
+        {
+          "table_name": "providers",
+          "rows": 318,
+          "content_digest": "8a1470be0e1151da8426a0d9ef479135"
+        },
+        {
+          "table_name": "patients",
+          "rows": 40520,
+          "content_digest": "3c49d57e87204ace7baedc41cdf22328"
+        },
+        {
+          "table_name": "billing",
+          "rows": 136612,
+          "content_digest": "c7971bdabd956a6dcfe5db58c7cd149f"
+        },
+        {
+          "table_name": "diagnoses",
+          "rows": 255612,
+          "content_digest": "2ad5bf49499decab128e178f43468200"
+        },
+        {
+          "table_name": "encounters",
+          "rows": 138688,
+          "content_digest": "099e9561831b067d06fe648440c1adb9"
+        },
+        {
+          "table_name": "procedures",
+          "rows": 126377,
+          "content_digest": "8191804598ae2d0091b112851b74adba"
+        }
+      ]
+    }
+  ]
+}

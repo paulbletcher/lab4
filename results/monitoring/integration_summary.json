@@ -1,0 +1,38 @@
+{
+  "succeeded": {
+    "run_id": "5575e7bb-a8ca-48fa-b72f-bc732bdb5d7d",
+    "status": "succeeded",
+    "duration_ms": 199120,
+    "records_processed": 698172,
+    "failure_phase": null,
+    "error_summary": null,
+    "sqlstate": null,
+    "skip_reason": null
+  },
+  "failed": {
+    "run_id": "0ddc63e6-98e1-451f-80bb-3a43c0e2342e",
+    "status": "failed",
+    "duration_ms": 260594,
+    "records_processed": 698172,
+    "failure_phase": "publication_metadata",
+    "error_summary": "RaiseException",
+    "sqlstate": "P0001",
+    "skip_reason": null
+  },
+  "skipped": {
+    "run_id": "b215c394-c4ec-41cf-bbc4-c2054018cda0",
+    "status": "skipped",
+    "duration_ms": 659,
+    "records_processed": 0,
+    "failure_phase": null,
+    "error_summary": null,
+    "sqlstate": null,
+    "skip_reason": "refresh_lock_held"
+  },
+  "freshness": {
+    "three_readonly_fixtures_passed": true,
+    "operational_fresh_query_passed": true,
+    "operational_stale_after_failed_and_skipped_passed": true,
+    "thresholds_are_demonstrations_not_SLA": true
+  }
+}

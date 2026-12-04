@@ -1,0 +1,58 @@
+Output format is aligned.
+Pager usage is off.
+BEGIN
+SET
+DO
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+Verification: new monitoring table; 14 ordered columns and their defaults.
+   active_database    
+----------------------
+ healthtech_reporting
+(1 row)
+
+ ordinal_position |     column_name      |        data_type         | is_nullable |  column_default   
+------------------+----------------------+--------------------------+-------------+-------------------
+                1 | run_id               | uuid                     | NO          | 
+                2 | source_database      | text                     | NO          | 
+                3 | destination_database | text                     | NO          | 
+                4 | started_at           | timestamp with time zone | NO          | clock_timestamp()
+                5 | finished_at          | timestamp with time zone | YES         | 
+                6 | status               | text                     | NO          | 
+                7 | source_snapshot_at   | timestamp with time zone | YES         | 
+                8 | records_processed    | bigint                   | NO          | 0
+                9 | source_row_counts    | jsonb                    | NO          | '{}'::jsonb
+               10 | duration_ms          | bigint                   | YES         | 
+               11 | failure_phase        | text                     | YES         | 
+               12 | error_summary        | text                     | YES         | 
+               13 | sqlstate             | character                | YES         | 
+               14 | skip_reason          | text                     | YES         | 
+(14 rows)
+
+Verification: one primary key and eight named CHECK constraints.
+           conname            | contype | convalidated |                                                                                       definition                                                                                        
+------------------------------+---------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ ck_refresh_history_counts    | c       | t            | CHECK ((jsonb_typeof(source_row_counts) = 'object'::text))
+ ck_refresh_history_duration  | c       | t            | CHECK ((duration_ms >= 0))
+ ck_refresh_history_failure   | c       | t            | CHECK (((status <> ALL (ARRAY['failed'::text, 'outcome_unknown'::text])) OR (failure_phase IS NOT NULL)))
+ ck_refresh_history_lifecycle | c       | t            | CHECK ((((status = 'running'::text) AND (finished_at IS NULL) AND (duration_ms IS NULL)) OR ((status <> 'running'::text) AND (finished_at IS NOT NULL) AND (duration_ms IS NOT NULL))))
+ ck_refresh_history_records   | c       | t            | CHECK ((records_processed >= 0))
+ ck_refresh_history_skip      | c       | t            | CHECK (((status <> 'skipped'::text) OR (skip_reason IS NOT NULL)))
+ ck_refresh_history_status    | c       | t            | CHECK ((status = ANY (ARRAY['running'::text, 'succeeded'::text, 'failed'::text, 'skipped'::text, 'outcome_unknown'::text])))
+ ck_refresh_history_success   | c       | t            | CHECK (((status <> 'succeeded'::text) OR (source_snapshot_at IS NOT NULL)))
+ refresh_run_history_pkey     | p       | t            | PRIMARY KEY (run_id)
+(9 rows)
+
+Verification: primary-key backing index and three monitoring indexes.
+          index_name          | indisvalid | indisready |                                                                     definition                                                                     
+------------------------------+------------+------------+----------------------------------------------------------------------------------------------------------------------------------------------------
+ idx_refresh_history_running  | t          | t          | CREATE INDEX idx_refresh_history_running ON reporting.refresh_run_history USING btree (started_at) WHERE (status = 'running'::text)
+ idx_refresh_history_snapshot | t          | t          | CREATE INDEX idx_refresh_history_snapshot ON reporting.refresh_run_history USING btree (source_snapshot_at) WHERE (source_snapshot_at IS NOT NULL)
+ idx_refresh_history_started  | t          | t          | CREATE INDEX idx_refresh_history_started ON reporting.refresh_run_history USING btree (started_at DESC)
+ refresh_run_history_pkey     | t          | t          | CREATE UNIQUE INDEX refresh_run_history_pkey ON reporting.refresh_run_history USING btree (run_id)
+(4 rows)
+
+COMMIT
+

@@ -1,0 +1,40 @@
+{
+  "reporting_diagnosis_procedure_combinations.csv": {
+    "groups": 555,
+    "encounter_count_sum": "235126"
+  },
+  "reporting_monthly_specialty_revenue.csv": {
+    "groups": 312,
+    "billing_record_count_sum": "136612",
+    "total_charges_sum": "265274207.01",
+    "total_paid_sum": "183612932.65"
+  },
+  "reporting_readmission_rates.csv": {
+    "groups": 12,
+    "eligible_discharges_sum": "132249",
+    "readmitted_discharges_sum": "32471"
+  },
+  "reporting_specialty_activity.csv": {
+    "groups": 864,
+    "encounter_count_sum": "138688"
+  },
+  "source_diagnosis_procedure_combinations.csv": {
+    "groups": 555,
+    "encounter_count_sum": "235126"
+  },
+  "source_monthly_specialty_revenue.csv": {
+    "groups": 312,
+    "billing_record_count_sum": "136612",
+    "total_charges_sum": "265274207.01",
+    "total_paid_sum": "183612932.65"
+  },
+  "source_readmission_rates.csv": {
+    "groups": 12,
+    "eligible_discharges_sum": "132249",
+    "readmitted_discharges_sum": "32471"
+  },
+  "source_specialty_activity.csv": {
+    "groups": 864,
+    "encounter_count_sum": "138688"
+  }
+}

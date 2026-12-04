@@ -1,0 +1,178 @@
+{
+  "mode": "skipped",
+  "exit_code": 0,
+  "record": {
+    "run_id": "b215c394-c4ec-41cf-bbc4-c2054018cda0",
+    "status": "skipped",
+    "source_snapshot_at": null,
+    "records_processed": 0,
+    "source_row_counts": {},
+    "duration_ms": 659,
+    "failure_phase": null,
+    "error_summary": null,
+    "sqlstate": null,
+    "skip_reason": "refresh_lock_held"
+  },
+  "observations_from_independent_connections": [
+    {
+      "run_id": "b215c394-c4ec-41cf-bbc4-c2054018cda0",
+      "status": "running",
+      "source_snapshot_at": null,
+      "records_processed": 0,
+      "source_row_counts": {},
+      "duration_ms": null,
+      "failure_phase": null,
+      "error_summary": null,
+      "sqlstate": null,
+      "skip_reason": null
+    },
+    {
+      "run_id": "b215c394-c4ec-41cf-bbc4-c2054018cda0",
+      "status": "skipped",
+      "source_snapshot_at": null,
+      "records_processed": 0,
+      "source_row_counts": {},
+      "duration_ms": 659,
+      "failure_phase": null,
+      "error_summary": null,
+      "sqlstate": null,
+      "skip_reason": "refresh_lock_held"
+    }
+  ],
+  "source_connections_during_refresh": 0,
+  "before": {
+    "dim_date": {
+      "rows": 733,
+      "checksum": "5dbe24aab235cc5ac1e51af0b18d1ff7"
+    },
+    "dim_specialty": {
+      "rows": 13,
+      "checksum": "f2d4bfbdb861a1911b17998ec5922735"
+    },
+    "dim_patient": {
+      "rows": 40520,
+      "checksum": "9e278b3c305ef9e7c965ea1ea7607dd6"
+    },
+    "dim_visit_type": {
+      "rows": 4,
+      "checksum": "ca9044a2777a33194897b6ba93d22124"
+    },
+    "dim_diagnosis": {
+      "rows": 37,
+      "checksum": "b3d6b8ff017520d2239dbc801b620fc8"
+    },
+    "dim_procedure": {
+      "rows": 15,
+      "checksum": "218b164a0edfd38a2d6c3c0f8e980a8d"
+    },
+    "dim_provider": {
+      "rows": 318,
+      "checksum": "88251c189aff01ff023f3a15c4e9bcbc"
+    },
+    "fact_encounter": {
+      "rows": 138688,
+      "checksum": "6d97fddabbe3b603662d5e91f97e2aff"
+    },
+    "fact_billing": {
+      "rows": 136612,
+      "checksum": "170adf3e8e122d7e717e15402a0bc1bf"
+    },
+    "bridge_encounter_diagnosis": {
+      "rows": 253512,
+      "checksum": "cbf86f7723eefe61e833b96a64cb9e19"
+    },
+    "bridge_encounter_procedure": {
+      "rows": 126377,
+      "checksum": "e8cce484c851246ddf02d2ee64795fc0"
+    },
+    "agg_monthly_specialty_activity": {
+      "rows": 864,
+      "checksum": "a74bdce5a446dc6d62dad89038f0379e"
+    },
+    "agg_diagnosis_procedure": {
+      "rows": 555,
+      "checksum": "a72dcffc55d44cae256c2a09e66b22cd"
+    },
+    "agg_specialty_readmission": {
+      "rows": 12,
+      "checksum": "707faaa49d84bddf4b215f3579c526ac"
+    },
+    "agg_monthly_specialty_revenue": {
+      "rows": 312,
+      "checksum": "09d2f6c2d2c0fd6d13d7c2c0c43a0a95"
+    }
+  },
+  "after": {
+    "dim_date": {
+      "rows": 733,
+      "checksum": "5dbe24aab235cc5ac1e51af0b18d1ff7"
+    },
+    "dim_specialty": {
+      "rows": 13,
+      "checksum": "f2d4bfbdb861a1911b17998ec5922735"
+    },
+    "dim_patient": {
+      "rows": 40520,
+      "checksum": "9e278b3c305ef9e7c965ea1ea7607dd6"
+    },
+    "dim_visit_type": {
+      "rows": 4,
+      "checksum": "ca9044a2777a33194897b6ba93d22124"
+    },
+    "dim_diagnosis": {
+      "rows": 37,
+      "checksum": "b3d6b8ff017520d2239dbc801b620fc8"
+    },
+    "dim_procedure": {
+      "rows": 15,
+      "checksum": "218b164a0edfd38a2d6c3c0f8e980a8d"
+    },
+    "dim_provider": {
+      "rows": 318,
+      "checksum": "88251c189aff01ff023f3a15c4e9bcbc"
+    },
+    "fact_encounter": {
+      "rows": 138688,
+      "checksum": "6d97fddabbe3b603662d5e91f97e2aff"
+    },
+    "fact_billing": {
+      "rows": 136612,
+      "checksum": "170adf3e8e122d7e717e15402a0bc1bf"
+    },
+    "bridge_encounter_diagnosis": {
+      "rows": 253512,
+      "checksum": "cbf86f7723eefe61e833b96a64cb9e19"
+    },
+    "bridge_encounter_procedure": {
+      "rows": 126377,
+      "checksum": "e8cce484c851246ddf02d2ee64795fc0"
+    },
+    "agg_monthly_specialty_activity": {
+      "rows": 864,
+      "checksum": "a74bdce5a446dc6d62dad89038f0379e"
+    },
+    "agg_diagnosis_procedure": {
+      "rows": 555,
+      "checksum": "a72dcffc55d44cae256c2a09e66b22cd"
+    },
+    "agg_specialty_readmission": {
+      "rows": 12,
+      "checksum": "707faaa49d84bddf4b215f3579c526ac"
+    },
+    "agg_monthly_specialty_revenue": {
+      "rows": 312,
+      "checksum": "09d2f6c2d2c0fd6d13d7c2c0c43a0a95"
+    }
+  },
+  "reporting_contents_unchanged": true,
+  "publication_before": [
+    "2026-12-04 16:37:43.403522+00:00",
+    "2026-12-04 16:34:25.368121+00:00"
+  ],
+  "publication_after": [
+    "2026-12-04 16:37:43.403522+00:00",
+    "2026-12-04 16:34:25.368121+00:00"
+  ],
+  "publication_unchanged": true,
+  "checks_passed": true
+}

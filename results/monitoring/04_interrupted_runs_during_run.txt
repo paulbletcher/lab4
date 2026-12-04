@@ -1,0 +1,10 @@
+Pager usage is off.
+BEGIN
+SET
+                run_id                |          started_at           |      source_snapshot_at       | records_processed |                                                                        source_row_counts                                                                        |  running_minutes   |                  assessment                  
+--------------------------------------+-------------------------------+-------------------------------+-------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------+----------------------------------------------
+ 5575e7bb-a8ca-48fa-b72f-bc732bdb5d7d | 2026-12-04 16:34:24.684539+00 | 2026-12-04 16:34:25.368121+00 |            698172 | {"billing": 136612, "patients": 40520, "diagnoses": 255612, "providers": 318, "encounters": 138688, "procedures": 126377, "departments": 33, "specialties": 12} | 2.5245958166666667 | REQUIRES_RECONCILIATION_NOT_PROOF_OF_FAILURE
+(1 row)
+
+COMMIT
+

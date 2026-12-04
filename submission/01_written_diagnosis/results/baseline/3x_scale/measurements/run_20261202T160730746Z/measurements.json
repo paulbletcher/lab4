@@ -1,0 +1,697 @@
+{
+    "status":  "success",
+    "mode":  "Run",
+    "run_id":  "20261202T160730746Z",
+    "database":  "healthtech_bench_12",
+    "scale_factor":  12,
+    "layer":  "baseline",
+    "container":  "healthtech_de04",
+    "runner_sha256":  "FF3A9858FA9D385E406EE15E08AC230E6EBC3D0C7F0AD946CDD452F0F2387FE5",
+    "methodology_source":  "User-reviewed provisional cold-buffer procedure, 2026-12-02",
+    "official_shared_template":  "Not found; local JSON evidence format is provisional",
+    "cache_limitation":  "PostgreSQL restart resets shared buffers; operating-system caches are not guaranteed cleared",
+    "scaling_limitation":  "Patient IDs and encounter dates are reused; readmission self-joins can grow disproportionately",
+    "timeout_seconds":  120,
+    "readiness_timeout_seconds":  90,
+    "cancellation_grace_seconds":  30,
+    "timeout_method":  "Client watchdog cancels this runner connection only; no PostgreSQL timeout setting changed",
+    "timing_method":  "psql statement elapsed ms, including result transfer/client handling; output discarded inside container",
+    "median_method":  "Numeric middle of exactly five successful warm timings; otherwise null",
+    "started_at_utc":  "2026-12-02T16:10:59.6898634Z",
+    "completed_at_utc":  "2026-12-02T16:23:25.5933747Z",
+    "database_metadata":  {
+                              "database":  "healthtech_bench_12",
+                              "server_version":  "16.15 (Debian 16.15-1.pgdg13+2)",
+                              "captured_at_utc":  "2026-12-02T16:11:00.829831+00:00",
+                              "size_bytes":  892607511,
+                              "table_counts":  {
+                                                   "specialties":  12,
+                                                   "departments":  33,
+                                                   "providers":  318,
+                                                   "patients":  40520,
+                                                   "billing":  1639344,
+                                                   "procedures":  1516524,
+                                                   "encounters":  1664256,
+                                                   "diagnoses":  3067344
+                                               },
+                              "settings":  {
+                                               "shared_buffers":  "128MB",
+                                               "work_mem":  "4MB",
+                                               "max_parallel_workers_per_gather":  "2",
+                                               "statement_timeout":  "0",
+                                               "jit":  "on"
+                                           },
+                              "indexes":  [
+                                              {
+                                                  "indexname":  "billing_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX billing_pkey ON clinical.billing USING btree (billing_id)"
+                                              },
+                                              {
+                                                  "indexname":  "departments_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX departments_pkey ON clinical.departments USING btree (department_id)"
+                                              },
+                                              {
+                                                  "indexname":  "diagnoses_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX diagnoses_pkey ON clinical.diagnoses USING btree (diagnosis_id)"
+                                              },
+                                              {
+                                                  "indexname":  "encounters_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX encounters_pkey ON clinical.encounters USING btree (encounter_id)"
+                                              },
+                                              {
+                                                  "indexname":  "patients_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX patients_pkey ON clinical.patients USING btree (patient_id)"
+                                              },
+                                              {
+                                                  "indexname":  "procedures_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX procedures_pkey ON clinical.procedures USING btree (procedure_id)"
+                                              },
+                                              {
+                                                  "indexname":  "providers_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX providers_pkey ON clinical.providers USING btree (provider_id)"
+                                              },
+                                              {
+                                                  "indexname":  "specialties_pkey",
+                                                  "indexdef":  "CREATE UNIQUE INDEX specialties_pkey ON clinical.specialties USING btree (specialty_id)"
+                                              }
+                                          ],
+                              "analyze_statistics":  [
+                                                         {
+                                                             "relname":  "billing",
+                                                             "last_analyze":  "2026-12-02T15:38:55.471947+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "departments",
+                                                             "last_analyze":  "2026-12-02T15:38:40.470833+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "diagnoses",
+                                                             "last_analyze":  "2026-12-02T15:38:48.383895+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "encounters",
+                                                             "last_analyze":  "2026-12-02T15:38:42.275707+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "patients",
+                                                             "last_analyze":  "2026-12-02T15:38:40.853647+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "procedures",
+                                                             "last_analyze":  "2026-12-02T15:38:49.22264+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "providers",
+                                                             "last_analyze":  "2026-12-02T15:38:40.476861+00:00"
+                                                         },
+                                                         {
+                                                             "relname":  "specialties",
+                                                             "last_analyze":  "2026-12-02T15:38:40.470122+00:00"
+                                                         }
+                                                     ]
+                          },
+    "resources_before":  {
+                             "cpu_nano_units":  1000000000,
+                             "memory_bytes":  1073741824,
+                             "shared_memory_bytes":  67108864
+                         },
+    "resources_after":  {
+                            "cpu_nano_units":  1000000000,
+                            "memory_bytes":  1073741824,
+                            "shared_memory_bytes":  67108864
+                        },
+    "queries":  [
+                    {
+                        "name":  "specialty_activity",
+                        "original_file":  "sql/02_baseline_queries/specialty_activity.sql",
+                        "sha256":  "E0FE533C881085973510BF7A6AD2450149E52CC9C3ED3F2E6C0675008879C46E",
+                        "status":  "success",
+                        "restart":  {
+                                        "started_at_utc":  "2026-12-02T16:11:08.0233796Z",
+                                        "ready_at_utc":  "2026-12-02T16:11:09.9756180Z",
+                                        "readiness_attempts":  1
+                                    },
+                        "cold_ms":  13749.281,
+                        "warm_timings_ms":  [
+                                                13505.108,
+                                                14200.669,
+                                                13501.024,
+                                                15359.314,
+                                                13320.245
+                                            ],
+                        "median_warm_ms":  13505.108,
+                        "execution_plan_location":  "results/baseline/3x_scale/measurements/run_20261202T160730746Z/specialty_activity/explain_analyze_buffers.json",
+                        "stages":  [
+                                       {
+                                           "stage":  "cold",
+                                           "status":  "success",
+                                           "elapsed_ms":  13749.281,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:11:09.9967751Z",
+                                           "completed_at_utc":  "2026-12-02T16:11:24.4216806Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 13749.281 ms (00:13.749)",
+                                                                        "__RESULT_cold__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "prime",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:11:24.4511472Z",
+                                           "completed_at_utc":  "2026-12-02T16:11:38.3065044Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_prime__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_1",
+                                           "status":  "success",
+                                           "elapsed_ms":  13505.108,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:11:38.3195149Z",
+                                           "completed_at_utc":  "2026-12-02T16:11:51.8454550Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 13505.108 ms (00:13.505)",
+                                                                        "__RESULT_warm_1__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_2",
+                                           "status":  "success",
+                                           "elapsed_ms":  14200.669,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:11:51.8634880Z",
+                                           "completed_at_utc":  "2026-12-02T16:12:06.0939650Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 14200.669 ms (00:14.201)",
+                                                                        "__RESULT_warm_2__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_3",
+                                           "status":  "success",
+                                           "elapsed_ms":  13501.024,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:12:06.1261605Z",
+                                           "completed_at_utc":  "2026-12-02T16:12:19.6356476Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 13501.024 ms (00:13.501)",
+                                                                        "__RESULT_warm_3__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_4",
+                                           "status":  "success",
+                                           "elapsed_ms":  15359.314,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:12:19.6552384Z",
+                                           "completed_at_utc":  "2026-12-02T16:12:35.0334832Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 15359.314 ms (00:15.359)",
+                                                                        "__RESULT_warm_4__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_5",
+                                           "status":  "success",
+                                           "elapsed_ms":  13320.245,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:12:35.0531397Z",
+                                           "completed_at_utc":  "2026-12-02T16:12:48.4103361Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 13320.245 ms (00:13.320)",
+                                                                        "__RESULT_warm_5__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "plan",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:12:48.4346771Z",
+                                           "completed_at_utc":  "2026-12-02T16:13:02.7037923Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_plan__ false 00000"
+                                                                    ],
+                                           "plan_execution_time_ms":  14254.755
+                                       }
+                                   ],
+                        "error":  null
+                    },
+                    {
+                        "name":  "diagnosis_procedure_combinations",
+                        "original_file":  "sql/02_baseline_queries/diagnosis_procedure_combinations.sql",
+                        "sha256":  "B7821F88C4E450103979EC2205E672ACFDA03157C516CA6699D9651669860673",
+                        "status":  "success",
+                        "restart":  {
+                                        "started_at_utc":  "2026-12-02T16:13:03.3604082Z",
+                                        "ready_at_utc":  "2026-12-02T16:13:05.2776579Z",
+                                        "readiness_attempts":  1
+                                    },
+                        "cold_ms":  34415.095,
+                        "warm_timings_ms":  [
+                                                31652.584,
+                                                32878.694,
+                                                30299.752,
+                                                33736.318,
+                                                30697.169
+                                            ],
+                        "median_warm_ms":  31652.584,
+                        "execution_plan_location":  "results/baseline/3x_scale/measurements/run_20261202T160730746Z/diagnosis_procedure_combinations/explain_analyze_buffers.json",
+                        "stages":  [
+                                       {
+                                           "stage":  "cold",
+                                           "status":  "success",
+                                           "elapsed_ms":  34415.095,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:13:05.2846643Z",
+                                           "completed_at_utc":  "2026-12-02T16:13:39.9725453Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 34415.095 ms (00:34.415)",
+                                                                        "__RESULT_cold__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "prime",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:13:39.9887890Z",
+                                           "completed_at_utc":  "2026-12-02T16:14:12.5662418Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_prime__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_1",
+                                           "status":  "success",
+                                           "elapsed_ms":  31652.584,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:14:12.5824344Z",
+                                           "completed_at_utc":  "2026-12-02T16:14:44.2488162Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 31652.584 ms (00:31.653)",
+                                                                        "__RESULT_warm_1__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_2",
+                                           "status":  "success",
+                                           "elapsed_ms":  32878.694,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:14:44.2687678Z",
+                                           "completed_at_utc":  "2026-12-02T16:15:17.1575937Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 32878.694 ms (00:32.879)",
+                                                                        "__RESULT_warm_2__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_3",
+                                           "status":  "success",
+                                           "elapsed_ms":  30299.752,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:15:17.1733169Z",
+                                           "completed_at_utc":  "2026-12-02T16:15:47.4832574Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 30299.752 ms (00:30.300)",
+                                                                        "__RESULT_warm_3__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_4",
+                                           "status":  "success",
+                                           "elapsed_ms":  33736.318,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:15:47.5045667Z",
+                                           "completed_at_utc":  "2026-12-02T16:16:21.2503995Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 33736.318 ms (00:33.736)",
+                                                                        "__RESULT_warm_4__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_5",
+                                           "status":  "success",
+                                           "elapsed_ms":  30697.169,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:16:21.2731992Z",
+                                           "completed_at_utc":  "2026-12-02T16:16:51.9799037Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 30697.169 ms (00:30.697)",
+                                                                        "__RESULT_warm_5__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "plan",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:16:52.0013499Z",
+                                           "completed_at_utc":  "2026-12-02T16:17:37.3143684Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_plan__ false 00000"
+                                                                    ],
+                                           "plan_execution_time_ms":  45218.026
+                                       }
+                                   ],
+                        "error":  null
+                    },
+                    {
+                        "name":  "readmission_rates",
+                        "original_file":  "sql/02_baseline_queries/readmission_rates.sql",
+                        "sha256":  "38E94BF7D5D378CCB3F7AB02ED810667D0690D2D1579B621E704AFB653B5DA66",
+                        "status":  "success",
+                        "restart":  {
+                                        "started_at_utc":  "2026-12-02T16:17:38.8456522Z",
+                                        "ready_at_utc":  "2026-12-02T16:17:42.3011514Z",
+                                        "readiness_attempts":  2
+                                    },
+                        "cold_ms":  32317.932,
+                        "warm_timings_ms":  [
+                                                33520.093,
+                                                45286.992,
+                                                27252.584,
+                                                35113.928,
+                                                28464.331
+                                            ],
+                        "median_warm_ms":  33520.093,
+                        "execution_plan_location":  "results/baseline/3x_scale/measurements/run_20261202T160730746Z/readmission_rates/explain_analyze_buffers.json",
+                        "stages":  [
+                                       {
+                                           "stage":  "cold",
+                                           "status":  "success",
+                                           "elapsed_ms":  32317.932,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:17:42.3191826Z",
+                                           "completed_at_utc":  "2026-12-02T16:18:15.1207266Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 32317.932 ms (00:32.318)",
+                                                                        "__RESULT_cold__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "prime",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:18:15.1408414Z",
+                                           "completed_at_utc":  "2026-12-02T16:18:52.4049094Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_prime__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_1",
+                                           "status":  "success",
+                                           "elapsed_ms":  33520.093,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:18:52.4226006Z",
+                                           "completed_at_utc":  "2026-12-02T16:19:25.9597585Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 33520.093 ms (00:33.520)",
+                                                                        "__RESULT_warm_1__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_2",
+                                           "status":  "success",
+                                           "elapsed_ms":  45286.992,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:19:25.9937395Z",
+                                           "completed_at_utc":  "2026-12-02T16:20:11.3046425Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 45286.992 ms (00:45.287)",
+                                                                        "__RESULT_warm_2__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_3",
+                                           "status":  "success",
+                                           "elapsed_ms":  27252.584,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:20:11.3201877Z",
+                                           "completed_at_utc":  "2026-12-02T16:20:38.5857403Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 27252.584 ms (00:27.253)",
+                                                                        "__RESULT_warm_3__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_4",
+                                           "status":  "success",
+                                           "elapsed_ms":  35113.928,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:20:38.6038396Z",
+                                           "completed_at_utc":  "2026-12-02T16:21:13.7270421Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 35113.928 ms (00:35.114)",
+                                                                        "__RESULT_warm_4__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_5",
+                                           "status":  "success",
+                                           "elapsed_ms":  28464.331,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:21:13.7507146Z",
+                                           "completed_at_utc":  "2026-12-02T16:21:42.2237893Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 28464.331 ms (00:28.464)",
+                                                                        "__RESULT_warm_5__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "plan",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:21:42.2437274Z",
+                                           "completed_at_utc":  "2026-12-02T16:22:18.3025012Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_plan__ false 00000"
+                                                                    ],
+                                           "plan_execution_time_ms":  36025.205
+                                       }
+                                   ],
+                        "error":  null
+                    },
+                    {
+                        "name":  "monthly_specialty_revenue",
+                        "original_file":  "sql/02_baseline_queries/monthly_specialty_revenue.sql",
+                        "sha256":  "91ACCF1D540ABC2BEF890DFAD53019EFDD44ED6CAE477C20F99A59568426F0E1",
+                        "status":  "success",
+                        "restart":  {
+                                        "started_at_utc":  "2026-12-02T16:22:19.2854749Z",
+                                        "ready_at_utc":  "2026-12-02T16:22:21.4056942Z",
+                                        "readiness_attempts":  1
+                                    },
+                        "cold_ms":  13937.928,
+                        "warm_timings_ms":  [
+                                                6373.1,
+                                                7037.873,
+                                                6873.7,
+                                                6553.99,
+                                                6397.926
+                                            ],
+                        "median_warm_ms":  6553.99,
+                        "execution_plan_location":  "results/baseline/3x_scale/measurements/run_20261202T160730746Z/monthly_specialty_revenue/explain_analyze_buffers.json",
+                        "stages":  [
+                                       {
+                                           "stage":  "cold",
+                                           "status":  "success",
+                                           "elapsed_ms":  13937.928,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:22:21.4275047Z",
+                                           "completed_at_utc":  "2026-12-02T16:22:35.7797388Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 13937.928 ms (00:13.938)",
+                                                                        "__RESULT_cold__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "prime",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:22:35.8033439Z",
+                                           "completed_at_utc":  "2026-12-02T16:22:42.7753660Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_prime__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_1",
+                                           "status":  "success",
+                                           "elapsed_ms":  6373.1,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:22:42.7965853Z",
+                                           "completed_at_utc":  "2026-12-02T16:22:49.1812333Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 6373.100 ms (00:06.373)",
+                                                                        "__RESULT_warm_1__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_2",
+                                           "status":  "success",
+                                           "elapsed_ms":  7037.873,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:22:49.2049727Z",
+                                           "completed_at_utc":  "2026-12-02T16:22:56.2578582Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 7037.873 ms (00:07.038)",
+                                                                        "__RESULT_warm_2__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_3",
+                                           "status":  "success",
+                                           "elapsed_ms":  6873.7,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:22:56.2795312Z",
+                                           "completed_at_utc":  "2026-12-02T16:23:03.1619909Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 6873.700 ms (00:06.874)",
+                                                                        "__RESULT_warm_3__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_4",
+                                           "status":  "success",
+                                           "elapsed_ms":  6553.99,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:23:03.1781152Z",
+                                           "completed_at_utc":  "2026-12-02T16:23:09.7448130Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 6553.990 ms (00:06.554)",
+                                                                        "__RESULT_warm_4__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "warm_5",
+                                           "status":  "success",
+                                           "elapsed_ms":  6397.926,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:23:09.7688750Z",
+                                           "completed_at_utc":  "2026-12-02T16:23:16.1752966Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "Time: 6397.926 ms (00:06.398)",
+                                                                        "__RESULT_warm_5__ false 00000"
+                                                                    ]
+                                       },
+                                       {
+                                           "stage":  "plan",
+                                           "status":  "success",
+                                           "elapsed_ms":  null,
+                                           "sqlstate":  "00000",
+                                           "error":  null,
+                                           "started_at_utc":  "2026-12-02T16:23:16.1985466Z",
+                                           "completed_at_utc":  "2026-12-02T16:23:25.0720926Z",
+                                           "deadline_seconds":  120,
+                                           "client_watchdog_expired":  false,
+                                           "psql_timing_evidence":  [
+                                                                        "__RESULT_plan__ false 00000"
+                                                                    ],
+                                           "plan_execution_time_ms":  8855.760
+                                       }
+                                   ],
+                        "error":  null
+                    }
+                ]
+}

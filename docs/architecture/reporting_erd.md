@@ -1,9 +1,11 @@
 # HealthTech Analytics — Reporting ERD and Table Definitions
 
-**Status:** Physical model — Phase 4.8 preparation; database execution unverified
+**Status:** Original core physical model with Phase 9 monitoring addendum; operational catalog validation executed on 2026-12-04
 **Date:** 2026-12-04
 
 ## 1. Scope and design authority
+
+**Current deployment addendum:** The original 16-table model below remains intact. Phase 9 adds the independent `refresh_run_history` table described at the end of this document. The extended structural validator has now passed on `healthtech_reporting`: 17 tables, 98 columns, 58 constraints and 19 explicit indexes. [Execution evidence](../../results/monitoring/08_validate_reporting_structure.sql.txt) supersedes the historical preparation-only execution wording below. The core ERD still describes its original 16 tables; the separate monitoring diagram completes the current deployment.
 
 This document consolidates the reporting ERD and table definitions from the approved [reporting model](reporting_model.md). All tables belong to `healthtech_reporting.reporting`. Uppercase entity labels in the diagram represent the lowercase table names in the definitions below.
 
@@ -482,3 +484,28 @@ Phase 4.8 preparation documents the physical definitions in SQL files 01-07 and 
 - There are 16 explicit initial indexes: 15 B-tree indexes on FK columns not already leading a primary/unique index, plus the partial unique provider-current index. Primary and UNIQUE constraints provide their own backing indexes. The provider/version-start UNIQUE already supports provider-history lookups; summary primary keys support month filters.
 - The validator checks all 16 tables and 84 ordered columns, canonical PostgreSQL types, PK-only non-nullability, absent defaults/generators, all 49 named constraints and their definitions/validation state, and all 16 explicit index definitions and validity. It distinguishes missing, incorrect and unexpected table/column/constraint definitions, reports visible row counts without requiring loaded data, and exits unsuccessfully on a required failure.
 - A successful structural validation does not resolve provider interval overlaps or nullable provider-state gaps. It also does not validate ETL behavior, unknown-member loading, month-key semantics, readmission calculations, source reconciliation or reporting performance. These remain separate implementation/validation responsibilities.
+
+
+## 10. Phase 9 monitoring table (independent of publication)
+
+```mermaid
+erDiagram
+    REFRESH_RUN_HISTORY {
+        uuid run_id PK
+        text source_database
+        text destination_database
+        timestamptz started_at
+        timestamptz finished_at
+        text status
+        timestamptz source_snapshot_at
+        bigint records_processed
+        jsonb source_row_counts
+        bigint duration_ms
+        text failure_phase
+        text error_summary
+        char sqlstate
+        text skip_reason
+    }
+```
+
+One row is one refresh invocation. `sqlstate` has physical type `character(5)`. Source/destination, start time, status, records processed and source counts are NOT NULL; all other non-key fields are nullable. Defaults are database clock time, zero records and an empty JSON object. Eight named CHECKs constrain status, metrics and lifecycle; three explicit indexes support recent starts, snapshot matching and old running attempts. There is no foreign key to publication metadata: independent failure/skip history must survive publication rollback. [09_create_refresh_run_history.sql](../../sql/04_reporting_ddl/09_create_refresh_run_history.sql) is the authoritative definition.

@@ -1,5 +1,6 @@
 -- DE04 Phase 4.8: Read-only physical validation of the prepared reporting model.
--- References: reporting_model.md, reporting_erd.md and Phase 4.1-4.7 SQL.
+-- References: reporting_model.md, reporting_erd.md, Phase 4.1-4.7 SQL and
+-- Phase 9 monitoring DDL (09_create_refresh_run_history.sql, applied first).
 -- Use PostgreSQL 16 psql -X -f in a fresh session on an approved reporting database.
 -- Do not use --single-transaction. No DDL or data modifications are executed.
 -- Generated row-count statements are SELECT only; all specifications are client
@@ -31,7 +32,8 @@ SELECT current_database() IN ('healthtech_reporting', 'healthtech_reporting_4', 
 \endif
 
 -- Canonical catalog type names are used, including timestamp with time zone
--- for timestamptz. Primary-key columns alone are expected to be non-nullable.
+-- for timestamptz. Original 16 tables retain PK-only non-nullability and no
+-- defaults. The additional monitoring table has its explicit NOT NULL/defaults.
 SELECT jsonb_agg(to_jsonb(specification)) AS phase48_tables
 FROM (VALUES
     ('dim_date', ARRAY['date_key integer', 'full_date date', 'day smallint', 'day_name text',
@@ -62,7 +64,12 @@ FROM (VALUES
     ('agg_monthly_specialty_revenue', ARRAY['month_key integer', 'specialty_key integer', 'billing_record_count bigint',
         'total_charges numeric', 'total_paid numeric'], ARRAY['month_key', 'specialty_key']),
     ('publication_metadata', ARRAY['metadata_id smallint', 'last_successful_refresh_at timestamp with time zone',
-        'source_snapshot_at timestamp with time zone'], ARRAY['metadata_id'])
+        'source_snapshot_at timestamp with time zone'], ARRAY['metadata_id']),
+    ('refresh_run_history', ARRAY['run_id uuid', 'source_database text', 'destination_database text',
+        'started_at timestamp with time zone', 'finished_at timestamp with time zone', 'status text',
+        'source_snapshot_at timestamp with time zone', 'records_processed bigint', 'source_row_counts jsonb',
+        'duration_ms bigint', 'failure_phase text', 'error_summary text', 'sqlstate character(5)',
+        'skip_reason text'], ARRAY['run_id'])
 ) AS specification(table_name, column_specs, primary_columns)
 \gset
 
@@ -81,6 +88,17 @@ FROM (VALUES
     ('dim_provider', 'ck_dim_provider_valid_interval', 'c', 'CHECK (valid_to IS NULL OR valid_to > valid_from)'),
     ('dim_provider', 'ck_dim_provider_current_status', 'c', 'CHECK (is_current = (valid_to IS NULL))'),
     ('publication_metadata', 'publication_metadata_metadata_id_check', 'c', 'CHECK (metadata_id = 1)'),
+    ('refresh_run_history', 'ck_refresh_history_status', 'c',
+        'CHECK (status = ANY (ARRAY[''running''::text, ''succeeded''::text, ''failed''::text, ''skipped''::text, ''outcome_unknown''::text]))'),
+    ('refresh_run_history', 'ck_refresh_history_records', 'c', 'CHECK (records_processed >= 0)'),
+    ('refresh_run_history', 'ck_refresh_history_counts', 'c', 'CHECK (jsonb_typeof(source_row_counts) = ''object''::text)'),
+    ('refresh_run_history', 'ck_refresh_history_duration', 'c', 'CHECK (duration_ms >= 0)'),
+    ('refresh_run_history', 'ck_refresh_history_lifecycle', 'c',
+        'CHECK ((status = ''running''::text AND finished_at IS NULL AND duration_ms IS NULL) OR (status <> ''running''::text AND finished_at IS NOT NULL AND duration_ms IS NOT NULL))'),
+    ('refresh_run_history', 'ck_refresh_history_success', 'c', 'CHECK (status <> ''succeeded''::text OR source_snapshot_at IS NOT NULL)'),
+    ('refresh_run_history', 'ck_refresh_history_skip', 'c', 'CHECK (status <> ''skipped''::text OR skip_reason IS NOT NULL)'),
+    ('refresh_run_history', 'ck_refresh_history_failure', 'c',
+        'CHECK (status <> ALL (ARRAY[''failed''::text, ''outcome_unknown''::text]) OR failure_phase IS NOT NULL)'),
     ('fact_encounter', 'fk_fact_encounter_patient_key', 'f', 'FOREIGN KEY (patient_key) REFERENCES reporting.dim_patient(patient_key)'),
     ('fact_encounter', 'fk_fact_encounter_provider_key', 'f', 'FOREIGN KEY (provider_key) REFERENCES reporting.dim_provider(provider_key)'),
     ('fact_encounter', 'fk_fact_encounter_specialty_key', 'f', 'FOREIGN KEY (specialty_key) REFERENCES reporting.dim_specialty(specialty_key)'),
@@ -122,7 +140,10 @@ FROM (VALUES
     ('agg_monthly_specialty_activity', 'idx_agg_monthly_specialty_activity_specialty_key', 'specialty_key', false, ''),
     ('agg_monthly_specialty_activity', 'idx_agg_monthly_specialty_activity_visit_type_key', 'visit_type_key', false, ''),
     ('agg_diagnosis_procedure', 'idx_agg_diagnosis_procedure_procedure_key', 'procedure_key', false, ''),
-    ('agg_monthly_specialty_revenue', 'idx_agg_monthly_specialty_revenue_specialty_key', 'specialty_key', false, '')
+    ('agg_monthly_specialty_revenue', 'idx_agg_monthly_specialty_revenue_specialty_key', 'specialty_key', false, ''),
+    ('refresh_run_history', 'idx_refresh_history_started', 'started_at', false, ''),
+    ('refresh_run_history', 'idx_refresh_history_snapshot', 'source_snapshot_at', false, 'source_snapshot_at IS NOT NULL'),
+    ('refresh_run_history', 'idx_refresh_history_running', 'started_at', false, 'status = ''running''::text')
 ) AS specification(table_name, index_name, column_name, is_unique, predicate)
 \gset
 
@@ -136,7 +157,16 @@ WITH table_specs AS (
     SELECT specification.table_name, split_part(column_spec, ' ', 1) AS column_name,
            substr(column_spec, strpos(column_spec, ' ') + 1) AS data_type,
            ordinal_position,
-           split_part(column_spec, ' ', 1) = ANY(specification.primary_columns) AS not_null
+           (split_part(column_spec, ' ', 1) = ANY(specification.primary_columns)
+            OR (specification.table_name = 'refresh_run_history' AND split_part(column_spec, ' ', 1)
+                IN ('source_database', 'destination_database', 'started_at', 'status', 'records_processed', 'source_row_counts'))) AS not_null,
+           CASE WHEN specification.table_name = 'refresh_run_history' THEN
+               CASE split_part(column_spec, ' ', 1)
+                   WHEN 'started_at' THEN 'clock_timestamp()'
+                   WHEN 'records_processed' THEN '0'
+                   WHEN 'source_row_counts' THEN '''{}''::jsonb'
+               END
+           END AS default_expression
     FROM table_specs AS specification
     CROSS JOIN LATERAL unnest(specification.column_specs) WITH ORDINALITY AS columns(column_spec, ordinal_position)
 ), constraint_specs AS (
@@ -148,9 +178,10 @@ WITH table_specs AS (
     FROM table_specs
 ), index_specs AS (
     SELECT specification.*,
-           format('CREATE %sINDEX %I ON reporting.%I USING btree (%I)%s',
+           format('CREATE %sINDEX %I ON reporting.%I USING btree (%I%s)%s',
                CASE WHEN is_unique THEN 'UNIQUE ' ELSE '' END,
                index_name, table_name, column_name,
+               CASE WHEN index_name = 'idx_refresh_history_started' THEN ' DESC' ELSE '' END,
                CASE WHEN predicate = '' THEN '' ELSE ' WHERE ' || predicate END) AS definition
     FROM jsonb_to_recordset(:'phase48_indexes'::jsonb)
     AS specification(table_name text, index_name text, column_name text, is_unique boolean, predicate text)
@@ -163,10 +194,13 @@ WITH table_specs AS (
     SELECT specification.table_name, attribute.attname AS column_name,
            format_type(attribute.atttypid, attribute.atttypmod) AS data_type,
            attribute.attnum::bigint AS ordinal_position, attribute.attnotnull AS not_null,
-           attribute.atthasdef, attribute.attidentity, attribute.attgenerated
+           attribute.atthasdef, attribute.attidentity, attribute.attgenerated,
+           pg_get_expr(default_value.adbin, default_value.adrelid) AS default_expression
     FROM table_specs AS specification
     JOIN pg_attribute AS attribute
       ON attribute.attrelid = to_regclass(format('reporting.%I', specification.table_name))
+    LEFT JOIN pg_attrdef AS default_value
+      ON default_value.adrelid = attribute.attrelid AND default_value.adnum = attribute.attnum
     WHERE attribute.attnum > 0 AND NOT attribute.attisdropped
 ), checks AS (
     SELECT 'TABLE' AS check_group, 'reporting.' || expected.table_name AS object_name,
@@ -188,12 +222,16 @@ WITH table_specs AS (
            CASE WHEN expected.column_name IS NULL THEN 'FAIL_UNEXPECTED'
                 WHEN actual.column_name IS NULL THEN 'FAIL_MISSING'
                 WHEN expected.data_type <> actual.data_type OR expected.ordinal_position <> actual.ordinal_position
-                  OR expected.not_null <> actual.not_null OR actual.atthasdef
+                  OR expected.not_null <> actual.not_null
+                  OR actual.atthasdef <> (expected.default_expression IS NOT NULL)
+                  OR regexp_replace(coalesce(actual.default_expression, ''), '[[:space:]()]', '', 'g')
+                     <> regexp_replace(coalesce(expected.default_expression, ''), '[[:space:]()]', '', 'g')
                   OR actual.attidentity <> '' OR actual.attgenerated <> '' THEN 'FAIL_INCORRECT'
                 ELSE 'PASS' END,
-           format('%s; ordinal=%s; not_null=%s; no default/identity/generated', expected.data_type, expected.ordinal_position, expected.not_null),
-           format('%s; ordinal=%s; not_null=%s; has_default=%s; identity=%s; generated=%s',
-               actual.data_type, actual.ordinal_position, actual.not_null, actual.atthasdef, actual.attidentity, actual.attgenerated)
+           format('%s; ordinal=%s; not_null=%s; default=%s; no identity/generated',
+               expected.data_type, expected.ordinal_position, expected.not_null, coalesce(expected.default_expression, '<none>')),
+           format('%s; ordinal=%s; not_null=%s; default=%s; identity=%s; generated=%s',
+               actual.data_type, actual.ordinal_position, actual.not_null, coalesce(actual.default_expression, '<none>'), actual.attidentity, actual.attgenerated)
     FROM column_specs AS expected
     FULL JOIN live_columns AS actual USING (table_name, column_name)
     UNION ALL
@@ -253,7 +291,7 @@ SELECT * FROM jsonb_to_recordset(:'phase48_results'::jsonb)
 AS result(check_group text, object_name text, status text, expected_definition text, actual_definition text)
 ORDER BY check_group, object_name;
 
-\echo 'Summary: 16 tables, 84 columns, 49 constraints and 16 explicit indexes expected.'
+\echo 'Summary: 17 tables, 98 columns, 58 constraints and 19 explicit indexes expected.'
 SELECT check_group, status, count(*) AS checks
 FROM jsonb_to_recordset(:'phase48_results'::jsonb) AS result(check_group text, status text)
 GROUP BY check_group, status

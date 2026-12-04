@@ -206,6 +206,8 @@ The selected strategy will be evaluated using actual measurements rather than as
 
 ## 14. Implementation Boundary
 
+**Current implementation addendum (2026-12-04):** The core refresh is implemented. Phase 9 adds independently committed execution history without changing the source snapshot, publication transaction or advisory lock. See [refresh_monitoring.md](../design_notes/refresh_monitoring.md) and [saved monitoring execution evidence](../../results/monitoring/). The remainder of this section preserves the original Phase 3 design boundary; it is not a statement that implementation is still pending. No scheduler or automated notification is installed.
+
 This document establishes the accepted logical pre-computation and refresh design.
 
 Physical tables, refresh scripts, concurrency controls and monitoring behavior will be implemented and tested during subsequent project phases.

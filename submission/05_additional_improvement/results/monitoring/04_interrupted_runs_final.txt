@@ -1,0 +1,9 @@
+Pager usage is off.
+BEGIN
+SET
+ run_id | started_at | source_snapshot_at | records_processed | source_row_counts | running_minutes | assessment 
+--------+------------+--------------------+-------------------+-------------------+-----------------+------------
+(0 rows)
+
+COMMIT
+

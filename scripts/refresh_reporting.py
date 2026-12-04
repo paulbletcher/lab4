@@ -5,6 +5,8 @@ Uses only psycopg2 and the standard library. Run --help without connecting.
 all 15 data tables exactly before publishing. Publication timestamps are excluded.
 No scheduler is installed; manual and scheduled invocations use the same lock.
 --source-db and --destination-db select one approved pair; defaults are unchanged.
+Phase 9 requires 09_create_refresh_run_history.sql to be applied first. History
+writes use an independent autocommit reporting connection; no live DDL is run.
 """
 
 import argparse
@@ -14,10 +16,11 @@ from pathlib import Path
 import re
 import sys
 import time
+import uuid
 
 import psycopg2
 from psycopg2 import sql
-from psycopg2.extras import execute_values
+from psycopg2.extras import Json, execute_values
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -113,11 +116,101 @@ def connect(database, credentials, *, source=False):
         + (" -c default_transaction_read_only=on" if source else ""),
         **credentials,
     )
-    connection.set_session(
-        isolation_level="REPEATABLE READ" if source else "READ COMMITTED",
-        readonly=source, autocommit=False,
-    )
+    try:
+        connection.set_session(
+            isolation_level="REPEATABLE READ" if source else "READ COMMITTED",
+            readonly=source, autocommit=False,
+        )
+    except (Exception, KeyboardInterrupt):
+        # Session setup can fail after a socket is allocated. Preserve the
+        # original error even if closing that connection also fails.
+        try:
+            connection.close()
+        except (Exception, KeyboardInterrupt):
+            pass
+        raise
     return connection
+
+
+def close_connection(connection, logger):
+    if connection is not None:
+        try:
+            connection.close()
+        except (Exception, KeyboardInterrupt):
+            logger.error("connection_cleanup_failed")
+
+
+def open_monitoring(source_db, destination_db, credentials, logger):
+    """Independent autocommit connection; never owns the publication lock."""
+    validate_database_pair(source_db, destination_db)
+    connection = connect(destination_db, credentials)
+    try:
+        connection.autocommit = True
+        with connection.cursor() as cur:
+            require(cur, "monitoring_database", "SELECT current_database() = %s",
+                    (destination_db,))
+        return connection
+    except (Exception, KeyboardInterrupt):
+        close_connection(connection, logger)
+        raise
+
+
+def record_run_start(connection, run_id, source_db, destination_db):
+    # Acknowledged autocommit INSERT is required before opening the target
+    # publication connection. An ambiguous INSERT acknowledgement fails closed.
+    with connection.cursor() as cur:
+        cur.execute("""
+            INSERT INTO reporting.refresh_run_history
+                (run_id, source_database, destination_database, started_at, status)
+            VALUES (%s::uuid, %s, %s, clock_timestamp(), 'running')
+        """, (run_id, source_db, destination_db))
+        if cur.rowcount != 1:
+            raise RefreshError("monitoring_start_not_recorded")
+
+
+def records_processed(counts):
+    """Only complete, staging-verified extractions contribute to this metric."""
+    if (not counts.keys() <= SOURCE_TABLES.keys()
+            or any(type(count) is not int or count < 0 for count in counts.values())):
+        raise RefreshError("invalid_source_counts")
+    return sum(counts.values())
+
+
+def duration_ms(started):
+    return max(0, int((time.monotonic() - started) * 1000))
+
+
+def sanitized_failure(error):
+    # Only internal validation labels and exception class names are permitted.
+    # Never use str()/repr() of a driver error, its diagnostics or traceback.
+    label = str(error) if isinstance(error, RefreshError) else type(error).__name__
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,99}", label):
+        label = "refresh_error"
+    state = getattr(error, "pgcode", None)
+    if not isinstance(state, str) or not re.fullmatch(r"[0-9A-Z]{5}", state):
+        state = None
+    return label, state
+
+
+def update_run(connection, run_id, snapshot_at, counts, *, status="running",
+               started=None, failure_phase=None, error_summary=None,
+               sqlstate=None, skip_reason=None):
+    if status not in {"running", "succeeded", "failed", "skipped", "outcome_unknown"}:
+        raise RefreshError("invalid_monitoring_status")
+    elapsed = None if status == "running" else duration_ms(started)
+    with connection.cursor() as cur:
+        cur.execute("""
+            UPDATE reporting.refresh_run_history
+            SET status = %s,
+                finished_at = CASE WHEN %s = 'running' THEN NULL ELSE clock_timestamp() END,
+                duration_ms = %s, source_snapshot_at = %s,
+                records_processed = %s, source_row_counts = %s,
+                failure_phase = %s, error_summary = %s, sqlstate = %s, skip_reason = %s
+            WHERE run_id = %s::uuid AND status = 'running'
+        """, (status, status, elapsed, snapshot_at, records_processed(counts),
+              Json(dict(counts)), failure_phase, error_summary, sqlstate, skip_reason, run_id))
+        if cur.rowcount != 1:
+            raise RefreshError("monitoring_run_not_running")
 
 
 def require(cur, label, query, parameters=None):
@@ -246,7 +339,8 @@ def validate_provider_mappings(cur, logger):
         logger.info("provider_mapping unresolved_reason=%s count=%d", reason, count)
 
 
-def extract(source, target, batch_size, logger):
+def extract(source, target, batch_size, logger, *, on_table=None):
+    counts = {}
     for table, projection in SOURCE_TABLES.items():
         columns = sql.SQL(", ").join(map(sql.Identifier, projection.split()))
         select = sql.SQL("SELECT {} FROM clinical.{}").format(columns, sql.Identifier(table))
@@ -262,8 +356,12 @@ def extract(source, target, batch_size, logger):
         require(target, "extraction_count_" + table,
                 sql.SQL("SELECT count(*) = %s FROM pg_temp.{}").format(
                     sql.Identifier("stg_" + table)), (count,))
+        counts[table] = count
+        if on_table is not None:
+            on_table(table, count)
         target.execute(sql.SQL("ANALYZE pg_temp.{}").format(sql.Identifier("stg_" + table)))
         logger.info("extracted table=%s rows=%d", table, count)
+    return counts
 
 
 def validate(cur, logger):
@@ -443,7 +541,13 @@ def verify_idempotency(cur, transform_sql, logger):
 
 
 def run(args, logger):
-    source = target = None
+    source = target = monitoring = None
+    run_id = str(uuid.uuid4())
+    monitoring_started = False
+    commit_attempted = False
+    outcome = None
+    snapshot_at = None
+    counts = {}
     phase = "configuration"
     started = time.monotonic()
     try:
@@ -451,6 +555,11 @@ def run(args, logger):
         credentials = read_credentials()
         staging_sql = (SQL_DIR / "create_staging_tables.sql").read_text(encoding="utf-8")
         transform_sql = (SQL_DIR / "transform_and_load.sql").read_text(encoding="utf-8")
+        phase = "monitoring_initialization"
+        monitoring = open_monitoring(args.source_db, args.destination_db, credentials, logger)
+        record_run_start(monitoring, run_id, args.source_db, args.destination_db)
+        monitoring_started = True
+        logger.info("RUNNING run_id=%s", run_id)
         phase = "reporting_lock"
         target = connect(args.destination_db, credentials)
         with target.cursor() as cur:
@@ -459,7 +568,10 @@ def run(args, logger):
             cur.execute("SELECT pg_try_advisory_xact_lock(%s, %s)", REFRESH_LOCK)
             if not cur.fetchone()[0]:
                 target.rollback()
-                logger.info("SKIPPED reason=refresh_lock_held")
+                outcome = "skipped"
+                update_run(monitoring, run_id, snapshot_at, counts, status="skipped",
+                           started=started, skip_reason="refresh_lock_held")
+                logger.info("SKIPPED reason=refresh_lock_held run_id=%s", run_id)
                 print("Refresh skipped: another refresh holds the lock.")
                 return 0
             logger.info("START lock_acquired idempotency=%s", args.verify_idempotency)
@@ -477,9 +589,13 @@ def run(args, logger):
                        AND current_setting('transaction_isolation') = 'repeatable read',
                            clock_timestamp(), pg_current_snapshot()
                 """, (args.source_db,))
-                transaction_ok, snapshot_at, _ = source_cur.fetchone()
+                transaction_ok, observed_snapshot_at, _ = source_cur.fetchone()
                 if transaction_ok is not True:
                     raise RefreshError("source_transaction")
+                snapshot_at = observed_snapshot_at
+            phase = "monitoring_snapshot"
+            update_run(monitoring, run_id, snapshot_at, counts)
+            phase = "source_snapshot"
             cur.execute("INSERT INTO pg_temp.refresh_context VALUES (%s)", (snapshot_at,))
             require(cur, "snapshot_monotonicity", """
                 SELECT NOT EXISTS (SELECT 1 FROM reporting.publication_metadata
@@ -487,7 +603,15 @@ def run(args, logger):
                    AND NOT EXISTS (SELECT 1 FROM reporting.dim_provider WHERE valid_from >= %s)
             """, (snapshot_at, snapshot_at))
             phase = "extraction"
-            extract(source, cur, args.batch_size, logger)
+
+            def record_table(table, count):
+                nonlocal phase
+                counts[table] = count
+                phase = "monitoring_extraction"
+                update_run(monitoring, run_id, snapshot_at, counts)
+                phase = "extraction"
+
+            extract(source, cur, args.batch_size, logger, on_table=record_table)
             source.rollback()  # No source writes; release snapshot promptly.
             source.close()
             source = None
@@ -502,7 +626,7 @@ def run(args, logger):
             cur.execute("SELECT metric, issue_count FROM pg_temp.refresh_quality ORDER BY metric")
             for metric, count in cur.fetchall():
                 logger.info("quality metric=%s count=%d", metric, count)
-            phase = "publication"
+            phase = "publication_metadata"
             cur.execute("""
                 INSERT INTO reporting.publication_metadata
                     (metadata_id, last_successful_refresh_at, source_snapshot_at)
@@ -511,33 +635,54 @@ def run(args, logger):
                     last_successful_refresh_at = EXCLUDED.last_successful_refresh_at,
                     source_snapshot_at = EXCLUDED.source_snapshot_at
             """, (snapshot_at,))
+            phase = "publication_commit"
+            commit_attempted = True
             target.commit()
+            outcome = "succeeded"
+        phase = "monitoring_success"
+        update_run(monitoring, run_id, snapshot_at, counts, status="succeeded", started=started)
         logger.info("SUCCESS elapsed_seconds=%.3f", time.monotonic() - started)
         print("Refresh committed; validations passed. See logs/refresh.log.")
         return 0
     except (Exception, KeyboardInterrupt) as error:
         # Never log exception strings/tracebacks: driver diagnostics can contain
         # SQL values, patient identifiers, passwords, or connection information.
-        label = str(error) if isinstance(error, RefreshError) else type(error).__name__
-        logger.error("FAILED phase=%s check=%s sqlstate=%s elapsed_seconds=%.3f",
-                     phase, label, getattr(error, "pgcode", None) or "none",
-                     time.monotonic() - started)
-        if target is not None:
+        label, state = sanitized_failure(error)
+        if outcome in ("succeeded", "skipped"):
+            # Never rollback or relabel a completed publication/skip when only
+            # monitoring (or cursor cleanup) failed. A running history row and
+            # this run_id flag the discrepancy; publication_metadata is the
+            # authority for reconciling a committed publication.
+            logger.error("monitoring_update_failed outcome=%s run_id=%s check=%s sqlstate=%s; "
+                         "reconcile_publication_metadata", outcome, run_id, label, state or "none")
+            print("Refresh " + outcome + "; monitoring needs reconciliation. See logs/refresh.log.")
+            return 0
+        status = "outcome_unknown" if commit_attempted else "failed"
+        logger.error("%s phase=%s check=%s sqlstate=%s elapsed_seconds=%.3f run_id=%s",
+                     status.upper(), phase, label, state or "none",
+                     time.monotonic() - started, run_id)
+        if target is not None and not commit_attempted:
             try:
                 target.rollback()
-            except psycopg2.Error:
+            except (Exception, KeyboardInterrupt):
                 logger.error("rollback_connection_unavailable")
+        if monitoring_started:
+            try:
+                update_run(monitoring, run_id, snapshot_at, counts, status=status, started=started,
+                           failure_phase=phase, error_summary=label, sqlstate=state)
+            except (Exception, KeyboardInterrupt):
+                logger.error("monitoring_update_failed outcome=%s run_id=%s; "
+                             "reconcile_publication_metadata", status, run_id)
         # A lost COMMIT acknowledgement has an uncertain outcome; do not claim
         # rollback in that case. Publication metadata can resolve it on inspection.
-        message = ("Refresh publication failed; check publication metadata and logs/refresh.log."
-                   if phase == "publication" else
+        message = ("Refresh publication outcome is unknown; check publication metadata and logs/refresh.log."
+                   if commit_attempted else
                    "Refresh failed; no reporting publication. See logs/refresh.log.")
         print(message, file=sys.stderr)
         return 130 if isinstance(error, KeyboardInterrupt) else 1
     finally:
-        for connection in (source, target):
-            if connection is not None:
-                connection.close()
+        for connection in (source, target, monitoring):
+            close_connection(connection, logger)
 
 
 def main():

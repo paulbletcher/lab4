@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-12-04T16:43:28.558342+00:00",
+  "source_after": {
+    "specialties": {
+      "rows": 12,
+      "checksum": "04b6c33f455ba4a176f0aba4367271c9"
+    },
+    "departments": {
+      "rows": 33,
+      "checksum": "32f8bdfa4d0341f0c062b8b167350711"
+    },
+    "providers": {
+      "rows": 318,
+      "checksum": "74715c88f4bc357f839b329d2dfd3dd8"
+    },
+    "patients": {
+      "rows": 40520,
+      "checksum": "1ee46746b9823c1cbbc39fb123c9c23d"
+    },
+    "encounters": {
+      "rows": 138688,
+      "checksum": "7768293aeb1f5a52ead29e81895e4249"
+    },
+    "diagnoses": {
+      "rows": 255612,
+      "checksum": "c92df5404e1cc14887d629b114090990"
+    },
+    "procedures": {
+      "rows": 126377,
+      "checksum": "8bc4bbebf8fc410e6e9d605a8ae19fc5"
+    },
+    "billing": {
+      "rows": 136612,
+      "checksum": "125ee0bee33d85415cecb1ba89a37409"
+    }
+  },
+  "source_unchanged": true
+}

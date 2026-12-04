@@ -1,0 +1,1186 @@
+[
+  {
+    "database": "healthtech",
+    "table": "billing",
+    "column": "billing_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "billing",
+    "column": "encounter_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "billing",
+    "column": "charge_amount",
+    "diagram_type": "numeric",
+    "catalog_type": "numeric",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "billing",
+    "column": "payer_type",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "billing",
+    "column": "billed_at",
+    "diagram_type": "date",
+    "catalog_type": "date",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "billing",
+    "column": "paid_amount",
+    "diagram_type": "numeric",
+    "catalog_type": "numeric",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "billing",
+    "column": "payment_status",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "departments",
+    "column": "department_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "departments",
+    "column": "department_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "departments",
+    "column": "hospital_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "departments",
+    "column": "hospital_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "diagnoses",
+    "column": "diagnosis_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "diagnoses",
+    "column": "encounter_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "diagnoses",
+    "column": "icd10_code",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "diagnoses",
+    "column": "icd10_description",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "diagnoses",
+    "column": "is_primary",
+    "diagram_type": "boolean",
+    "catalog_type": "bool",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "diagnoses",
+    "column": "diagnosed_at",
+    "diagram_type": "date",
+    "catalog_type": "date",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "column": "encounter_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "column": "patient_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "column": "provider_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "column": "department_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "column": "visit_type",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "column": "admission_date",
+    "diagram_type": "date",
+    "catalog_type": "date",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "column": "discharge_date",
+    "diagram_type": "date",
+    "catalog_type": "date",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "column": "admission_source",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "column": "discharge_disposition",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "column": "specialty_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "patients",
+    "column": "patient_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "patients",
+    "column": "first_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "patients",
+    "column": "last_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "patients",
+    "column": "date_of_birth",
+    "diagram_type": "date",
+    "catalog_type": "date",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "patients",
+    "column": "sex",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "patients",
+    "column": "city",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "patients",
+    "column": "region",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "patients",
+    "column": "registered_at",
+    "diagram_type": "date",
+    "catalog_type": "date",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "procedures",
+    "column": "procedure_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "procedures",
+    "column": "encounter_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "procedures",
+    "column": "cpt_code",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "procedures",
+    "column": "cpt_description",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "procedures",
+    "column": "performed_at",
+    "diagram_type": "date",
+    "catalog_type": "date",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "procedures",
+    "column": "provider_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "providers",
+    "column": "provider_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "providers",
+    "column": "full_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "providers",
+    "column": "specialty_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "providers",
+    "column": "department_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "providers",
+    "column": "npi",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "providers",
+    "column": "active",
+    "diagram_type": "boolean",
+    "catalog_type": "bool",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "providers",
+    "column": "hired_at",
+    "diagram_type": "date",
+    "catalog_type": "date",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "specialties",
+    "column": "specialty_id",
+    "diagram_type": "int",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech",
+    "table": "specialties",
+    "column": "specialty_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_diagnosis_procedure",
+    "column": "diagnosis_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_diagnosis_procedure",
+    "column": "procedure_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_diagnosis_procedure",
+    "column": "encounter_count",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_activity",
+    "column": "month_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_activity",
+    "column": "specialty_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_activity",
+    "column": "visit_type_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_activity",
+    "column": "encounter_count",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_activity",
+    "column": "distinct_patient_count",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_revenue",
+    "column": "month_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_revenue",
+    "column": "specialty_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_revenue",
+    "column": "billing_record_count",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_revenue",
+    "column": "total_charges",
+    "diagram_type": "numeric",
+    "catalog_type": "numeric",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_revenue",
+    "column": "total_paid",
+    "diagram_type": "numeric",
+    "catalog_type": "numeric",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_specialty_readmission",
+    "column": "specialty_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_specialty_readmission",
+    "column": "eligible_discharge_count",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_specialty_readmission",
+    "column": "readmitted_discharge_count",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "bridge_encounter_diagnosis",
+    "column": "encounter_key",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "bridge_encounter_diagnosis",
+    "column": "diagnosis_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "bridge_encounter_procedure",
+    "column": "encounter_key",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "bridge_encounter_procedure",
+    "column": "procedure_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_date",
+    "column": "date_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_date",
+    "column": "full_date",
+    "diagram_type": "date",
+    "catalog_type": "date",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_date",
+    "column": "day",
+    "diagram_type": "smallint",
+    "catalog_type": "int2",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_date",
+    "column": "day_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_date",
+    "column": "month",
+    "diagram_type": "smallint",
+    "catalog_type": "int2",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_date",
+    "column": "month_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_date",
+    "column": "quarter",
+    "diagram_type": "smallint",
+    "catalog_type": "int2",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_date",
+    "column": "year",
+    "diagram_type": "smallint",
+    "catalog_type": "int2",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_diagnosis",
+    "column": "diagnosis_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_diagnosis",
+    "column": "icd10_code",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_diagnosis",
+    "column": "icd10_description",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_patient",
+    "column": "patient_key",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_patient",
+    "column": "patient_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_procedure",
+    "column": "procedure_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_procedure",
+    "column": "cpt_code",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_procedure",
+    "column": "cpt_description",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "provider_key",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "provider_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "full_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "npi",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "active",
+    "diagram_type": "boolean",
+    "catalog_type": "bool",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "hired_at",
+    "diagram_type": "date",
+    "catalog_type": "date",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "department_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "department_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "hospital_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "hospital_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "valid_from",
+    "diagram_type": "timestamptz",
+    "catalog_type": "timestamptz",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "valid_to",
+    "diagram_type": "timestamptz",
+    "catalog_type": "timestamptz",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "column": "is_current",
+    "diagram_type": "boolean",
+    "catalog_type": "bool",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_specialty",
+    "column": "specialty_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_specialty",
+    "column": "specialty_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_specialty",
+    "column": "specialty_name",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_visit_type",
+    "column": "visit_type_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_visit_type",
+    "column": "visit_type",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_visit_type",
+    "column": "standardized_label",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "column": "billing_key",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "column": "billing_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "column": "source_encounter_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "column": "encounter_key",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "column": "specialty_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "column": "billing_date_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "column": "charge_amount",
+    "diagram_type": "numeric",
+    "catalog_type": "numeric",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "column": "paid_amount",
+    "diagram_type": "numeric",
+    "catalog_type": "numeric",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "column": "payer_type",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "column": "payment_status",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "encounter_key",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "encounter_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "source_patient_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "source_provider_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "source_specialty_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "recorded_department_id",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "patient_key",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "provider_key",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "specialty_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "visit_type_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "admission_date_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "discharge_date_key",
+    "diagram_type": "integer",
+    "catalog_type": "int4",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "admission_source",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "discharge_disposition",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "readmission_eligible",
+    "diagram_type": "boolean",
+    "catalog_type": "bool",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "column": "readmitted_within_30_days",
+    "diagram_type": "boolean",
+    "catalog_type": "bool",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "publication_metadata",
+    "column": "metadata_id",
+    "diagram_type": "smallint",
+    "catalog_type": "int2",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "publication_metadata",
+    "column": "last_successful_refresh_at",
+    "diagram_type": "timestamptz",
+    "catalog_type": "timestamptz",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "publication_metadata",
+    "column": "source_snapshot_at",
+    "diagram_type": "timestamptz",
+    "catalog_type": "timestamptz",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "run_id",
+    "diagram_type": "uuid",
+    "catalog_type": "uuid",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "source_database",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "destination_database",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "started_at",
+    "diagram_type": "timestamptz",
+    "catalog_type": "timestamptz",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "finished_at",
+    "diagram_type": "timestamptz",
+    "catalog_type": "timestamptz",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "status",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "source_snapshot_at",
+    "diagram_type": "timestamptz",
+    "catalog_type": "timestamptz",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "records_processed",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "source_row_counts",
+    "diagram_type": "jsonb",
+    "catalog_type": "jsonb",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "duration_ms",
+    "diagram_type": "bigint",
+    "catalog_type": "int8",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "failure_phase",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "error_summary",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "sqlstate",
+    "diagram_type": "char",
+    "catalog_type": "bpchar",
+    "type_family_matches": true
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "column": "skip_reason",
+    "diagram_type": "text",
+    "catalog_type": "text",
+    "type_family_matches": true
+  }
+]

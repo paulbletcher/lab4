@@ -1,0 +1,177 @@
+[
+  {
+    "database": "healthtech",
+    "table": "billing",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech",
+    "table": "departments",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech",
+    "table": "diagnoses",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech",
+    "table": "encounters",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech",
+    "table": "patients",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech",
+    "table": "procedures",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech",
+    "table": "providers",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech",
+    "table": "specialties",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_diagnosis_procedure",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_activity",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_monthly_specialty_revenue",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "agg_specialty_readmission",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "bridge_encounter_diagnosis",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "bridge_encounter_procedure",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_date",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_diagnosis",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_patient",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_procedure",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_provider",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_specialty",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "dim_visit_type",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_billing",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "fact_encounter",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "publication_metadata",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  },
+  {
+    "database": "healthtech_reporting",
+    "table": "refresh_run_history",
+    "diagram_column_names_match": true,
+    "missing_in_diagram": [],
+    "extra_in_diagram": []
+  }
+]

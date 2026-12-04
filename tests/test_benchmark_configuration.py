@@ -80,6 +80,9 @@ class BenchmarkConfigurationTests(unittest.TestCase):
             stack.enter_context(redirect_stdout(io.StringIO()))
             stack.enter_context(redirect_stderr(io.StringIO()))
             stack.enter_context(patch.object(refresh, "read_credentials", return_value={}))
+            monitoring = MagicMock()
+            monitoring.cursor.return_value.__enter__.return_value.rowcount = 1
+            stack.enter_context(patch.object(refresh, "open_monitoring", return_value=monitoring))
             connect = stack.enter_context(patch.object(refresh, "connect", side_effect=[target, source]))
             for name in ("validate_provider", "save_existing_dimensions", "validate"):
                 stack.enter_context(patch.object(refresh, name))

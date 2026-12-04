@@ -273,3 +273,8 @@ versions are not backdated. See the
 
 **Next:** Phase 6 — reporting accuracy validation. Phases 6–10
 remain pending.
+
+
+## Final handover - 4 December 2026
+
+The reviewed five-group submission is in [submission/README.md](submission/README.md), with the one-page client memo and exact artifact manifest. Phase 9 monitoring is installed and has real success/failure/skip/freshness evidence under results/monitoring/. See [final quality review](docs/project/final_quality_review.md) for executed tests, source protection and remaining assessment/operating gaps. Earlier phase checklist entries are historical and are superseded by this dated handover. Do not rerun source schema/loading scripts or completed benchmarks. No scheduler, notifications or automated interrupted-run reconciliation is installed.

@@ -1,6 +1,6 @@
 # Project Progress
 
-**Current status (2026-12-04): Phases 0–6 complete; Phase 6 is COMPLETED. Phase 7 is next.**
+**Current status (2026-12-04): Phases 0-9 implemented; Phase 10 deliverables packaged with the explicit assessment gaps in final_quality_review.md.**
 Earlier entries below record the status at the time of each activity.
 
 ### Phase 2 — Task 1.1: Specialty Activity
@@ -971,3 +971,12 @@ observation-endpoint limitations remain documented.
 
 **Next:** Phase 7. Phases 7–10 remain pending; Phase 6 accuracy completion
 does not claim completion of later performance work.
+
+
+### Final completion - Phase 9 real monitoring and Phase 10 handover
+
+Operational monitoring DDL and the 17-table structural validator passed. One original-sized success processed 698,172 records in 199,120 ms; controlled P0001 failure and advisory-lock skip passed independent persistence/rollback checks. Source before/after counts and ordered row checksums match. All four monitoring queries and fresh/stale/never-published fixtures executed successfully. Forty monitoring plus eight configuration tests passed. See results/monitoring/integration_summary.json and final_qa_summary.json.
+
+Five deliverable groups are in submission/; the client memo PDF is one page. See submission/README.md and deliverable_manifest.md. Six accepted ADRs, Phase 8 documents and 447 protected source/evidence files remain unchanged. No benchmarks were repeated, source writes performed, or staging/commits/pushes made.
+
+Remaining assessment gaps: the indexes-only scratch-copy comparison and complete clean-database replay are not evidenced. Numerical latency/freshness policy and clinical/accounting definitions need owner approval. No scheduler, automatic notification or interrupted-run reconciler is installed. The separately named roadmap was unavailable; the attached HealthTech Reporting Layer Lab Phase Plan was used. Full details: docs/project/final_quality_review.md.

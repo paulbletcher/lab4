@@ -1,0 +1,12 @@
+Pager usage is off.
+BEGIN
+SET
+                run_id                | source_database | destination_database |          started_at           |          finished_at          |  status   |      source_snapshot_at       | records_processed |                                                                        source_row_counts                                                                        | duration_ms |    failure_phase     | error_summary  | sqlstate |    skip_reason    
+--------------------------------------+-----------------+----------------------+-------------------------------+-------------------------------+-----------+-------------------------------+-------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------+----------------------+----------------+----------+-------------------
+ b215c394-c4ec-41cf-bbc4-c2054018cda0 | healthtech      | healthtech_reporting | 2026-12-04 16:42:54.611981+00 | 2026-12-04 16:42:54.841185+00 | skipped   |                               |                 0 | {}                                                                                                                                                              |         659 |                      |                |          | refresh_lock_held
+ 0ddc63e6-98e1-451f-80bb-3a43c0e2342e | healthtech      | healthtech_reporting | 2026-12-04 16:38:10.228877+00 | 2026-12-04 16:42:30.753477+00 | failed    | 2026-12-04 16:38:11.272961+00 |            698172 | {"billing": 136612, "patients": 40520, "diagnoses": 255612, "providers": 318, "encounters": 138688, "procedures": 126377, "departments": 33, "specialties": 12} |      260594 | publication_metadata | RaiseException | P0001    | 
+ 5575e7bb-a8ca-48fa-b72f-bc732bdb5d7d | healthtech      | healthtech_reporting | 2026-12-04 16:34:24.684539+00 | 2026-12-04 16:37:43.771192+00 | succeeded | 2026-12-04 16:34:25.368121+00 |            698172 | {"billing": 136612, "patients": 40520, "diagnoses": 255612, "providers": 318, "encounters": 138688, "procedures": 126377, "departments": 33, "specialties": 12} |      199120 |                      |                |          | 
+(3 rows)
+
+COMMIT
+

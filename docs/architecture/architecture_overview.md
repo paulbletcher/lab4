@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-The Phase 3.2 reporting architecture is accepted in [ADR-001: Use a Separate Reporting Database](../adrs/ADR-001-reporting-database.md). Phase 3 design is complete following the Phase 3.8 documentation review; implementation has not started.
+The reporting architecture is accepted in [ADR-001: Use a Separate Reporting Database](../adrs/ADR-001-reporting-database.md). The core model is implemented and has saved Phase 6 correctness and Phase 7 performance evidence. On 2026-12-04, Phase 9 additive monitoring DDL and the extended 17-table structural validator executed successfully against the operational reporting database. See the [implementation handover](../memos/reporting_layer_handover.md) and [monitoring evidence](../../results/monitoring/).
 
 The approved [consolidated reporting model](reporting_model.md) defines table names, columns, keys, grains and reporting rules. The [reporting ERD and table definitions](reporting_erd.md) provide the consolidated relationship diagram and matching definitions. These documents resolve implementation options left provisional in earlier logical designs; they do not change the accepted ADR decisions.
 
@@ -11,8 +11,7 @@ Business objectives, report definitions, system constraints, performance require
 The accepted fact-table grains are documented in
 [grain_definition.md](grain_definition.md) and
 [ADR-002: Separate Encounter and Billing Fact Tables](../adrs/ADR-002-separate-encounter-and-billing-facts.md).
-These are logical design decisions only; no reporting DDL has
-been created.
+These accepted grains are implemented in the existing reporting DDL and refresh.
 
 The accepted logical dimension design is documented in
 [dimension_design.md](dimension_design.md).
